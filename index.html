@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zelo — Talk Better. Build Better Conversations.</title>
+  <meta name="description" content="Zelo helps you find the right words, practice conversations with confidence, and connect with ease." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#top">Zelo<span class="spark" aria-hidden="true">✦</span></a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#reply-generator">Reply Generator</a>
+        <a href="#faq">FAQ</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn" id="resourcesBtn" aria-expanded="false" aria-haspopup="true">
+            Resources
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" id="resourcesMenu">
+            <a href="#faq">FAQ</a>
+            <a href="blog.html">Blog</a>
+            <a href="safety.html">Safety</a>
+            <a href="contact.html">Contact Us</a>
+          </div>
+        </div>
+        <a href="contact.html">Support</a>
+      </nav>
+
+      <a class="btn btn-primary nav-cta" href="#download">Download App</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="pill"><span class="spark" aria-hidden="true">✦</span> AI Conversation Coach</span>
+          <h1 class="hero-headline">Talk Better.<br>Build Better<br><span class="accent-text">Conversations.</span></h1>
+          <p class="hero-sub">Zelo helps you find the right words, practice with confidence, and connect with ease.</p>
+
+          <div class="store-badges" id="download">
+            <a class="store-badge" href="#" aria-label="Download on the App Store">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8.86-.15 2.15-.86 3.6-.74 1.7.15 3.03.85 3.89 2.15-3.42 2.05-2.87 6.57.29 7.98-.63 1.65-1.44 3.28-2.86 4.78zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.35 4.51-3.74 4.25z"/></svg>
+              <span>
+                <em>Download on the</em>
+                <strong>App Store</strong>
+              </span>
+            </a>
+            <a class="store-badge" href="#" aria-label="Get it on Google Play">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.7a1 1 0 0 0-.6.9v17a1 1 0 0 0 .6.9L13 12 3.6 2.7zM14 12l2.6-2.6-9.9-5.7L14 12zm0 0-7.3 8.3 9.9-5.7L14 12zm3-3-2.3 2.3 2.3 2.3 3.5-2a1 1 0 0 0 0-1.7l-3.5-2z"/></svg>
+              <span>
+                <em>GET IT ON</em>
+                <strong>Google Play</strong>
+              </span>
+            </a>
+          </div>
+
+          <p class="hero-availability">★★★★★ &nbsp;Available on iOS · Android coming soon</p>
+        </div>
+
+        <div class="hero-mock-wrap">
+          <div class="phone-glow" aria-hidden="true"></div>
+          <div class="phone" role="img" aria-label="Zelo app Scan screen showing a message input box, quick context picks, and the AI Coach card">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+
+              <div class="ph-header">
+                <span class="ph-icon-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <span class="ph-brand">Zelo<span class="spark" aria-hidden="true">✦</span></span>
+                <span class="ph-icon-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.7a8.4 8.4 0 1 1 16-3.8z"/></svg>
+                </span>
+              </div>
+
+              <div class="ph-headline-row">
+                <div>
+                  <h2 class="ph-headline">Get the <span class="accent-text">right</span> words,<br>effortlessly.</h2>
+                  <p class="ph-headline-sub">Smart, natural replies for any conversation.</p>
+                  <span class="ph-divider" aria-hidden="true"></span>
+                </div>
+                <span class="ph-hero-bubble" aria-hidden="true">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+                </span>
+              </div>
+
+              <div class="ph-input-card">
+                <p class="ph-input-placeholder">Paste a message she sent…</p>
+                <div class="ph-input-footer">
+                  <span class="ph-upload">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    Upload Screenshot
+                  </span>
+                  <span class="ph-generate">Get Suggestions <span class="spark" aria-hidden="true">✦</span></span>
+                </div>
+              </div>
+
+              <p class="ph-who-title">Who's this about?</p>
+              <div class="ph-who-grid">
+                <div class="ph-who-card">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#ec4899"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                  <span>Dating</span>
+                </div>
+                <div class="ph-who-card">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#8b7cf6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                  <span>Crush</span>
+                </div>
+                <div class="ph-who-card">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#ec4899"><path d="M12 2.5l1.9 5.7a3 3 0 0 0 1.9 1.9L21.5 12l-5.7 1.9a3 3 0 0 0-1.9 1.9L12 21.5l-1.9-5.7a3 3 0 0 0-1.9-1.9L2.5 12l5.7-1.9a3 3 0 0 0 1.9-1.9z"/></svg>
+                  <span>Other</span>
+                </div>
+              </div>
+
+              <div class="ph-coach-card">
+                <span class="ph-coach-avatar" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#ec4899"><path d="M12 2.5l1.9 5.7a3 3 0 0 0 1.9 1.9L21.5 12l-5.7 1.9a3 3 0 0 0-1.9 1.9L12 21.5l-1.9-5.7a3 3 0 0 0-1.9-1.9L2.5 12l5.7-1.9a3 3 0 0 0 1.9-1.9z"/></svg>
+                </span>
+                <span class="ph-coach-copy">
+                  <strong>AI Coach</strong>
+                  <em>Level up your conversations with personalized tips.</em>
+                </span>
+                <span class="ph-coach-upgrade">Upgrade ›</span>
+              </div>
+
+              <p class="ph-trust">🔒 Your chats are private and secure.</p>
+
+              <div class="ph-tabbar">
+                <span class="ph-tab ph-tab--active">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+                  Home
+                </span>
+                <span class="ph-tab-scan">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4a1 1 0 0 0-1 1v3M17 3h3a1 1 0 0 1 1 1v3M7 21H4a1 1 0 0 1-1-1v-3M17 21h3a1 1 0 0 0 1-1v-3"/></svg>
+                </span>
+                <span class="ph-tab">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.7a8.4 8.4 0 1 1 16-3.8z"/></svg>
+                  Chats
+                </span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="features" id="features">
+      <h2 class="section-title center">Everything you need to connect</h2>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <h3>Reply Assistant</h3>
+          <p>Paste a message and get natural, confidence-boosting reply suggestions.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <h3>Practice Conversations</h3>
+          <p>Chat with AI characters in a safe space to improve your social skills.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l1.9 5.7a3 3 0 0 0 1.9 1.9L21.5 12l-5.7 1.9a3 3 0 0 0-1.9 1.9L12 21.5l-1.9-5.7a3 3 0 0 0-1.9-1.9L2.5 12l5.7-1.9a3 3 0 0 0 1.9-1.9z"/></svg>
+          </span>
+          <h3>Conversation Coaching</h3>
+          <p>Learn what works and why with personalized insights and tips.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REPLY GENERATOR (visual widget only) ================= -->
+    <section class="reply-gen" id="reply-generator">
+      <div class="reply-gen-inner">
+        <div class="reply-gen-copy">
+          <span class="eyebrow">TRY ZELO</span>
+          <h2 class="section-title">Reply Generator</h2>
+          <p>Paste a message and get a reply suggestion. No sign up required.</p>
+          <span class="badge-soft">⚡ 1 free reply per day</span>
+        </div>
+
+        <div class="reply-gen-card">
+          <label class="reply-gen-label" for="theirMessage">Their message</label>
+          <textarea id="theirMessage" class="reply-gen-input" placeholder="Hey, how was your weekend?"></textarea>
+          <button class="btn btn-primary btn-block" id="generateReplyBtn" type="button">
+            Generate Reply <span class="spark" aria-hidden="true">✦</span>
+          </button>
+          <p class="reply-gen-result" id="replyGenResult" hidden></p>
+          <p class="reply-gen-note">🔒 Your messages are not stored or shared.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="faq" id="faq">
+      <div class="faq-head">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <a class="faq-viewall" href="faq.html">View all FAQs →</a>
+      </div>
+
+      <div class="faq-grid">
+        <button class="faq-item" type="button">
+          <span>What is Zelo?</span>
+          <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          <span class="faq-answer">Zelo is an AI conversation coach that helps you find the right words, practice conversations, and build confidence in how you connect with people.</span>
+        </button>
+        <button class="faq-item" type="button">
+          <span>How are replies generated?</span>
+          <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          <span class="faq-answer">Zelo uses AI to read the context of a message and suggest natural, relevant replies tailored to the conversation.</span>
+        </button>
+        <button class="faq-item" type="button">
+          <span>Is Zelo free to use?</span>
+          <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          <span class="faq-answer">Zelo offers a free daily reply, with additional features available to unlock more usage and tools.</span>
+        </button>
+        <button class="faq-item" type="button">
+          <span>Can I upload screenshots?</span>
+          <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          <span class="faq-answer">Yes — you can upload a screenshot of a conversation and Zelo will read it to suggest a reply.</span>
+        </button>
+        <button class="faq-item" type="button">
+          <span>Does Zelo store my conversations?</span>
+          <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          <span class="faq-answer">See our Privacy Policy for full details on what's stored and for how long.</span>
+        </button>
+        <button class="faq-item" type="button">
+          <span>How do I delete my data?</span>
+          <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          <span class="faq-answer">You can request account and data deletion from within the app's Settings, or by contacting support.</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#top">Zelo<span class="spark" aria-hidden="true">✦</span></a>
+        <p>Your AI conversation coach for real connections.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.2v13.7a3 3 0 1 1-2.1-2.9v-3.3a6.3 6.3 0 1 0 5.3 6.2V8.4a7.6 7.6 0 0 0 4.4 1.4V6.6A4.4 4.4 0 0 1 16.6 2z"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter / X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7l-5.5-7.2L4.5 22H1.4l8.1-9.3L1 2h7.2l5 6.6L18.9 2z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3.4-.4-5a3 3 0 0 0-2.1-2.1C17.9 4.5 12 4.5 12 4.5s-5.9 0-7.5.4A3 3 0 0 0 2.4 7C2 8.6 2 12 2 12s0 3.4.4 5a3 3 0 0 0 2.1 2.1c1.6.4 7.5.4 7.5.4s5.9 0 7.5-.4A3 3 0 0 0 21.6 17c.4-1.6.4-5 .4-5zM10 15.5v-7l6 3.5z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#reply-generator">Reply Generator</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="#download">Download</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#faq">FAQ</a>
+        <a href="blog.html">Blog</a>
+        <a href="safety.html">Safety</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="ai-disclosure.html">AI Disclosure</a>
+        <a href="do-not-sell.html">Do Not Sell My Data</a>
+        <a href="contact.html">Contact / Support</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Zelo. All rights reserved.</span>
+      <div class="footer-bottom-right">
+        <button class="lang-select" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20M12 2a15.3 15.3 0 0 0 0 20"/></svg>
+          English
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <span class="status-dot"><span class="dot" aria-hidden="true"></span> Status</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -8,7 +8,7 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --bg:      #fffdfc;
+  --bg:      #ffffff;
   --surface: #ffffff;
   --surface-2: #fff5f8;
   --border:  #f1e4e9;
@@ -118,7 +118,7 @@ img, svg { display: block; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 253, 252, 0.85);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }

@@ -635,6 +635,38 @@ img, svg { display: block; }
 .legal-table td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
 
 /* ----------------------------------------------------------------
+   404 — dead-end recovery page, deliberately standalone (no nav/footer)
+   ---------------------------------------------------------------- */
+.notfound-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  gap: 4px;
+}
+.notfound-page .nav-logo { font-size: 1.5rem; margin-bottom: 28px; }
+.notfound-code {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.notfound-page h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.notfound-page p:not(.notfound-code) {
+  color: var(--text-2);
+  max-width: 340px;
+  margin-bottom: 26px;
+}
+
+/* ----------------------------------------------------------------
    RESPONSIVE
    ---------------------------------------------------------------- */
 @media (max-width: 980px) {

@@ -684,18 +684,5 @@ img, svg { display: block; }
 /* ----------------------------------------------------------------
    DARK MODE — follows system preference
    ---------------------------------------------------------------- */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14110f;
-    --surface: #1c1917;
-    --surface-2: #241f1c;
-    --border: #332c28;
-    --text: #f5f1ee;
-    --text-2: #b6ada7;
-    --text-3: #7d7570;
-  }
-  .nav { background: rgba(20, 17, 15, 0.85); }
-  .store-badge { background: #ec4899; }
-  .phone-screen { background: #1c1917; }
-  .ph-icon-btn { color: var(--text); }
-}
+/* Deliberately no dark-mode variant — the site always renders on a
+   white background regardless of the visitor's system theme. */

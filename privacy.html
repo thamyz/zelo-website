@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Zelo</title>
+  <meta name="description" content="How Zelo collects, uses, and protects your data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">Zelo<span class="spark" aria-hidden="true">✦</span></a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#reply-generator">Reply Generator</a>
+        <a href="index.html#faq">FAQ</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn" id="resourcesBtn" aria-expanded="false" aria-haspopup="true">
+            Resources
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu" id="resourcesMenu">
+            <a href="index.html#faq">FAQ</a>
+            <a href="blog.html">Blog</a>
+            <a href="safety.html">Safety</a>
+            <a href="contact.html">Contact Us</a>
+          </div>
+        </div>
+        <a href="contact.html">Support</a>
+      </nav>
+
+      <a class="btn btn-primary nav-cta" href="index.html#download">Download App</a>
+    </div>
+  </header>
+
+  <!-- ================= LEGAL PAGE ================= -->
+  <main class="legal-page">
+    <div class="legal-inner">
+      <p class="legal-eyebrow">Legal</p>
+      <h1>Privacy Policy</h1>
+      <p class="legal-updated">Last updated: August 3, 2026</p>
+
+      <p>This Privacy Policy explains what information Zelo ("we," "us," "Zelo") collects, how we use it, who we share it with, and the choices you have. It applies to the Zelo iOS app.</p>
+
+      <h2>Information We Collect</h2>
+      <ul>
+        <li><strong>Account information.</strong> When you create an account, we collect your email address via Supabase Auth. We do not currently offer social/third-party sign-in.</li>
+        <li><strong>Scan content.</strong> Messages you paste into Zelo, and screenshots you upload for the Scan feature. See "How We Process Your Content" below for exactly what happens to screenshots.</li>
+        <li><strong>AI Coach conversation history.</strong> Your messages with the AI Coach, and the Coach's replies.</li>
+        <li><strong>Zelo Women chat history.</strong> Your conversations with Zelo's AI practice personas.</li>
+        <li><strong>Person-tagging labels.</strong> If you label a scan or thread with a name or descriptor (for example, "Sarah" or "gym girl"), that label is stored as part of your scan history. <strong>Please note:</strong> because these labels can identify a real person you're talking to, they may constitute personal data about that third party, not just about you. Only enter labels you have the right to store.</li>
+        <li><strong>Leaderboard username (paid users only).</strong> By default you appear on the leaderboard as an anonymized "Player #[number]." Paid users may optionally set a visible username.</li>
+        <li><strong>Usage data.</strong> Scan counts, subscription status, and match counts, used to enforce free-tier feature limits and manage your subscription.</li>
+      </ul>
+
+      <h2>How We Process Your Content</h2>
+      <p>Different types of content are processed differently, depending on what's needed to generate a response:</p>
+      <ul>
+        <li><strong>Uploaded screenshots.</strong> When you upload a screenshot, the image is sent directly to OpenAI's API for one-time text extraction (identifying the message in the image). <strong>The image itself is never written to Zelo's database or any storage bucket at any point</strong> — it exists only in your device's memory and in that single OCR request, and is discarded immediately after. Only the extracted text is kept and used to generate your reply suggestion.</li>
+        <li><strong>Pasted or extracted message text.</strong> Sent to DeepSeek's API to generate reply suggestions.</li>
+        <li><strong>AI Coach and Zelo Women chat messages.</strong> Also sent to DeepSeek's API to generate responses. This is the most sensitive category we handle, since it includes the actual text of your conversations.</li>
+      </ul>
+
+      <h2>Third Parties We Share Data With</h2>
+      <div class="legal-table-wrap">
+        <table class="legal-table">
+          <thead>
+            <tr><th>Third party</th><th>What's shared</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>DeepSeek</td>
+              <td>Scan message text, AI Coach messages, Zelo Women chat content</td>
+              <td>Generating reply suggestions and conversational responses</td>
+            </tr>
+            <tr>
+              <td>OpenAI</td>
+              <td>Uploaded screenshot images</td>
+              <td>One-time text extraction (OCR) only — see above</td>
+            </tr>
+            <tr>
+              <td>Supabase</td>
+              <td>Account and app data</td>
+              <td>Backend hosting and database storage</td>
+            </tr>
+            <tr>
+              <td>Apple / Google</td>
+              <td>Subscription/billing events</td>
+              <td>Processing subscriptions via the App Store / Play Store. Zelo does not handle or store your raw payment card information.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Data Retention</h2>
+      <ul>
+        <li><strong>Free users:</strong> scan history is kept for 7 days; up to 2 permanent person threads.</li>
+        <li><strong>Paid users:</strong> scan history is kept for 30 days; unlimited person threads.</li>
+        <li><strong>Uploaded screenshots:</strong> not retained at all — see "How We Process Your Content" above.</li>
+        <li><strong>Account deletion:</strong> if you request account deletion, all associated data is deleted within 30 days, in line with Apple's App Store requirements.</li>
+      </ul>
+
+      <h2>What We Don't Do</h2>
+      <ul>
+        <li>We do not track your location beyond whatever iOS's App Tracking Transparency (ATT) permission itself covers.</li>
+        <li>We do not sell your data to advertisers. See our <a href="do-not-sell.html">Do Not Sell My Data</a> page for more detail.</li>
+        <li>We do not use third-party advertising SDKs.</li>
+      </ul>
+
+      <h2>Your Choices</h2>
+      <ul>
+        <li><strong>Access or delete your data.</strong> You can request access to or deletion of your data at any time by contacting us (see below) or, where available, through in-app settings.</li>
+        <li><strong>Do Not Sell My Data.</strong> We don't sell personal data — see the <a href="do-not-sell.html">Do Not Sell My Data</a> page for details.</li>
+        <li><strong>AI Disclosure.</strong> Zelo uses third-party AI models (DeepSeek and OpenAI) to generate suggestions and process screenshots. See our <a href="ai-disclosure.html">AI Disclosure</a> page for a full explanation of where and how AI is used.</li>
+      </ul>
+
+      <h2>Children's Privacy</h2>
+      <p>Zelo is not directed at, and is not intended for use by, children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us and we will take steps to remove it.</p>
+
+      <h2>Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. If we make material changes, we will provide notice (for example, within the app or by updating the "Last updated" date above).</p>
+
+      <h2>Contact Us</h2>
+      <p>If you have questions about this Privacy Policy, or want to exercise any of the rights described above, contact us at <a href="mailto:zelo.contacts@gmail.com">zelo.contacts@gmail.com</a>.</p>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="nav-logo" href="index.html">Zelo<span class="spark" aria-hidden="true">✦</span></a>
+        <p>Your AI conversation coach for real connections.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.2v13.7a3 3 0 1 1-2.1-2.9v-3.3a6.3 6.3 0 1 0 5.3 6.2V8.4a7.6 7.6 0 0 0 4.4 1.4V6.6A4.4 4.4 0 0 1 16.6 2z"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter / X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7l-5.5-7.2L4.5 22H1.4l8.1-9.3L1 2h7.2l5 6.6L18.9 2z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3.4-.4-5a3 3 0 0 0-2.1-2.1C17.9 4.5 12 4.5 12 4.5s-5.9 0-7.5.4A3 3 0 0 0 2.4 7C2 8.6 2 12 2 12s0 3.4.4 5a3 3 0 0 0 2.1 2.1c1.6.4 7.5.4 7.5.4s5.9 0 7.5-.4A3 3 0 0 0 21.6 17c.4-1.6.4-5 .4-5zM10 15.5v-7l6 3.5z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#reply-generator">Reply Generator</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="index.html#download">Download</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="index.html#faq">FAQ</a>
+        <a href="blog.html">Blog</a>
+        <a href="safety.html">Safety</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="ai-disclosure.html">AI Disclosure</a>
+        <a href="do-not-sell.html">Do Not Sell My Data</a>
+        <a href="contact.html">Contact / Support</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Zelo. All rights reserved.</span>
+      <div class="footer-bottom-right">
+        <button class="lang-select" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20M12 2a15.3 15.3 0 0 0 0 20"/></svg>
+          English
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <span class="status-dot"><span class="dot" aria-hidden="true"></span> Status</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

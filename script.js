@@ -2,6 +2,35 @@
 // Zelo marketing site — script.js
 // ================================================================
 
+// ---- "What does Zelo include?" — click-to-swap screenshots ----
+// Plain tab switching: clicking a feature box (or a dot) makes that
+// screenshot the active one. The cross-fade itself is CSS; this only moves
+// the .is-active class around.
+(function initIncludeTabs() {
+  const shots = document.querySelectorAll('.zx-shot');
+  const boxes = document.querySelectorAll('.zx-box');
+  const dots  = document.querySelectorAll('.zx-dot');
+  if (!shots.length || !boxes.length) return;
+
+  function select(i) {
+    shots.forEach((el, n) => el.classList.toggle('is-active', n === i));
+    boxes.forEach((el, n) => {
+      const on = n === i;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-pressed', String(on));
+    });
+    dots.forEach((el, n) => {
+      const on = n === i;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-selected', String(on));
+    });
+  }
+
+  [...boxes, ...dots].forEach((el) => {
+    el.addEventListener('click', () => select(Number(el.dataset.go)));
+  });
+})();
+
 // ---- FAQ accordion ----
 document.querySelectorAll('.faq-item').forEach((item) => {
   item.addEventListener('click', () => {

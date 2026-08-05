@@ -192,16 +192,69 @@ img, svg { display: block; }
 .nav-cta { flex-shrink: 0; }
 
 /* ----------------------------------------------------------------
-   HERO
+   HERO — scroll-scrubbed sequence
+
+   .hero-track is a tall spacer; .hero-sticky pins inside it for the
+   length of the track. Scroll progress through the track drives the
+   phone's scene states from JS. Nothing here hijacks scroll: the pin is
+   plain `position: sticky`, so the page scrolls at its normal rate the
+   whole way through and releases on its own at the end of the track.
+
+   --track-len is the extra scroll distance spent on the sequence.
+   Desktop wheel/trackpad and mobile touch cover distance very
+   differently, so it is tuned per breakpoint (see RESPONSIVE).
    ---------------------------------------------------------------- */
-.hero { padding: 64px 32px 40px; }
+/* Base = the no-JS / reduced-motion state: an ordinary hero, no pin, phone
+   showing the scan screen. The tall track and the pin are only applied once
+   the scrubber has actually initialised and set .js-scrub on <html>, so the
+   page never ends up with 3+ screens of un-animated pinned hero. */
+.hero-track { position: relative; }
+.hero-sticky { padding: 64px 32px 40px; }
+
+.js-scrub .hero-track {
+  --track-len: 340vh;
+  height: calc(100vh + var(--track-len));
+}
+.js-scrub .hero-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 32px;
+}
+
 .hero-inner {
   max-width: 1180px;
   margin: 0 auto;
+  width: 100%;
   display: grid;
   grid-template-columns: 1fr 480px;
   align-items: center;
   gap: 48px;
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  pointer-events: none;
+}
+.hero-scroll-cue svg { animation: cue-bob 1.8s ease-in-out infinite; }
+@keyframes cue-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(4px); }
 }
 .hero-headline {
   font-size: 3.1rem;
@@ -276,11 +329,69 @@ img, svg { display: block; }
   background: #fff;
   border-radius: 36px;
   overflow: hidden;
-  padding: 30px 16px 14px;
+}
+
+/* Every scene occupies the full screen and is stacked; opacity/transform
+   are written per-frame from scroll progress, so scrubbing back up plays
+   the exact same states in reverse. No CSS transitions on these — a
+   transition would lag behind the scrub and read as stutter. */
+.ph-scene {
+  position: absolute;
+  inset: 0;
+  /* bottom pad clears the tab bar, which is opaque chrome pinned to bottom:0 */
+  padding: 30px 16px 64px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  /* Scan is the resting/no-JS state; the scrubber writes opacity on all four
+     once it takes over. */
+  opacity: 0;
+  /* Scenes clip their own content: the scan body scrolls past the bottom and
+     the swipe card is dragged past the right edge — both must stay inside the
+     phone screen instead of spilling onto the page. */
+  overflow: hidden;
+  text-align: left; /* the mobile hero centers its copy; the phone must not inherit that */
+  will-change: opacity, transform;
 }
+.ph-scene--scan { padding: 0; opacity: 1; }
+/* Without the scrubber there is nothing to reveal, so the scan screen sits at
+   its natural length rather than being deliberately taller than the screen. */
+:root:not(.js-scrub) .ph-scroller .ph-input-card { min-height: 120px; }
+:root:not(.js-scrub) .ph-scroller .ph-who-card { padding: 12px 4px; }
+:root:not(.js-scrub) .ph-reveal { opacity: 1; }
+/* Content scrolling up behind the notch fades out instead of colliding with it */
+.ph-scene--scan::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 34px;
+  background: linear-gradient(#fff 42%, rgba(255,255,255,0));
+  pointer-events: none;
+  z-index: 4;
+}
+.ph-scroller {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  padding: 30px 16px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  will-change: transform;
+}
+/* The scan content is deliberately taller than the screen so the AI Coach
+   card starts below the fold — that's what step 3 of the sequence scrolls
+   down to reveal. These sizes also match the real app, where the paste area
+   is a large textarea and the headline sits big at the top. */
+.ph-scroller .ph-headline { font-size: 1.15rem; }
+.ph-scroller .ph-headline-sub { font-size: 0.72rem; max-width: 160px; }
+.ph-scroller .ph-hero-bubble { width: 48px; height: 48px; border-radius: 16px; }
+.ph-scroller .ph-input-card { min-height: 215px; display: flex; flex-direction: column; }
+.ph-scroller .ph-input-footer { margin-top: auto; }
+.ph-scroller .ph-who-card { padding: 22px 4px; }
+
+/* Elements that stagger in. Base state is the hidden one; the scrubber
+   writes opacity/translate directly. */
+.ph-reveal { opacity: 0; }
 
 .ph-header { display: grid; grid-template-columns: 26px 1fr 26px; align-items: center; }
 .ph-icon-btn {
@@ -367,11 +478,19 @@ img, svg { display: block; }
 
 .ph-trust { text-align: center; font-size: 0.6rem; color: var(--text-3); }
 
+.ph-input-typed { font-size: 0.72rem; color: var(--text); margin-bottom: 20px; line-height: 1.35; }
+
+/* Anchored to the very bottom (not 12px up) so scrolling scan content can
+   never show through the gap beneath it. */
 .ph-tabbar {
-  margin-top: auto;
+  position: absolute;
+  left: 16px; right: 16px; bottom: 0;
+  z-index: 5;
+  background: #fff;
   display: flex; align-items: center; justify-content: space-around;
   border-top: 1px solid var(--border);
-  padding-top: 8px;
+  padding: 8px 0 14px;
+  text-align: left;
 }
 .ph-tab {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
@@ -385,6 +504,211 @@ img, svg { display: block; }
   display: flex; align-items: center; justify-content: center;
   margin-top: -22px;
   box-shadow: 0 0 0 4px #fff, var(--shadow-btn);
+}
+
+/* ---- Scene 2: reply suggestions (mirrors the app's result screen) ---- */
+.ph-sub-header {
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+.ph-back { font-size: 1.2rem; font-weight: 700; color: var(--text-2); line-height: 1; }
+.ph-sub-title { font-size: 0.8rem; font-weight: 800; }
+
+.ph-yr-label { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+.ph-yr-message {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 9px 11px;
+  font-size: 0.66rem;
+  color: var(--text-2);
+  line-height: 1.4;
+  min-height: 84px;
+}
+
+.ph-suggests-row { display: flex; align-items: center; justify-content: space-between; }
+.ph-suggests-label { font-size: 0.7rem; font-weight: 800; }
+.ph-copy-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.58rem; font-weight: 700; color: var(--text-2);
+  border: 1px solid var(--border); border-radius: 999px; padding: 4px 8px;
+}
+
+.ph-yr-carousel { display: flex; gap: 8px; overflow: hidden; padding-top: 2px; flex: 1; min-height: 0; }
+.ph-yr-card {
+  flex: 0 0 62%;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent);
+  background: linear-gradient(180deg,
+              color-mix(in srgb, var(--acc) 4%, white),
+              color-mix(in srgb, var(--acc) 10%, white));
+  padding: 11px 10px 10px;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+/* Second and third cards read as peeks, exactly like the real carousel */
+.ph-yr-card:not(:first-child) { flex-basis: 46%; transform-origin: left center; }
+.ph-yr-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.ph-yr-badge { font-size: 0.52rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acc); }
+.ph-yr-best {
+  font-size: 0.48rem; font-weight: 800;
+  background: #ffe1f0; color: var(--accent-deep);
+  padding: 2px 5px; border-radius: 7px;
+}
+.ph-yr-quote { font-size: 1.5rem; font-weight: 800; color: var(--acc); line-height: 0.6; margin: 10px 0 4px; }
+.ph-yr-text { font-size: 0.6rem; color: var(--text); line-height: 1.45; flex: 1; }
+.ph-yr-btn {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.55rem; font-weight: 700; color: #fff;
+  background: var(--acc);
+  border-radius: 999px; padding: 6px 8px;
+}
+.ph-swipe-hint { text-align: center; font-size: 0.55rem; color: var(--text-3); }
+
+/* ---- Scene 3: practice swipe card, held mid-drag ---- */
+.ph-sec-title { display: flex; align-items: center; gap: 4px; font-size: 0.8rem; font-weight: 800; }
+.ph-sec-sub { font-size: 0.6rem; color: var(--text-2); margin-top: -8px; }
+
+.ph-deck { position: relative; flex: 1; min-height: 0; }
+.ph-swipe-card {
+  position: absolute; inset: 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(28,25,23,0.12);
+  display: flex; flex-direction: column;
+  will-change: transform;
+}
+.ph-swipe-card--back { transform: scale(0.94) translateY(10px); opacity: 0.55; }
+
+.ph-swipe-photo {
+  height: 42%;
+  flex-shrink: 0;
+  position: relative;
+  background: linear-gradient(145deg, #f093fb, #f5576c);
+  display: flex; align-items: center; justify-content: center;
+}
+.ph-swipe-initial { font-size: 2.4rem; font-weight: 700; color: rgba(255,255,255,0.9); }
+.ph-swipe-pill {
+  position: absolute; top: 9px; left: 9px;
+  display: inline-flex; align-items: center; gap: 3px;
+  background: rgba(255,255,255,0.9);
+  color: var(--accent);
+  font-size: 0.5rem; font-weight: 700;
+  padding: 3px 7px; border-radius: 99px;
+}
+
+/* Green LIKE stamp — same green/rotation the app uses, plus a glow so it
+   reads at marketing scale. Opacity is scrubbed with drag distance. */
+.ph-stamp {
+  position: absolute;
+  /* Sits below the Top Match pill rather than colliding with it */
+  top: 44px; left: 12px;
+  font-size: 0.72rem; font-weight: 900; letter-spacing: 0.1em;
+  padding: 3px 8px; border-radius: 6px;
+  border: 2.5px solid;
+  transform: rotate(-12deg);
+  opacity: 0;
+  z-index: 2;
+}
+.ph-stamp--like {
+  color: #22c55e;
+  border-color: #22c55e;
+  background: rgba(34,197,94,0.12);
+  box-shadow: 0 0 14px rgba(34,197,94,0.5), inset 0 0 8px rgba(34,197,94,0.15);
+}
+
+.ph-swipe-body { padding: 9px 11px; display: flex; flex-direction: column; gap: 3px; }
+.ph-swipe-name { font-size: 0.78rem; font-weight: 700; }
+.ph-swipe-occ { font-size: 0.58rem; color: var(--text-2); }
+.ph-swipe-bio { font-size: 0.58rem; color: var(--text-2); margin-top: 3px; }
+.ph-swipe-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
+.ph-tag {
+  font-size: 0.48rem; font-weight: 600;
+  background: var(--surface-2); color: var(--text-2);
+  padding: 3px 6px; border-radius: 99px;
+}
+.ph-mode-pills { display: flex; gap: 4px; margin-top: 7px; }
+.ph-mode-pill {
+  font-size: 0.48rem; font-weight: 700;
+  border: 1px solid var(--border); color: var(--text-2);
+  padding: 3px 7px; border-radius: 99px;
+}
+.ph-mode-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ph-mode-pill.locked { opacity: 0.55; }
+
+/* Touch indicator following the drag */
+.ph-finger {
+  position: absolute;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(28,25,23,0.22);
+  border: 2px solid rgba(255,255,255,0.85);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  top: 46%;
+  left: 50%;
+  margin: -15px 0 0 -15px;
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ph-swipe-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.ph-swipe-btn {
+  flex: 1;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font-size: 0.58rem; font-weight: 700;
+  padding: 9px 6px; border-radius: 14px;
+  border: 1.5px solid var(--border);
+}
+.ph-swipe-btn--skip { color: #ef4444; border-color: rgba(239,68,68,0.25); }
+.ph-swipe-btn--like { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ---- Scene 4: practice chat ---- */
+.ph-chat-header {
+  display: flex; align-items: center; gap: 7px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  flex-shrink: 0;
+}
+.ph-chat-avatar {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: linear-gradient(145deg, #f093fb, #f5576c);
+  color: #fff; font-size: 0.62rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.ph-chat-who { display: flex; flex-direction: column; line-height: 1.2; }
+.ph-chat-who strong { font-size: 0.7rem; }
+.ph-chat-who em { font-style: normal; font-size: 0.52rem; color: #22c55e; }
+
+/* Bubbles sit at the bottom against the composer, the way a real thread does */
+.ph-chat-body { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 9px; overflow: hidden; padding: 4px 0 10px; }
+.ph-msg { display: flex; flex-direction: column; max-width: 82%; }
+.ph-msg--them { align-self: flex-start; align-items: flex-start; }
+.ph-msg--me { align-self: flex-end; align-items: flex-end; }
+.ph-bubble {
+  font-size: 0.6rem; line-height: 1.4;
+  padding: 7px 10px; border-radius: 14px;
+}
+.ph-msg--them .ph-bubble { background: var(--surface-2); color: var(--text); border-bottom-left-radius: 5px; }
+.ph-msg--me .ph-bubble { background: var(--accent); color: #fff; border-bottom-right-radius: 5px; }
+.ph-time { font-size: 0.45rem; color: var(--text-3); margin-top: 2px; }
+
+.ph-chat-input {
+  display: flex; align-items: center; gap: 7px;
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 6px 6px 6px 12px;
+  flex-shrink: 0;
+}
+.ph-chat-field { flex: 1; font-size: 0.58rem; color: var(--text-3); }
+.ph-chat-send {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
 }
 
 /* ----------------------------------------------------------------
@@ -715,10 +1039,30 @@ img, svg { display: block; }
 /* ----------------------------------------------------------------
    RESPONSIVE
    ---------------------------------------------------------------- */
+/* Touch scrolling covers far more distance per gesture than a wheel, so the
+   track is shortened here — the desktop length would take several flicks to
+   get through and would read as the page being stuck. */
 @media (max-width: 980px) {
-  .hero-inner { grid-template-columns: 1fr; }
-  .hero-mock-wrap { order: -1; }
-  .hero-headline { font-size: 2.4rem; }
+  .js-scrub .hero-track { --track-len: 240vh; }
+  .js-scrub .hero-sticky {
+    height: 100vh;
+    height: 100svh; /* avoids the sequence jumping when mobile browser chrome hides */
+    padding: 0 20px;
+  }
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    justify-items: center;
+    text-align: center;
+  }
+  .hero-mock-wrap { order: -1; height: 396px; }
+  .phone { transform: scale(0.645); transform-origin: top center; }
+  .hero-headline { font-size: 1.85rem; margin-bottom: 10px; }
+  .hero-sub { font-size: 0.9rem; margin-bottom: 16px; max-width: 340px; }
+  .store-badges { justify-content: center; }
+  .hero-availability { margin-top: 12px; font-size: 0.75rem; }
+  .hero-scroll-cue { display: none; }
+
   .nav-links { display: none; }
   .reply-gen-inner { grid-template-columns: 1fr; }
   .feature-block, .feature-block.reverse { grid-template-columns: 1fr; gap: 24px; }
@@ -728,6 +1072,21 @@ img, svg { display: block; }
   .faq-grid { grid-template-columns: 1fr; }
   .faq-head { flex-direction: column; align-items: flex-start; gap: 8px; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+
+/* Short desktop windows: the 612px phone plus copy won't fit a 100vh pin,
+   so shrink the phone rather than letting it clip. */
+@media (min-width: 981px) and (max-height: 780px) {
+  .hero-mock-wrap { height: 520px; }
+  .phone { transform: scale(0.84); transform-origin: top center; }
+  .hero-headline { font-size: 2.6rem; }
+}
+
+/* Reduced motion: the scrubber bails out and never sets .js-scrub, so the base
+   (unpinned) hero applies. This just silences the remaining motion. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-cue { display: none; }
+  .hero-scroll-cue svg { animation: none; }
 }
 
 /* ----------------------------------------------------------------

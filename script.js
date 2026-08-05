@@ -1,12 +1,8 @@
 // ================================================================
-// Zelo marketing site — script.js
-// ================================================================
-
-// ================================================================
-// HERO SCROLL SCRUBBER
+// "WHAT DOES ZELO INCLUDE?" — SCROLL SCRUBBER
 //
-// Drives the phone mockup through a sequence of real app states from the
-// page's own scroll position. Two rules make this behave:
+// Drives a flat app screenshot through six real states from the page's own
+// scroll position. Two rules make this behave:
 //
 //   1. Every visual state is a PURE FUNCTION of progress `p` (0→1) through
 //      the track. Nothing is timed, nothing is one-shot, no CSS transitions
@@ -17,94 +13,98 @@
 //      at its normal rate throughout and releases itself at the end of the
 //      track. Outside the track this code does nothing at all.
 // ================================================================
-(function initHeroScrub() {
-  const track = document.getElementById('hero-track');
+(function initIncludeScrub() {
+  const track = document.getElementById('zi-track');
   if (!track) return;
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduceMotion.matches) return; // CSS already unpins; leave the static state alone
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const $ = (id) => document.getElementById(id);
 
-  const scanScene    = $('ph-scene-scan');
-  const repliesScene = $('ph-scene-replies');
-  const swipeScene   = $('ph-scene-swipe');
-  const chatScene    = $('ph-scene-chat');
-  const scroller     = $('ph-scan-scroller');
-  const typedEl      = $('ph-input-typed');
-  const placeholder  = $('ph-input-placeholder');
-  const generateBtn  = $('ph-generate');
-  const coachCard    = $('ph-coach-card');
-  const yrMessage    = $('ph-yr-message');
-  const swipeCard    = $('ph-swipe-card');
-  const stampLike    = $('ph-stamp-like');
-  const finger       = $('ph-finger');
-  const likeBtn      = $('ph-like-btn');
-  const cue          = $('hero-scroll-cue');
-  const tabHome      = $('ph-tab-home');
-  const tabChats     = $('ph-tab-chats');
+  const scanScreen    = $('zi-scan');
+  const repliesScreen = $('zi-replies');
+  const swipeScreen   = $('zi-swipe');
+  const chatScreen    = $('zi-chat');
+  const scroller      = $('zi-scroller');
+  const typedEl       = $('zi-typed');
+  const placeholder   = $('zi-placeholder');
+  const ctaEl         = $('zi-cta');
+  const coachCard     = $('zi-coach');
+  const herMsg        = $('zi-hermsg');
+  const swipeCard     = $('zi-card');
+  const stamp         = $('zi-stamp');
+  const finger        = $('zi-finger');
+  const likeBtn       = $('zi-like');
+  const tabHome       = $('zi-tab-home');
+  const tabChats      = $('zi-tab-chats');
 
-  if (!scanScene || !repliesScene || !swipeScene || !chatScene) return;
+  if (!scanScreen || !repliesScreen || !swipeScreen || !chatScreen) return;
 
-  // Everything above is a precondition for the effect. Only now is it safe to
-  // switch the hero into its tall/pinned form — if any of it were missing the
-  // page would otherwise be left with a giant pinned hero that never animates.
+  // Only now is it safe to switch the section into its tall/pinned form — if
+  // any of the above were missing the page would otherwise be left with a
+  // giant pinned section that never animates.
   document.documentElement.classList.add('js-scrub');
 
-  // The message the user "pastes" — also echoed on the results screen so the
-  // two screens stay consistent, exactly like the real flow.
+  // The message being "pasted" — echoed on the results state so the two
+  // screens stay consistent, exactly like the real flow.
   const MESSAGE = "hey! sorry for the late reply, work has been so crazy this week 😅 what are you up to this weekend?";
-  if (yrMessage) yrMessage.textContent = MESSAGE;
+  if (herMsg) herMsg.textContent = MESSAGE;
 
-  const scanReveals    = scanScene.querySelectorAll('.ph-reveal');
-  const replyReveals   = repliesScene.querySelectorAll('.ph-reveal');
-  const chatReveals    = chatScene.querySelectorAll('.ph-reveal');
+  const scanReveals  = scanScreen.querySelectorAll('.zi-reveal');
+  const replyReveals = repliesScreen.querySelectorAll('.zi-reveal');
+  const chatReveals  = chatScreen.querySelectorAll('.zi-reveal');
+  const steps = track.querySelectorAll('.zi-step');
+  const dots  = track.querySelectorAll('.zi-dot');
 
   // ---- timeline ------------------------------------------------
-  // Each entry is a [start, end] window in overall progress. Tuned so no two
+  // Each entry is a [start, end] window in overall progress, tuned so no two
   // beats overlap in a way that reads as two things happening at once.
   const T = {
-    cue:        [0.00, 0.06],  // scroll affordance fades
-    type:       [0.07, 0.20],  // 1. message types into the input
-    who:        [0.21, 0.33],  // 2. "Who's this about?" cards appear
-    scanScroll: [0.34, 0.45],  // 3. screen scrolls down to the AI Coach banner
-    toReplies:  [0.46, 0.53],  // scene change
-    replyCards: [0.54, 0.66],  // 4. reply suggestions appear
-    toSwipe:    [0.68, 0.74],  // scene change
-    drag:       [0.75, 0.86],  // 5. card dragged right, held before completion
-    toChat:     [0.87, 0.92],  // scene change
-    chatMsgs:   [0.91, 0.985]  // 6. practice chat (lands before the pin releases)
+    type:       [0.02, 0.15],  // 1. message types into the input
+    who:        [0.16, 0.28],  // 2. "Who's this about?" cards appear
+    scanScroll: [0.29, 0.42],  // 3. scrolls down to reveal the AI Coach banner
+    toReplies:  [0.44, 0.51],  // state change
+    replyCards: [0.52, 0.64],  // 4. reply suggestions appear
+    toSwipe:    [0.66, 0.72],  // state change
+    drag:       [0.73, 0.85],  // 5. card dragged right, held before completion
+    toChat:     [0.87, 0.92],  // state change
+    chatMsgs:   [0.91, 0.985]  // 6. practice chat
   };
 
+  // Which caption/dot is active across the run
+  const CAPTIONS = [
+    [0.00, 0.155],  // paste a message
+    [0.155, 0.285], // who's this about
+    [0.285, 0.475], // AI Coach
+    [0.475, 0.695], // reply suggestions
+    [0.695, 0.885], // practice swipe
+    [0.885, 1.01],  // practice chat
+  ];
+
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-  // Normalised progress through a timeline window.
   const seg = (p, [a, b]) => clamp((p - a) / (b - a), 0, 1);
   const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   const easeOut   = (t) => 1 - Math.pow(1 - t, 3);
   const lerp = (a, b, t) => a + (b - a) * t;
 
-  // A scene change is a hand-off, not a 50/50 dissolve: the outgoing screen
-  // clears out over the first ~55% of the window and the incoming one arrives
-  // over the last ~55%. A straight crossfade left both screens legible at
-  // once mid-transition, which read as two screens overlapping.
-  // 0.7 leaves both screens at ~30% mid-handoff: too faint to read as two
-  // overlapping screens, but without the near-blank frame a sharper split gave.
+  // A state change is a hand-off, not a 50/50 dissolve: the outgoing screen
+  // clears out over the first ~70% of the window and the incoming one arrives
+  // over the last ~70%. A straight crossfade leaves both screens legible at
+  // once mid-transition, which reads as two screens overlapping.
   const HANDOFF = 0.7;
   const fadeOutWin = ([a, b]) => [a, a + (b - a) * HANDOFF];
   const fadeInWin  = ([a, b]) => [b - (b - a) * HANDOFF, b];
 
-  function sceneAlpha(p, inWin, outWin) {
+  function screenAlpha(p, inWin, outWin) {
     const fadeIn = inWin ? seg(p, fadeInWin(inWin)) : 1;
     const fadeOut = outWin ? 1 - seg(p, fadeOutWin(outWin)) : 1;
     return Math.min(fadeIn, fadeOut);
   }
-  // Position offset for the incoming/outgoing slide, matched to the same
-  // sub-windows so movement and opacity stay in sync.
   const slideIn  = (p, win) => seg(p, fadeInWin(win));
   const slideOut = (p, win) => seg(p, fadeOutWin(win));
 
-  // Staggered reveal: each element gets its own slice of the window, offset by
-  // its data-reveal index.
+  // Staggered reveal: each element gets its own slice of the window, offset
+  // by its data-reveal index.
   function stagger(els, t, spread = 0.45) {
     const n = els.length;
     els.forEach((el, i) => {
@@ -117,43 +117,37 @@
     });
   }
 
-  // How far the scan screen can scroll internally — measured, not hardcoded,
-  // so it stays correct if the content or phone size changes.
+  // How far the scan body can scroll inside the frame — measured, not
+  // hardcoded, so it stays correct if content or frame size changes.
   let scanScrollMax = 0;
   function measure() {
     if (!scroller) return;
-    const screen = scroller.parentElement; // .ph-scene--scan
-    scanScrollMax = Math.max(0, scroller.offsetHeight - screen.clientHeight);
+    scanScrollMax = Math.max(0, scroller.offsetHeight - scanScreen.clientHeight);
   }
 
   function render(p) {
-    // --- scroll affordance ---
-    if (cue) cue.style.opacity = 1 - seg(p, T.cue);
-
-    // --- scene visibility ---
-    const aScan    = sceneAlpha(p, null,          T.toReplies);
-    const aReplies = sceneAlpha(p, T.toReplies,   T.toSwipe);
-    const aSwipe   = sceneAlpha(p, T.toSwipe,     T.toChat);
-    const aChat    = sceneAlpha(p, T.toChat,      null);
-
-    // Slight vertical offset during hand-off gives the scene change depth
-    // without ever letting two scenes read as overlapping content.
+    // --- screen visibility ---
+    const aScan    = screenAlpha(p, null,        T.toReplies);
+    const aReplies = screenAlpha(p, T.toReplies, T.toSwipe);
+    const aSwipe   = screenAlpha(p, T.toSwipe,   T.toChat);
+    const aChat    = screenAlpha(p, T.toChat,    null);
     const SLIDE = 26;
-    scanScene.style.opacity     = aScan;
-    scanScene.style.transform   = `translateY(${lerp(0, -SLIDE, slideOut(p, T.toReplies))}px)`;
-    scanScene.style.visibility  = aScan    > 0.01 ? 'visible' : 'hidden';
 
-    repliesScene.style.opacity    = aReplies;
-    repliesScene.style.transform  = `translateY(${lerp(SLIDE, 0, slideIn(p, T.toReplies)) + lerp(0, -SLIDE, slideOut(p, T.toSwipe))}px)`;
-    repliesScene.style.visibility = aReplies > 0.01 ? 'visible' : 'hidden';
+    scanScreen.style.opacity    = aScan;
+    scanScreen.style.transform  = `translateY(${lerp(0, -SLIDE, slideOut(p, T.toReplies))}px)`;
+    scanScreen.style.visibility = aScan > 0.01 ? 'visible' : 'hidden';
 
-    swipeScene.style.opacity      = aSwipe;
-    swipeScene.style.transform    = `translateY(${lerp(SLIDE, 0, slideIn(p, T.toSwipe)) + lerp(0, -SLIDE, slideOut(p, T.toChat))}px)`;
-    swipeScene.style.visibility   = aSwipe  > 0.01 ? 'visible' : 'hidden';
+    repliesScreen.style.opacity    = aReplies;
+    repliesScreen.style.transform  = `translateY(${lerp(SLIDE, 0, slideIn(p, T.toReplies)) + lerp(0, -SLIDE, slideOut(p, T.toSwipe))}px)`;
+    repliesScreen.style.visibility = aReplies > 0.01 ? 'visible' : 'hidden';
 
-    chatScene.style.opacity       = aChat;
-    chatScene.style.transform     = `translateY(${lerp(SLIDE, 0, slideIn(p, T.toChat))}px)`;
-    chatScene.style.visibility    = aChat   > 0.01 ? 'visible' : 'hidden';
+    swipeScreen.style.opacity    = aSwipe;
+    swipeScreen.style.transform  = `translateY(${lerp(SLIDE, 0, slideIn(p, T.toSwipe)) + lerp(0, -SLIDE, slideOut(p, T.toChat))}px)`;
+    swipeScreen.style.visibility = aSwipe > 0.01 ? 'visible' : 'hidden';
+
+    chatScreen.style.opacity    = aChat;
+    chatScreen.style.transform  = `translateY(${lerp(SLIDE, 0, slideIn(p, T.toChat))}px)`;
+    chatScreen.style.visibility = aChat > 0.01 ? 'visible' : 'hidden';
 
     // --- 1. message types in ---
     const tType = seg(p, T.type);
@@ -163,11 +157,11 @@
       typedEl.hidden = chars === 0;
       placeholder.style.display = chars === 0 ? '' : 'none';
     }
-    // Get Suggestions is disabled until there's a message — same as the app
-    if (generateBtn) {
+    // Get Suggestions stays disabled until there's a message — same as the app
+    if (ctaEl) {
       const ready = tType > 0.15;
-      generateBtn.style.opacity = ready ? 1 : 0.4;
-      generateBtn.style.filter  = ready ? '' : 'saturate(0.3)';
+      ctaEl.style.opacity = ready ? 1 : 0.4;
+      ctaEl.style.filter  = ready ? '' : 'saturate(0.3)';
     }
 
     // --- 2. who's-this-about cards ---
@@ -177,7 +171,6 @@
     const tScroll = easeInOut(seg(p, T.scanScroll));
     if (scroller) scroller.style.transform = `translateY(${-scanScrollMax * tScroll}px)`;
     if (coachCard) {
-      // Card lifts into focus as it comes into view
       coachCard.style.boxShadow = `0 ${lerp(0, 10, tScroll)}px ${lerp(0, 24, tScroll)}px rgba(236,72,153,${lerp(0, 0.18, tScroll)})`;
       coachCard.style.borderColor = tScroll > 0.5 ? 'var(--accent-border)' : '';
     }
@@ -186,16 +179,13 @@
     stagger(replyReveals, seg(p, T.replyCards), 0.5);
 
     // --- 5. swipe card held mid-drag ---
-    // Deliberately stops at 62% of the way to the commit threshold: the card
-    // never leaves, and no match state is ever reached.
+    // Stops at ~60% of the app's commit threshold: the card never leaves and
+    // no match state is ever reached.
     const tDrag = easeOut(seg(p, T.drag));
-    // ~60% of the app's commit threshold — far enough that the stamp is fully
-    // lit and the intent is unmistakable, but the card never leaves and no
-    // match state is ever reached.
-    const DRAG_MAX = 44;
+    const DRAG_MAX = 48;
     const dragX = lerp(0, DRAG_MAX, tDrag);
     if (swipeCard) swipeCard.style.transform = `translateX(${dragX}px) rotate(${dragX * 0.1}deg)`;
-    if (stampLike) stampLike.style.opacity = clamp(dragX / 28, 0, 1);
+    if (stamp) stamp.style.opacity = clamp(dragX / 30, 0, 1);
     if (finger) {
       finger.style.opacity = clamp(tDrag * 3, 0, 1) * (1 - seg(p, T.toChat));
       finger.style.transform = `translate(${dragX}px, ${lerp(0, -10, tDrag)}px)`;
@@ -209,13 +199,33 @@
     // --- 6. practice chat ---
     stagger(chatReveals, seg(p, T.chatMsgs), 0.5);
 
-    // --- tab bar follows the active scene ---
-    if (tabHome)  tabHome.classList.toggle('ph-tab--active', aSwipe > 0.5);
-    if (tabChats) tabChats.classList.toggle('ph-tab--active', aChat > 0.5);
+    // --- captions + dots follow the active beat ---
+    // The fade windows straddle each boundary (in starts slightly before the
+    // previous one is gone) so there is never a frame with no caption at all —
+    // and the first caption is fully visible at p=0 rather than fading up from
+    // nothing.
+    const F = 0.015;
+    CAPTIONS.forEach(([a, b], i) => {
+      const on = p >= a && p < b;
+      const step = steps[i];
+      if (step) {
+        const fadeIn  = i === 0 ? 1 : seg(p, [a - F, a + F]);
+        const fadeOut = i === CAPTIONS.length - 1 ? 1 : 1 - seg(p, [b - F, b + F]);
+        const o = clamp(Math.min(fadeIn, fadeOut), 0, 1);
+        step.style.opacity = o;
+        step.style.transform = `translateY(${lerp(8, 0, o)}px)`;
+        step.style.visibility = o > 0.01 ? 'visible' : 'hidden';
+      }
+      if (dots[i]) dots[i].classList.toggle('active', on);
+    });
+
+    // --- tab bar follows the active state ---
+    if (tabHome)  tabHome.classList.toggle('active', aSwipe > 0.5);
+    if (tabChats) tabChats.classList.toggle('active', aChat > 0.5);
   }
 
   // ---- scroll plumbing ----
-  // Passive listener + rAF coalescing: one render per frame at most, and the
+  // Passive listener + rAF coalescing: at most one render per frame, and the
   // browser is never blocked from scrolling while we compute.
   let queued = false;
   function onScroll() {
@@ -230,19 +240,16 @@
     });
   }
 
-  function onResize() {
-    measure();
-    onScroll();
-  }
+  function onResize() { measure(); onScroll(); }
 
   measure();
   render(0);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onResize);
-  // Fonts/images landing late change the measured scroll height
   window.addEventListener('load', onResize);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
 })();
+
 
 // ---- FAQ accordion ----
 document.querySelectorAll('.faq-item').forEach((item) => {

@@ -29,16 +29,11 @@
 
   <main id="top">
     <!-- ================= HERO =================
-         The hero is a tall scroll "track" whose inner panel is sticky, so
-         scrolling through the track scrubs the phone through a sequence of
-         real app states instead of moving the page. Every visual state is a
-         pure function of scroll progress (see initHeroScrub in script.js),
-         which is what makes it scrub identically in both directions. The pin
-         releases on its own when the track ends — no scroll hijacking, no
-         scrollTo, no preventDefault anywhere.
+         Deliberately static — one clean shot, no pinning and nothing
+         scrubbable. The scroll-driven sequence lives in "What does Zelo
+         include?" further down the page, not here.
          ========================================================= -->
-    <section class="hero-track" id="hero-track">
-    <div class="hero-sticky">
+    <section class="hero">
       <div class="hero-inner">
         <div class="hero-copy">
           <h1 class="hero-headline">Talk Better.<br>Build Better<br><span class="accent-text">Conversations.</span></h1>
@@ -66,13 +61,9 @@
 
         <div class="hero-mock-wrap">
           <div class="phone-glow" aria-hidden="true"></div>
-          <div class="phone" id="hero-phone" role="img" aria-label="Zelo app walkthrough: pasting a message, picking context, opening AI Coach, reply suggestions, the practice swipe card, and a practice chat">
+          <div class="phone" role="img" aria-label="Zelo app Scan screen showing a message input box, quick context picks, and the AI Coach card">
             <div class="phone-notch"></div>
             <div class="phone-screen">
-
-            <!-- ---------- SCENE 1 · Scan ---------- -->
-            <div class="ph-scene ph-scene--scan" id="ph-scene-scan">
-              <div class="ph-scroller" id="ph-scan-scroller">
 
               <div class="ph-header">
                 <span class="ph-icon-btn">
@@ -96,37 +87,33 @@
               </div>
 
               <div class="ph-input-card">
-                <p class="ph-input-placeholder" id="ph-input-placeholder">Paste a message she sent…</p>
-                <!-- Filled by the scrubber, character by character, from scroll
-                     progress — not a timed typewriter, so it un-types on the
-                     way back up. -->
-                <p class="ph-input-typed" id="ph-input-typed" hidden></p>
+                <p class="ph-input-placeholder">Paste a message she sent…</p>
                 <div class="ph-input-footer">
                   <span class="ph-upload">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                     Upload Screenshot
                   </span>
-                  <span class="ph-generate" id="ph-generate">Get Suggestions <span class="spark" aria-hidden="true">✦</span></span>
+                  <span class="ph-generate">Get Suggestions <span class="spark" aria-hidden="true">✦</span></span>
                 </div>
               </div>
 
-              <p class="ph-who-title ph-reveal" data-reveal="0">Who's this about?</p>
+              <p class="ph-who-title">Who's this about?</p>
               <div class="ph-who-grid">
-                <div class="ph-who-card ph-reveal" data-reveal="1">
+                <div class="ph-who-card">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#ec4899"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
                   <span>Dating</span>
                 </div>
-                <div class="ph-who-card ph-reveal" data-reveal="2">
+                <div class="ph-who-card">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#8b7cf6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
                   <span>Crush</span>
                 </div>
-                <div class="ph-who-card ph-reveal" data-reveal="3">
+                <div class="ph-who-card">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="#ec4899"><path d="M12 2.5l1.9 5.7a3 3 0 0 0 1.9 1.9L21.5 12l-5.7 1.9a3 3 0 0 0-1.9 1.9L12 21.5l-1.9-5.7a3 3 0 0 0-1.9-1.9L2.5 12l5.7-1.9a3 3 0 0 0 1.9-1.9z"/></svg>
                   <span>Other</span>
                 </div>
               </div>
 
-              <div class="ph-coach-card" id="ph-coach-card">
+              <div class="ph-coach-card">
                 <span class="ph-coach-avatar" aria-hidden="true">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="#ec4899"><path d="M12 2.5l1.9 5.7a3 3 0 0 0 1.9 1.9L21.5 12l-5.7 1.9a3 3 0 0 0-1.9 1.9L12 21.5l-1.9-5.7a3 3 0 0 0-1.9-1.9L2.5 12l5.7-1.9a3 3 0 0 0 1.9-1.9z"/></svg>
                 </span>
@@ -139,160 +126,15 @@
 
               <p class="ph-trust">🔒 Your chats are private and secure.</p>
 
-              </div><!-- /.ph-scroller -->
-            </div><!-- /.ph-scene--scan -->
-
-            <!-- ---------- SCENE 2 · Reply suggestions ---------- -->
-            <div class="ph-scene ph-scene--replies" id="ph-scene-replies">
-              <div class="ph-sub-header">
-                <span class="ph-back" aria-hidden="true">‹</span>
-                <span class="ph-sub-title">Your Reply</span>
-              </div>
-
-              <span class="ph-yr-label">Her message</span>
-              <div class="ph-yr-message" id="ph-yr-message"></div>
-
-              <div class="ph-suggests-row">
-                <span class="ph-suggests-label"><span class="spark" aria-hidden="true">✦</span> Zelo Suggests</span>
-                <span class="ph-copy-btn">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  Copy
-                </span>
-              </div>
-
-              <!-- Real card treatment from the app: per-tone accent tint,
-                   uppercase tone badge, Best Match pill on the top-ranked
-                   style, and the actual reply text — not a placeholder label. -->
-              <div class="ph-yr-carousel">
-                <div class="ph-yr-card ph-reveal" data-reveal="0" style="--acc:#f470a7">
-                  <div class="ph-yr-top">
-                    <span class="ph-yr-badge">Smooth</span>
-                    <span class="ph-yr-best">Best Match</span>
-                  </div>
-                  <span class="ph-yr-quote" aria-hidden="true">“</span>
-                  <p class="ph-yr-text">No worries at all — sounds like you earned a quiet weekend. I'm free Saturday if you want to grab that coffee.</p>
-                  <span class="ph-yr-btn">Use this reply</span>
-                </div>
-                <div class="ph-yr-card ph-reveal" data-reveal="1" style="--acc:#4488f6">
-                  <div class="ph-yr-top">
-                    <span class="ph-yr-badge">Direct</span>
-                  </div>
-                  <span class="ph-yr-quote" aria-hidden="true">“</span>
-                  <p class="ph-yr-text">All good. Are you free Saturday? Coffee's on me.</p>
-                  <span class="ph-yr-btn">Use this reply</span>
-                </div>
-                <div class="ph-yr-card ph-reveal" data-reveal="2" style="--acc:#48cba2">
-                  <div class="ph-yr-top">
-                    <span class="ph-yr-badge">Shorter</span>
-                  </div>
-                  <span class="ph-yr-quote" aria-hidden="true">“</span>
-                  <p class="ph-yr-text">no stress. free saturday?</p>
-                  <span class="ph-yr-btn">Use this reply</span>
-                </div>
-              </div>
-
-              <p class="ph-swipe-hint">‹ &nbsp;Swipe for more suggestions&nbsp; ›</p>
-            </div><!-- /.ph-scene--replies -->
-
-            <!-- ---------- SCENE 3 · Practice swipe card (stops mid-drag) ---------- -->
-            <div class="ph-scene ph-scene--swipe" id="ph-scene-swipe">
-              <div class="ph-header">
-                <span class="ph-icon-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                </span>
-                <span class="ph-brand">Zelo<span class="spark" aria-hidden="true">✦</span></span>
-                <span class="ph-icon-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#ec4899"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-                </span>
-              </div>
-
-              <p class="ph-sec-title"><span class="spark" aria-hidden="true">✦</span> Today's Top Match</p>
-              <p class="ph-sec-sub">Handpicked for you. Get to know her better.</p>
-
-              <div class="ph-deck">
-                <div class="ph-swipe-card ph-swipe-card--back" aria-hidden="true"></div>
-                <div class="ph-swipe-card" id="ph-swipe-card">
-                  <div class="ph-swipe-photo">
-                    <span class="ph-swipe-initial" aria-hidden="true">E</span>
-                    <span class="ph-swipe-pill"><span class="spark" aria-hidden="true">✦</span> Top Match</span>
-                  </div>
-                  <span class="ph-stamp ph-stamp--like" id="ph-stamp-like">LIKE ♥</span>
-                  <div class="ph-swipe-body">
-                    <span class="ph-swipe-name">Emily, 20</span>
-                    <span class="ph-swipe-occ">Barista / Uni</span>
-                    <p class="ph-swipe-bio">swipe right if u have a dog 🐶</p>
-                    <div class="ph-swipe-tags">
-                      <span class="ph-tag">🐶 Dogs</span>
-                      <span class="ph-tag">☕ Morning Coffee</span>
-                    </div>
-                    <div class="ph-mode-pills">
-                      <span class="ph-mode-pill">Open</span>
-                      <span class="ph-mode-pill active">Neutral</span>
-                      <span class="ph-mode-pill locked">Cold 🔒</span>
-                    </div>
-                  </div>
-                </div>
-                <!-- Touch indicator — shows the drag is finger-driven -->
-                <span class="ph-finger" id="ph-finger" aria-hidden="true"></span>
-              </div>
-
-              <div class="ph-swipe-actions">
-                <span class="ph-swipe-btn ph-swipe-btn--skip">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                  Skip
-                </span>
-                <span class="ph-swipe-btn ph-swipe-btn--like" id="ph-like-btn">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-                  I'm Interested
-                </span>
-              </div>
-            </div><!-- /.ph-scene--swipe -->
-
-            <!-- ---------- SCENE 4 · Practice chat ---------- -->
-            <div class="ph-scene ph-scene--chat" id="ph-scene-chat">
-              <div class="ph-chat-header">
-                <span class="ph-back" aria-hidden="true">‹</span>
-                <span class="ph-chat-avatar" aria-hidden="true">E</span>
-                <span class="ph-chat-who">
-                  <strong>Emily</strong>
-                  <em>online</em>
-                </span>
-              </div>
-
-              <div class="ph-chat-body">
-                <div class="ph-msg ph-msg--them ph-reveal" data-reveal="0">
-                  <span class="ph-bubble">hey! saw you're into hiking too, any favorite trails around here?</span>
-                  <span class="ph-time">2:40 PM</span>
-                </div>
-                <div class="ph-msg ph-msg--me ph-reveal" data-reveal="1">
-                  <span class="ph-bubble">omg yes!! there's this one trail by the reservoir that's so pretty in the morning, you should come with sometime</span>
-                  <span class="ph-time">2:41 PM</span>
-                </div>
-                <div class="ph-msg ph-msg--them ph-reveal" data-reveal="2">
-                  <span class="ph-bubble">i'd love that, when are you usually free?</span>
-                  <span class="ph-time">2:41 PM</span>
-                </div>
-              </div>
-
-              <div class="ph-chat-input">
-                <span class="ph-chat-field">Type a message…</span>
-                <span class="ph-chat-send" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
-                </span>
-              </div>
-            </div><!-- /.ph-scene--chat -->
-
-              <!-- Tab bar is chrome — sits above every scene, and its active
-                   tab tracks whichever scene is showing. -->
               <div class="ph-tabbar">
-                <span class="ph-tab" id="ph-tab-home">
+                <span class="ph-tab ph-tab--active">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
                   Home
                 </span>
                 <span class="ph-tab-scan">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4a1 1 0 0 0-1 1v3M17 3h3a1 1 0 0 1 1 1v3M7 21H4a1 1 0 0 1-1-1v-3M17 21h3a1 1 0 0 0 1-1v-3"/></svg>
                 </span>
-                <span class="ph-tab" id="ph-tab-chats">
+                <span class="ph-tab">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.7a8.4 8.4 0 1 1 16-3.8z"/></svg>
                   Chats
                 </span>
@@ -300,63 +142,292 @@
 
             </div>
           </div>
-
-          <!-- Scroll affordance — fades out as soon as the sequence starts -->
-          <span class="hero-scroll-cue" id="hero-scroll-cue" aria-hidden="true">
-            Scroll
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
         </div>
       </div>
-    </div><!-- /.hero-sticky -->
     </section>
 
-    <!-- ================= WHAT DOES ZELO INCLUDE ================= -->
-    <section class="feature-explainer" id="features">
-      <h2 class="section-title center">What does Zelo include?</h2>
+    <!-- ================= WHAT DOES ZELO INCLUDE =================
+         Scroll-driven walkthrough. This section is a tall track with a sticky
+         panel; progress through the track scrubs a flat app screenshot through
+         six real states. Every visual state is a pure function of that
+         progress — nothing is timed or one-shot and no CSS transitions are
+         used, which is what makes scrolling back up replay the same states in
+         reverse instead of jumping. Scroll is never hijacked: the pin is plain
+         position:sticky and the listener is passive, so the page scrolls at
+         its normal rate and the pin releases itself at the end of the track.
+         ========================================================= -->
+    <section class="zi-track" id="zi-track">
+      <span id="features" class="anchor-offset" aria-hidden="true"></span>
+      <div class="zi-sticky">
+        <h2 class="section-title center">What does Zelo include?</h2>
 
-      <div class="feature-blocks">
-        <div class="feature-block">
-          <div class="feature-block-img">
-            <img src="assets/feature-scan.png" alt="Zelo Scan screen with a message input box and AI Coach card" loading="lazy">
-          </div>
-          <div class="feature-block-copy">
-            <span class="eyebrow">SCAN</span>
-            <h3>Paste a message, get the right reply</h3>
-            <p>Paste in the text you received, or upload a screenshot of the conversation, and Zelo reads the context to suggest a reply that actually sounds like you.</p>
-          </div>
-        </div>
+        <div class="zi-layout">
+          <!-- Captions — one per beat, only the active one is shown -->
+          <div class="zi-copy">
+            <ol class="zi-steps">
+              <li class="zi-step" data-step="0">
+                <span class="eyebrow">SCAN</span>
+                <h3>Paste a message, get the right reply</h3>
+                <p>Drop in the text you were sent — or upload a screenshot of the conversation — and Zelo reads the context instead of guessing.</p>
+              </li>
+              <li class="zi-step" data-step="1">
+                <span class="eyebrow">CONTEXT</span>
+                <h3>Tell Zelo who it's about</h3>
+                <p>A reply to a first-date text shouldn't sound like a reply to a long-term crush. Pick the context and the tone follows.</p>
+              </li>
+              <li class="zi-step" data-step="2">
+                <span class="eyebrow">AI COACH</span>
+                <h3>AI Coach in your corner</h3>
+                <p>Ask a follow-up and get real coaching, not a canned line — Zelo explains why a reply works so you build the instinct.</p>
+              </li>
+              <li class="zi-step" data-step="3">
+                <span class="eyebrow">SUGGESTIONS</span>
+                <h3>Three tones, three real replies</h3>
+                <p>Every suggestion comes back written out in full, ranked, and labelled by tone — pick the one that actually sounds like you.</p>
+              </li>
+              <li class="zi-step" data-step="4">
+                <span class="eyebrow">PRACTICE</span>
+                <h3>Practice without pressure</h3>
+                <p>Swipe into a practice conversation and rehearse with an AI character across Open, Neutral, and Cold modes before you send anything real.</p>
+              </li>
+              <li class="zi-step" data-step="5">
+                <span class="eyebrow">CONVERSATIONS</span>
+                <h3>Conversations that feel real</h3>
+                <p>She replies like a person, not a chatbot — so the practice actually transfers to the conversation you're nervous about.</p>
+              </li>
+            </ol>
 
-        <div class="feature-block reverse">
-          <div class="feature-block-img">
-            <img src="assets/feature-chat.png" alt="Practicing a conversation with a Zelo Women AI character" loading="lazy">
+            <div class="zi-dots" aria-hidden="true">
+              <span class="zi-dot"></span><span class="zi-dot"></span><span class="zi-dot"></span>
+              <span class="zi-dot"></span><span class="zi-dot"></span><span class="zi-dot"></span>
+            </div>
           </div>
-          <div class="feature-block-copy">
-            <span class="eyebrow">PRACTICE</span>
-            <h3>Practice conversations that feel real</h3>
-            <p>Chat with AI practice characters before you send a real message. Switch between Open, Neutral, and Cold modes to rehearse how different tones might land.</p>
-          </div>
-        </div>
 
-        <div class="feature-block">
-          <div class="feature-block-img">
-            <img src="assets/feature-coach.png" alt="AI Coach explaining why a reply works" loading="lazy">
-          </div>
-          <div class="feature-block-copy">
-            <span class="eyebrow">AI COACH</span>
-            <h3>AI Coach in your corner</h3>
-            <p>Ask a follow-up and get real coaching, not just a canned line. Zelo explains why a reply works, so you build the skill instead of just borrowing the words.</p>
-          </div>
-        </div>
+          <!-- Flat cropped app screenshot — no device bezel, no notch -->
+          <div class="zi-shot" id="zi-shot">
 
-        <div class="feature-block reverse">
-          <div class="feature-block-img">
-            <img src="assets/feature-history.png" alt="Zelo history screen with conversations organized by person" loading="lazy">
-          </div>
-          <div class="feature-block-copy">
-            <span class="eyebrow">HISTORY</span>
-            <h3>Your history, organized</h3>
-            <p>Every scan is saved and tagged by who you're talking to, so you can pick a conversation back up right where you left off instead of digging through old texts.</p>
+            <!-- ---- STATE A · Scan ---- -->
+            <div class="zi-screen zi-screen--scan" id="zi-scan">
+              <div class="zi-scroller" id="zi-scroller">
+                <div class="zi-appbar">
+                  <span class="zi-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </span>
+                  <span class="zi-brand">Zelo<span class="spark" aria-hidden="true">✦</span></span>
+                  <span class="zi-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.7a8.4 8.4 0 1 1 16-3.8z"/></svg>
+                  </span>
+                </div>
+
+                <div class="zi-hero-row">
+                  <div>
+                    <h4 class="zi-h">Get the <span class="accent-text">right</span> words,<br>effortlessly.</h4>
+                    <p class="zi-hsub">Smart, natural replies for any conversation.</p>
+                    <span class="zi-rule" aria-hidden="true"></span>
+                  </div>
+                  <span class="zi-bubble" aria-hidden="true">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+                  </span>
+                </div>
+
+                <div class="zi-input">
+                  <p class="zi-placeholder" id="zi-placeholder">Paste a message she sent…</p>
+                  <!-- Written character by character from scroll progress, so it
+                       un-types on the way back up. -->
+                  <p class="zi-typed" id="zi-typed" hidden></p>
+                  <div class="zi-input-foot">
+                    <span class="zi-upload">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                      Upload Screenshot
+                    </span>
+                    <span class="zi-cta" id="zi-cta">Get Suggestions <span class="spark" aria-hidden="true">✦</span></span>
+                  </div>
+                </div>
+
+                <p class="zi-who-title zi-reveal" data-reveal="0">Who's this about?</p>
+                <div class="zi-who-grid">
+                  <div class="zi-who zi-reveal" data-reveal="1">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#ec4899"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                    <span>Dating</span>
+                  </div>
+                  <div class="zi-who zi-reveal" data-reveal="2">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#8b7cf6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                    <span>Crush</span>
+                  </div>
+                  <div class="zi-who zi-reveal" data-reveal="3">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="#ec4899"><path d="M12 2.5l1.9 5.7a3 3 0 0 0 1.9 1.9L21.5 12l-5.7 1.9a3 3 0 0 0-1.9 1.9L12 21.5l-1.9-5.7a3 3 0 0 0-1.9-1.9L2.5 12l5.7-1.9a3 3 0 0 0 1.9-1.9z"/></svg>
+                    <span>Other</span>
+                  </div>
+                </div>
+
+                <div class="zi-coach" id="zi-coach">
+                  <span class="zi-coach-avatar" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#ec4899"><path d="M12 2.5l1.9 5.7a3 3 0 0 0 1.9 1.9L21.5 12l-5.7 1.9a3 3 0 0 0-1.9 1.9L12 21.5l-1.9-5.7a3 3 0 0 0-1.9-1.9L2.5 12l5.7-1.9a3 3 0 0 0 1.9-1.9z"/></svg>
+                  </span>
+                  <span class="zi-coach-copy">
+                    <strong>AI Coach</strong>
+                    <em>Level up your conversations with personalized tips.</em>
+                  </span>
+                  <span class="zi-coach-btn">Upgrade ›</span>
+                </div>
+
+                <p class="zi-trust">🔒 Your chats are private and secure.</p>
+              </div>
+            </div>
+
+            <!-- ---- STATE B · Reply suggestions ---- -->
+            <div class="zi-screen zi-screen--replies" id="zi-replies">
+              <div class="zi-subbar">
+                <span class="zi-back" aria-hidden="true">‹</span>
+                <span class="zi-subtitle">Your Reply</span>
+              </div>
+
+              <span class="zi-label">Her message</span>
+              <div class="zi-hermsg" id="zi-hermsg"></div>
+
+              <div class="zi-suggests">
+                <span class="zi-suggests-label"><span class="spark" aria-hidden="true">✦</span> Zelo Suggests</span>
+                <span class="zi-copybtn">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy
+                </span>
+              </div>
+
+              <!-- Real card treatment: per-tone accent, uppercase tone badge,
+                   Best Match on the top-ranked style, real reply text. -->
+              <div class="zi-cards">
+                <div class="zi-card zi-reveal" data-reveal="0" style="--acc:#f470a7">
+                  <div class="zi-card-top">
+                    <span class="zi-badge">Smooth</span>
+                    <span class="zi-best">Best Match</span>
+                  </div>
+                  <span class="zi-quote" aria-hidden="true">&ldquo;</span>
+                  <p class="zi-card-text">No worries at all — sounds like you earned a quiet weekend. I'm free Saturday if you want to grab that coffee.</p>
+                  <span class="zi-card-btn">Use this reply</span>
+                </div>
+                <div class="zi-card zi-reveal" data-reveal="1" style="--acc:#4488f6">
+                  <div class="zi-card-top">
+                    <span class="zi-badge">Direct</span>
+                  </div>
+                  <span class="zi-quote" aria-hidden="true">&ldquo;</span>
+                  <p class="zi-card-text">All good. Are you free Saturday? Coffee's on me.</p>
+                  <span class="zi-card-btn">Use this reply</span>
+                </div>
+                <div class="zi-card zi-reveal" data-reveal="2" style="--acc:#48cba2">
+                  <div class="zi-card-top">
+                    <span class="zi-badge">Shorter</span>
+                  </div>
+                  <span class="zi-quote" aria-hidden="true">&ldquo;</span>
+                  <p class="zi-card-text">no stress. free saturday?</p>
+                  <span class="zi-card-btn">Use this reply</span>
+                </div>
+              </div>
+
+              <p class="zi-hint">‹ &nbsp;Swipe for more suggestions&nbsp; ›</p>
+            </div>
+
+            <!-- ---- STATE C · Practice swipe card, held mid-drag ---- -->
+            <div class="zi-screen zi-screen--swipe" id="zi-swipe">
+              <div class="zi-appbar">
+                <span class="zi-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <span class="zi-brand">Zelo<span class="spark" aria-hidden="true">✦</span></span>
+                <span class="zi-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#ec4899"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </span>
+              </div>
+
+              <p class="zi-sec"><span class="spark" aria-hidden="true">✦</span> Today's Top Match</p>
+              <p class="zi-sec-sub">Handpicked for you. Get to know her better.</p>
+
+              <div class="zi-deck">
+                <div class="zi-swipe-card zi-swipe-card--back" aria-hidden="true"></div>
+                <div class="zi-swipe-card" id="zi-card">
+                  <div class="zi-photo">
+                    <span class="zi-initial" aria-hidden="true">E</span>
+                    <span class="zi-pill"><span class="spark" aria-hidden="true">✦</span> Top Match</span>
+                  </div>
+                  <span class="zi-stamp" id="zi-stamp">LIKE ♥</span>
+                  <div class="zi-card-body">
+                    <span class="zi-name">Emily, 20</span>
+                    <span class="zi-occ">Barista / Uni</span>
+                    <p class="zi-bio">swipe right if u have a dog 🐶</p>
+                    <div class="zi-tags">
+                      <span class="zi-tag">🐶 Dogs</span>
+                      <span class="zi-tag">☕ Morning Coffee</span>
+                    </div>
+                    <div class="zi-modes">
+                      <span class="zi-mode">Open</span>
+                      <span class="zi-mode active">Neutral</span>
+                      <span class="zi-mode locked">Cold 🔒</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="zi-finger" id="zi-finger" aria-hidden="true"></span>
+              </div>
+
+              <div class="zi-actions">
+                <span class="zi-act zi-act--skip">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  Skip
+                </span>
+                <span class="zi-act zi-act--like" id="zi-like">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                  I'm Interested
+                </span>
+              </div>
+            </div>
+
+            <!-- ---- STATE D · Practice chat ---- -->
+            <div class="zi-screen zi-screen--chat" id="zi-chat">
+              <div class="zi-chatbar">
+                <span class="zi-back" aria-hidden="true">‹</span>
+                <span class="zi-avatar" aria-hidden="true">E</span>
+                <span class="zi-who-name">
+                  <strong>Emily</strong>
+                  <em>online</em>
+                </span>
+              </div>
+
+              <div class="zi-thread">
+                <div class="zi-msg zi-msg--them zi-reveal" data-reveal="0">
+                  <span class="zi-bub">hey! saw you're into hiking too, any favorite trails around here?</span>
+                  <span class="zi-time">2:40 PM</span>
+                </div>
+                <div class="zi-msg zi-msg--me zi-reveal" data-reveal="1">
+                  <span class="zi-bub">omg yes!! there's this one trail by the reservoir that's so pretty in the morning, you should come with sometime</span>
+                  <span class="zi-time">2:41 PM</span>
+                </div>
+                <div class="zi-msg zi-msg--them zi-reveal" data-reveal="2">
+                  <span class="zi-bub">i'd love that, when are you usually free?</span>
+                  <span class="zi-time">2:41 PM</span>
+                </div>
+              </div>
+
+              <div class="zi-composer">
+                <span class="zi-field">Type a message…</span>
+                <span class="zi-send" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Tab bar is app chrome, shown across every state -->
+            <div class="zi-tabbar">
+              <span class="zi-tab" id="zi-tab-home">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+                Home
+              </span>
+              <span class="zi-tab-scan">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4a1 1 0 0 0-1 1v3M17 3h3a1 1 0 0 1 1 1v3M7 21H4a1 1 0 0 1-1-1v-3M17 21h3a1 1 0 0 0 1-1v-3"/></svg>
+              </span>
+              <span class="zi-tab" id="zi-tab-chats">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.7a8.4 8.4 0 1 1 16-3.8z"/></svg>
+                Chats
+              </span>
+            </div>
+
           </div>
         </div>
       </div>

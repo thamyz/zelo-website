@@ -132,10 +132,10 @@ img, svg { display: block; }
   gap: 24px;
 }
 .nav-logo {
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-size: 1.7rem;
+  font-weight: 900;
   color: var(--accent);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 .nav-links {
   display: flex;
@@ -388,16 +388,46 @@ img, svg { display: block; }
 }
 
 /* ----------------------------------------------------------------
-   FEATURES
+   FEATURE EXPLAINER ("What does Zelo include?")
    ---------------------------------------------------------------- */
-.features { max-width: 1180px; margin: 0 auto; padding: 60px 32px; }
-.feature-grid {
+.feature-explainer { max-width: 1180px; margin: 0 auto; padding: 60px 32px; }
+.feature-blocks {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+.feature-block {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  align-items: center;
+  gap: 56px;
+}
+.feature-block.reverse { grid-template-columns: 1fr 340px; }
+.feature-block.reverse .feature-block-img { order: 2; }
+.feature-block.reverse .feature-block-copy { order: 1; }
+.feature-block-img {
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+.feature-block-img img { width: 100%; height: auto; display: block; }
+.feature-block-copy h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 12px; }
+.feature-block-copy p { font-size: 1rem; color: var(--text-2); line-height: 1.6; max-width: 440px; }
+
+/* ----------------------------------------------------------------
+   WHY CHOOSE ZELO
+   ---------------------------------------------------------------- */
+.why-zelo { max-width: 1180px; margin: 0 auto; padding: 40px 32px 60px; }
+.why-grid {
   margin-top: 36px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
-.feature-card {
+.why-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
@@ -410,8 +440,24 @@ img, svg { display: block; }
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 14px;
 }
-.feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
-.feature-card p { font-size: 0.88rem; color: var(--text-2); line-height: 1.55; }
+.why-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+.why-card p { font-size: 0.88rem; color: var(--text-2); line-height: 1.55; }
+
+/* ----------------------------------------------------------------
+   VALUES STATEMENT (replaces fabricated social-proof numbers)
+   ---------------------------------------------------------------- */
+.values-line {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px 60px;
+  text-align: center;
+}
+.values-line p {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
 
 /* ----------------------------------------------------------------
    REPLY GENERATOR
@@ -675,7 +721,10 @@ img, svg { display: block; }
   .hero-headline { font-size: 2.4rem; }
   .nav-links { display: none; }
   .reply-gen-inner { grid-template-columns: 1fr; }
-  .feature-grid { grid-template-columns: 1fr; }
+  .feature-block, .feature-block.reverse { grid-template-columns: 1fr; gap: 24px; }
+  .feature-block.reverse .feature-block-img, .feature-block.reverse .feature-block-copy { order: initial; }
+  .feature-block-img { max-width: 340px; margin: 0 auto; }
+  .why-grid { grid-template-columns: 1fr; }
   .faq-grid { grid-template-columns: 1fr; }
   .faq-head { flex-direction: column; align-items: flex-start; gap: 8px; }
   .footer-inner { grid-template-columns: 1fr 1fr; }

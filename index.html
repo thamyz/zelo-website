@@ -18,21 +18,8 @@
       <a class="nav-logo" href="#top">Zelo<span class="spark" aria-hidden="true">✦</span></a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#features">Features</a>
-        <a href="#reply-generator">Reply Generator</a>
         <a href="#faq">FAQ</a>
-        <div class="nav-dropdown">
-          <button class="nav-dropdown-btn" id="resourcesBtn" aria-expanded="false" aria-haspopup="true">
-            Resources
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="nav-dropdown-menu" id="resourcesMenu">
-            <a href="#faq">FAQ</a>
-            <a href="blog.html">Blog</a>
-            <a href="safety.html">Safety</a>
-            <a href="contact.html">Contact Us</a>
-          </div>
-        </div>
+        <a href="blog.html">Blog</a>
         <a href="contact.html">Support</a>
       </nav>
 
@@ -45,7 +32,6 @@
     <section class="hero">
       <div class="hero-inner">
         <div class="hero-copy">
-          <span class="pill"><span class="spark" aria-hidden="true">✦</span> AI Conversation Coach</span>
           <h1 class="hero-headline">Talk Better.<br>Build Better<br><span class="accent-text">Conversations.</span></h1>
           <p class="hero-sub">Zelo helps you find the right words, practice with confidence, and connect with ease.</p>
 
@@ -156,33 +142,89 @@
       </div>
     </section>
 
-    <!-- ================= FEATURES ================= -->
-    <section class="features" id="features">
-      <h2 class="section-title center">Everything you need to connect</h2>
+    <!-- ================= WHAT DOES ZELO INCLUDE ================= -->
+    <section class="feature-explainer" id="features">
+      <h2 class="section-title center">What does Zelo include?</h2>
 
-      <div class="feature-grid">
-        <div class="feature-card">
-          <span class="feature-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </span>
-          <h3>Reply Assistant</h3>
-          <p>Paste a message and get natural, confidence-boosting reply suggestions.</p>
+      <div class="feature-blocks">
+        <div class="feature-block">
+          <div class="feature-block-img">
+            <img src="assets/feature-scan.png" alt="Zelo Scan screen with a message input box and AI Coach card" loading="lazy">
+          </div>
+          <div class="feature-block-copy">
+            <span class="eyebrow">SCAN</span>
+            <h3>Paste a message, get the right reply</h3>
+            <p>Paste in the text you received, or upload a screenshot of the conversation, and Zelo reads the context to suggest a reply that actually sounds like you.</p>
+          </div>
         </div>
-        <div class="feature-card">
+
+        <div class="feature-block reverse">
+          <div class="feature-block-img">
+            <img src="assets/feature-chat.png" alt="Practicing a conversation with a Zelo Women AI character" loading="lazy">
+          </div>
+          <div class="feature-block-copy">
+            <span class="eyebrow">PRACTICE</span>
+            <h3>Practice conversations that feel real</h3>
+            <p>Chat with AI practice characters before you send a real message. Switch between Open, Neutral, and Cold modes to rehearse how different tones might land.</p>
+          </div>
+        </div>
+
+        <div class="feature-block">
+          <div class="feature-block-img">
+            <img src="assets/feature-coach.png" alt="AI Coach explaining why a reply works" loading="lazy">
+          </div>
+          <div class="feature-block-copy">
+            <span class="eyebrow">AI COACH</span>
+            <h3>AI Coach in your corner</h3>
+            <p>Ask a follow-up and get real coaching, not just a canned line. Zelo explains why a reply works, so you build the skill instead of just borrowing the words.</p>
+          </div>
+        </div>
+
+        <div class="feature-block reverse">
+          <div class="feature-block-img">
+            <img src="assets/feature-history.png" alt="Zelo history screen with conversations organized by person" loading="lazy">
+          </div>
+          <div class="feature-block-copy">
+            <span class="eyebrow">HISTORY</span>
+            <h3>Your history, organized</h3>
+            <p>Every scan is saved and tagged by who you're talking to, so you can pick a conversation back up right where you left off instead of digging through old texts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY CHOOSE ZELO ================= -->
+    <section class="why-zelo">
+      <h2 class="section-title center">Why choose Zelo?</h2>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+          </span>
+          <h3>No more overthinking</h3>
+          <p>Stop staring at the screen rewriting the same text ten times. Zelo removes the freeze-up moment so you can just reply.</p>
+        </div>
+        <div class="why-card">
           <span class="feature-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </span>
-          <h3>Practice Conversations</h3>
-          <p>Chat with AI characters in a safe space to improve your social skills.</p>
+          <h3>Practice without pressure</h3>
+          <p>Test out a reply on a practice character before you ever send the real thing — a safe space with zero risk of an awkward real-life miss.</p>
         </div>
-        <div class="feature-card">
+        <div class="why-card">
           <span class="feature-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l1.9 5.7a3 3 0 0 0 1.9 1.9L21.5 12l-5.7 1.9a3 3 0 0 0-1.9 1.9L12 21.5l-1.9-5.7a3 3 0 0 0-1.9-1.9L2.5 12l5.7-1.9a3 3 0 0 0 1.9-1.9z"/></svg>
           </span>
-          <h3>Conversation Coaching</h3>
-          <p>Learn what works and why with personalized insights and tips.</p>
+          <h3>Get better every time</h3>
+          <p>AI Coach explains why a reply works, not just what to say — so every conversation makes the next one a little easier.</p>
         </div>
       </div>
+    </section>
+
+    <!-- ================= VALUES STATEMENT (no fabricated stats) ================= -->
+    <section class="values-line">
+      <p>Built for people who freeze up when texting back.</p>
     </section>
 
     <!-- ================= REPLY GENERATOR (visual widget only) ================= -->
@@ -211,39 +253,38 @@
     <section class="faq" id="faq">
       <div class="faq-head">
         <h2 class="section-title">Frequently Asked Questions</h2>
-        <a class="faq-viewall" href="faq.html">View all FAQs →</a>
       </div>
 
       <div class="faq-grid">
         <button class="faq-item" type="button">
-          <span>What is Zelo?</span>
+          <span>I upgraded but still see the free paywall — what do I do?</span>
           <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          <span class="faq-answer">Zelo is an AI conversation coach that helps you find the right words, practice conversations, and build confidence in how you connect with people.</span>
+          <span class="faq-answer">Try closing and reopening the app first — that resyncs your subscription status. If the paywall still shows after that, contact support at <a href="mailto:zelo.contacts@gmail.com">zelo.contacts@gmail.com</a> with your purchase confirmation and we'll fix it.</span>
         </button>
         <button class="faq-item" type="button">
-          <span>How are replies generated?</span>
+          <span>How do I cancel my subscription or free trial?</span>
           <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          <span class="faq-answer">Zelo uses AI to read the context of a message and suggest natural, relevant replies tailored to the conversation.</span>
+          <span class="faq-answer">Zelo subscriptions are billed through the App Store, so cancellation happens there: open Settings on your iPhone → your name → Subscriptions → Zelo → Cancel Subscription.</span>
         </button>
         <button class="faq-item" type="button">
-          <span>Is Zelo free to use?</span>
+          <span>How do I get a refund?</span>
           <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          <span class="faq-answer">Zelo offers a free daily reply, with additional features available to unlock more usage and tools.</span>
+          <span class="faq-answer">Refunds for App Store purchases are handled by Apple, not Zelo directly. Request one at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>, or reach out to us at <a href="mailto:zelo.contacts@gmail.com">zelo.contacts@gmail.com</a> if you need help finding your purchase.</span>
         </button>
         <button class="faq-item" type="button">
-          <span>Can I upload screenshots?</span>
+          <span>The reply suggestions don't sound like me — how do I fix that?</span>
           <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          <span class="faq-answer">Yes — you can upload a screenshot of a conversation and Zelo will read it to suggest a reply.</span>
+          <span class="faq-answer">Try adding a bit more context when you paste a message — who it's from and what you want the tone to be. You can also regenerate for a different option, or tap into AI Coach to steer the reply in the direction you want.</span>
         </button>
         <button class="faq-item" type="button">
-          <span>Does Zelo store my conversations?</span>
+          <span>The app isn't opening or keeps crashing</span>
           <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          <span class="faq-answer">See our Privacy Policy for full details on what's stored and for how long.</span>
+          <span class="faq-answer">Start with a restart of the app, then your phone if that doesn't help. Make sure you're on the latest version from the App Store. Still stuck? Email <a href="mailto:zelo.contacts@gmail.com">zelo.contacts@gmail.com</a> with your device model and iOS version.</span>
         </button>
         <button class="faq-item" type="button">
-          <span>How do I delete my data?</span>
+          <span>How do I delete my scan history or account?</span>
           <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          <span class="faq-answer">You can request account and data deletion from within the app's Settings, or by contacting support.</span>
+          <span class="faq-answer">You can clear individual scan threads from History right in the app. To delete your account entirely, use the delete option in Settings, or email <a href="mailto:zelo.contacts@gmail.com">zelo.contacts@gmail.com</a> — see our <a href="privacy.html">Privacy Policy</a> for how long deletion takes.</span>
         </button>
       </div>
     </section>

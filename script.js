@@ -2,22 +2,6 @@
 // Zelo marketing site — script.js
 // ================================================================
 
-// ---- Resources dropdown ----
-const resourcesBtn = document.getElementById('resourcesBtn');
-const resourcesMenu = document.getElementById('resourcesMenu');
-
-if (resourcesBtn && resourcesMenu) {
-  resourcesBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const open = resourcesMenu.classList.toggle('open');
-    resourcesBtn.setAttribute('aria-expanded', String(open));
-  });
-  document.addEventListener('click', () => {
-    resourcesMenu.classList.remove('open');
-    resourcesBtn.setAttribute('aria-expanded', 'false');
-  });
-}
-
 // ---- FAQ accordion ----
 document.querySelectorAll('.faq-item').forEach((item) => {
   item.addEventListener('click', () => {

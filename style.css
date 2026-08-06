@@ -201,252 +201,53 @@ img, svg { display: block; }
 }
 .nav-signup:hover { border-color: var(--accent-border); color: var(--accent-deep); }
 /* ----------------------------------------------------------------
-   HERO — full-viewport. No reply widget here: the single reply
-   generator lives in the "Try Zelo" section further down.
+   HERO
    ---------------------------------------------------------------- */
-.hero {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  padding: 96px 32px 72px;
-  background: var(--bg);
-}
-
+.hero { padding: 64px 32px 40px; }
 .hero-inner {
-  position: relative;
-  z-index: 1;
   max-width: 1180px;
   margin: 0 auto;
-  width: 100%;
   display: grid;
   grid-template-columns: 1fr 480px;
   align-items: center;
-  gap: 64px;
+  gap: 48px;
 }
-
-/* ---- Left column ---- */
-.hero-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 15px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.72);
-  border: 1px solid var(--accent-border);
-  backdrop-filter: blur(8px);
-  color: var(--accent-deep);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.11em;
-  margin-bottom: 22px;
-}
-
 .hero-headline {
-  font-size: 4rem;
+  font-size: 3.1rem;
   font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.03;
-  margin-bottom: 22px;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin-bottom: 18px;
 }
-.hero-headline-em {
-  position: relative;
-  display: inline-block;
-  color: var(--accent);
-  font-style: italic;
-  font-weight: 800;
-  padding-right: 6px;
-}
-.hero-underline {
-  position: absolute;
-  left: 0;
-  right: 6px;
-  bottom: -0.16em;
-  width: 100%;
-  height: 0.16em;
-  color: var(--accent);
-  opacity: 0.55;
-}
-
 .hero-sub {
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   color: var(--text-2);
-  max-width: 430px;
-  line-height: 1.62;
-  margin-bottom: 34px;
+  max-width: 420px;
+  margin-bottom: 28px;
 }
 
-.hero-feats {
-  list-style: none;
+.store-badges { display: flex; gap: 12px; flex-wrap: wrap; }
+.store-badge {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 26px;
-}
-.hero-feat { display: flex; align-items: center; gap: 10px; }
-.hero-feat-icon {
-  flex-shrink: 0;
-  width: 38px; height: 38px;
-  border-radius: 11px;
-  background: rgba(255,255,255,0.8);
-  border: 1px solid var(--accent-border);
-  color: var(--accent);
-  display: flex; align-items: center; justify-content: center;
-  backdrop-filter: blur(6px);
-}
-.hero-feat-copy { display: flex; flex-direction: column; line-height: 1.3; }
-.hero-feat-copy strong { font-size: 0.86rem; font-weight: 700; }
-.hero-feat-copy em { font-style: normal; font-size: 0.86rem; color: var(--text-3); }
-
-/* ================================================================
-   REPLY GENERATOR WIDGET (hero)
-   Reads as the premium object on the page without borrowing the
-   reference's dark purple: warm cream-to-blush gradient, pink-tinted
-   border, layered pink-cast shadow, pink glow on the send control.
-   Presentational only — no backend behind it yet.
-   ================================================================ */
-.rg {
-  position: relative;
-  border-radius: 30px;
-  padding: 26px;
-  background: linear-gradient(168deg, #ffffff 0%, #fff8fb 46%, #fff1f6 100%);
-  border: 1px solid rgba(236,72,153,0.18);
-  box-shadow:
-    0 1px 0 rgba(255,255,255,0.9) inset,
-    0 30px 70px rgba(236,72,153,0.14),
-    0 10px 26px rgba(28,25,23,0.07);
-}
-
-.rg-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
-.rg-title { display: inline-flex; align-items: center; gap: 8px; font-size: 1rem; font-weight: 800; }
-.rg-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  color: var(--accent-deep);
-  font-size: 0.74rem; font-weight: 600;
-  padding: 6px 12px; border-radius: 999px;
-}
-.rg-badge strong { font-weight: 800; }
-
-.rg-field { position: relative; }
-.rg-input {
-  width: 100%;
-  min-height: 150px;
-  resize: none;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: rgba(255,255,255,0.86);
-  padding: 16px 18px 34px;
-  font: inherit;
-  font-size: 0.98rem;
-  color: var(--text);
-  line-height: 1.55;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
-.rg-input::placeholder { color: var(--text-3); }
-.rg-input:focus {
-  outline: none;
-  border-color: var(--accent-border);
-  box-shadow: 0 0 0 4px rgba(236,72,153,0.09);
-}
-.rg-count {
-  position: absolute;
-  right: 16px; bottom: 12px;
-  font-size: 0.76rem;
-  color: var(--text-3);
-  pointer-events: none;
-}
-
-.rg-tools { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-.rg-tool {
-  flex: 1 1 0;
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  background: rgba(255,255,255,0.8);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 12px 14px;
-  font-size: 0.86rem; font-weight: 600;
-  color: var(--text-2);
-  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
-}
-.rg-tool span { color: var(--text-3); font-weight: 500; }
-.rg-tool svg { color: var(--accent); }
-.rg-tool:hover { border-color: var(--accent-border); color: var(--text); background: #fff; }
-
-.rg-go { display: flex; flex-direction: column; align-items: center; margin-top: 24px; }
-.rg-send {
-  position: relative;
-  width: 84px; height: 84px;
-  border-radius: 50%;
-  border: none;
-  background: linear-gradient(145deg, #f472b6, #ec4899 55%, #db2777);
-  display: flex; align-items: center; justify-content: center;
-  box-shadow:
-    0 0 0 8px rgba(236,72,153,0.10),
-    0 0 0 18px rgba(236,72,153,0.05),
-    0 16px 34px rgba(236,72,153,0.38);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-.rg-send:hover { transform: translateY(-2px) scale(1.03); }
-.rg-send:active { transform: scale(0.97); }
-.rg-send svg { margin-left: -3px; }
-.rg-go-label { margin-top: 14px; font-size: 1rem; font-weight: 800; }
-.rg-go-hint { margin-top: 3px; font-size: 0.8rem; color: var(--text-3); }
-
-.rg-privacy {
-  display: flex; align-items: center; justify-content: center; gap: 7px;
-  margin-top: 20px;
-  font-size: 0.82rem;
-  color: var(--text-3);
-}
-
-/* ---- Sign-up gate / result slot ---- */
-.rg-slot { margin-top: 20px; }
-.rg-gate {
-  border: 1px solid var(--accent-border);
-  background: rgba(255,255,255,0.9);
-  border-radius: 18px;
-  padding: 18px;
-}
-.rg-gate h3 { font-size: 0.98rem; font-weight: 800; margin-bottom: 4px; }
-.rg-gate p { font-size: 0.85rem; color: var(--text-2); margin-bottom: 14px; }
-.rg-gate-row { display: flex; gap: 9px; }
-.rg-gate-input {
-  flex: 1;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 11px 14px;
-  font: inherit;
-  font-size: 0.9rem;
-  color: var(--text);
-  background: #fff;
-}
-.rg-gate-input:focus { outline: none; border-color: var(--accent-border); box-shadow: 0 0 0 3px rgba(236,72,153,0.09); }
-.rg-gate-btn {
-  flex-shrink: 0;
-  background: var(--accent);
+  align-items: center;
+  gap: 10px;
+  background: #14110f;
   color: #fff;
-  border: none;
-  border-radius: 12px;
-  padding: 11px 18px;
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: var(--r-sm);
+  transition: transform 0.15s ease;
 }
-.rg-gate-btn:hover { background: var(--accent-deep); }
-.rg-gate-err { margin-top: 9px; font-size: 0.8rem; color: #dc2626; }
-.rg-gate-note { margin-top: 11px; font-size: 0.75rem; color: var(--text-3); }
+.store-badge:hover { transform: translateY(-2px); }
+.store-badge span { display: flex; flex-direction: column; line-height: 1.2; }
+.store-badge em { font-style: normal; font-size: 0.62rem; opacity: 0.8; }
+.store-badge strong { font-size: 0.92rem; font-weight: 700; }
 
-.rg-result {
-  border: 1px solid var(--accent-border);
-  background: var(--accent-soft);
-  border-radius: 18px;
-  padding: 16px 18px;
-  font-size: 0.92rem;
-  line-height: 1.55;
+.hero-availability {
+  margin-top: 18px;
+  font-size: 0.85rem;
+  color: var(--text-3);
+  letter-spacing: 0.02em;
 }
-.rg-result strong { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 7px; }
 
 /* ---- Hero device wrapper ---- */
 .hero-mock-wrap { position: relative; display: flex; justify-content: center; }
@@ -651,54 +452,6 @@ img, svg { display: block; }
   color: var(--text);
 }
 
-/* ----------------------------------------------------------------
-   REPLY GENERATOR
-   ---------------------------------------------------------------- */
-.reply-gen {
-  position: relative;
-  background: var(--surface-2);
-  padding: 84px 32px;
-  overflow: hidden;          /* keeps the blurred orbs inside the section */
-  isolation: isolate;
-}
-
-/* ---- Cursor-reactive gradient orbs (decorative, this section only) ----
-   Travel is deliberately large: these are ~40vw wide with a 78px blur, so a
-   small offset is invisible. The first pass moved them only ~13px, which was
-   technically working but impossible to see. */
-.rg-orbs {
-  position: absolute;
-  /* Fixed overscan, not a percentage: on the tall stacked mobile layout a
-     percentage pushed the orbs hundreds of px outside the section and they
-     stopped being visible at all. */
-  inset: -140px;
-  z-index: 0;
-  pointer-events: none;
-}
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(78px);
-  will-change: transform;
-  transition: transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-.orb--1 { width: 40vw; height: 40vw; left: -4%;  top: -6%;    background: radial-gradient(circle, rgba(236,72,153,0.58), transparent 66%); }
-.orb--2 { width: 34vw; height: 34vw; right: -2%; top: -12%;   background: radial-gradient(circle, rgba(255,163,110,0.55), transparent 66%); }
-.orb--3 { width: 38vw; height: 38vw; left: 26%;  bottom: -26%; background: radial-gradient(circle, rgba(244,114,182,0.58), transparent 66%); }
-.orb--4 { width: 30vw; height: 30vw; right: 14%; bottom: -18%; background: radial-gradient(circle, rgba(197,176,247,0.50), transparent 66%); }
-
-/* Content sits above the orbs */
-.reply-gen-inner {
-  position: relative;
-  z-index: 1;              /* above the orbs */
-  max-width: 1180px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 500px;
-  gap: 56px;
-  align-items: center;
-}
-.reply-gen-copy p { color: var(--text-2); margin-top: 10px; max-width: 380px; }
 /* ================================================================
    SIGN-UP MODAL
    Same structure the app uses for .scan-modal: dimmed blurred backdrop,
@@ -991,31 +744,11 @@ img, svg { display: block; }
    RESPONSIVE
    ---------------------------------------------------------------- */
 @media (max-width: 980px) {
-  /* Hero: stacked, copy above the phone shot. Height grows past the viewport
-     here — forcing 100vh on a phone squeezes the content. */
-  .hero { min-height: auto; padding: 40px 20px 56px; }
-  .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+  .hero-inner { grid-template-columns: 1fr; }
   .hero-mock-wrap { order: -1; }
-  .hero-headline { font-size: 2.6rem; }
-  .hero-sub { font-size: 1rem; margin-bottom: 26px; }
-  .hero-feats { gap: 12px 18px; }
-  .hero-feat-copy strong, .hero-feat-copy em { font-size: 0.8rem; }
+  .hero-headline { font-size: 2.4rem; }
   .nav-signup { display: none; }   /* nav is already tight at this width */
   .nav-links { display: none; }
-
-  /* Try Zelo */
-  .reply-gen { padding: 56px 20px; }
-  .reply-gen-inner { grid-template-columns: 1fr; }
-  .rg { padding: 20px; border-radius: 24px; }
-  .rg-input { min-height: 120px; }
-  .rg-tools { flex-direction: column; }
-  .rg-send { width: 72px; height: 72px; }
-  .rg-orbs { inset: -90px; }
-  .orb { filter: blur(52px); }
-  .orb--1 { width: 78vw; height: 78vw; }
-  .orb--2 { width: 68vw; height: 68vw; }
-  .orb--3 { width: 74vw; height: 74vw; }
-  .orb--4 { width: 60vw; height: 60vw; }
   .zmodal-card { padding: 28px 22px 20px; }
   /* Screenshot on top, feature boxes below */
   .zx { padding: 48px 20px 56px; }
@@ -1033,11 +766,6 @@ img, svg { display: block; }
   .faq-grid { grid-template-columns: 1fr; }
   .faq-head { flex-direction: column; align-items: flex-start; gap: 8px; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
-}
-
-/* Reduced motion: orbs hold their resting position instead of drifting. */
-@media (prefers-reduced-motion: reduce) {
-  .orb { transition: none; }
 }
 
 /* ----------------------------------------------------------------

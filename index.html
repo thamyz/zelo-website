@@ -67,26 +67,9 @@
                then get the reply. Both screenshots already contain the iOS
                status bar, so the frame deliberately draws no notch of its
                own. No glow/tint behind the phones — plain page background.
-               Deliberately NOT a straight row: the two frames are offset in
-               height and tilted a few degrees each, connected by a hand-drawn
-               curved arrow rather than a straight one. -->
+               No connecting line between them — just the two offset,
+               tilted frames. -->
           <div class="hero-devices">
-            <!-- viewBox is the .hero-devices container's own desktop coordinate
-                 space (610x700); preserveAspectRatio="none" lets it stretch
-                 to match the container exactly at every breakpoint (mobile's
-                 container is a uniform ~0.533 scale copy, so this reproduces
-                 the identical curve at the smaller size with no separate
-                 path needed). Start/end points are the true geometric
-                 middle of each phone's facing edge — computed from the
-                 phones' actual position/size/rotation, not eyeballed — so
-                 the line originates at phone A's middle and the arrowhead
-                 lands pointing into phone B's middle. -->
-            <!-- Simple straight line, phone A's middle to phone B's middle —
-                 same anchor points as before, no loop, no arrowhead. -->
-            <svg class="hero-flow-line" viewBox="0 0 610 700" preserveAspectRatio="none" fill="none" aria-hidden="true">
-              <path d="M259 396 L350 290" stroke="#ec4899" stroke-width="4" stroke-linecap="round" fill="none"/>
-            </svg>
-
             <div class="device hero-device hero-device--a">
               <span class="device-btn device-btn--action" aria-hidden="true"></span>
               <span class="device-btn device-btn--volup" aria-hidden="true"></span>

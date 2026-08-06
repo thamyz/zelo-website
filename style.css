@@ -336,11 +336,11 @@ img, svg { display: block; }
 .device-btn--voldn  { left: -3px; top: 210px; height: 58px; }
 .device-btn--power  { right: -3px; top: 168px; height: 92px; }
 
-/* ---- Hero: paste -> reply, two large offset devices with a curved arrow ----
+/* ---- Hero: paste -> reply, two large offset devices ----
    Both frames are the same shared .device component. Deliberately NOT a
    straight row: --a sits lower and tilted left, --b sits higher and tilted
-   right, connected by a hand-drawn curved line (.hero-flow-line) instead of
-   a straight arrow, so the pair reads as a composition, not a grid. */
+   right, so the pair reads as a composition, not a grid. No connecting
+   line between them. */
 .hero-devices {
   position: relative;
   width: 610px;
@@ -359,17 +359,6 @@ img, svg { display: block; }
 
 .hero-device--a { left: 0;   top: 130px; transform: rotate(-7deg); }
 .hero-device--b { right: 0;  top: 20px;  transform: rotate(5deg); }
-
-/* Fills the container exactly (not a fixed pixel size) so it scales with
-   .hero-devices at every breakpoint — see the preserveAspectRatio note on
-   the element itself in the markup. */
-.hero-flow-line {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
 
 /* ================================================================
    "WHAT DOES ZELO INCLUDE?" — click-to-swap tabs

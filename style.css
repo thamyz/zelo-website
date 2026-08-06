@@ -211,7 +211,12 @@ img, svg { display: block; }
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 96px 32px 48px;
+  /* Symmetric top/bottom padding — the previous 96/48 split, combined with
+     flex centering, made the content sit low with a bigger gap above than
+     below on tall viewports. Equal padding means the same true-centered
+     result no matter how the page is entered (fresh load, or scrolling back
+     up via the logo link). */
+  padding: 64px 32px;
 }
 .hero-inner {
   max-width: 1180px;
@@ -355,12 +360,15 @@ img, svg { display: block; }
 .hero-device--a { left: 0;   top: 130px; transform: rotate(-7deg); }
 .hero-device--b { right: 0;  top: 20px;  transform: rotate(5deg); }
 
+/* Fills the container exactly (not a fixed pixel size) so it scales with
+   .hero-devices at every breakpoint — see the preserveAspectRatio note on
+   the element itself in the markup. */
 .hero-flow-line {
   position: absolute;
-  left: 155px;
-  top: 30px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
-  overflow: visible;
 }
 
 /* ================================================================
@@ -767,7 +775,11 @@ img, svg { display: block; }
   display: grid;
   grid-template-columns: 1fr 300px;
   gap: 56px;
-  align-items: start;
+  /* Stretch (not start) — the side card takes the same height as the form
+     column instead of sizing to its own short content, so centering its
+     content vertically (below) moves it down within the card without
+     changing the outer card's own footprint on the page. */
+  align-items: stretch;
 }
 
 .support-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
@@ -850,18 +862,25 @@ img, svg { display: block; }
 .support-side {
   border: 1px solid var(--border);
   border-radius: 20px;
-  padding: 48px 26px 30px;
+  padding: 30px 26px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  /* Vertically centers the icon+heading+paragraphs as a block within the
+     card's full (stretched) height, which is what actually pushes them
+     down from the top edge — a fixed padding value can't do that once the
+     card's height depends on its sibling column. */
+  justify-content: center;
   gap: 16px;
 }
 /* Real cropped icon asset, not a hand-built SVG — the pink circle, bubble
-   and sparkle are all baked into the image itself. */
+   and sparkle are all baked into the image itself. Centered horizontally
+   while the heading/paragraphs below stay left-aligned. */
 .support-side-icon {
   width: 136px;
   height: auto;
   margin-bottom: 6px;
+  align-self: center;
 }
 .support-side h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
 .support-side p { font-size: 0.88rem; color: var(--text-2); line-height: 1.56; }
@@ -934,9 +953,11 @@ img, svg { display: block; }
      frames + curved line fit one row without crowding a narrow viewport.
      This comes after the .zx-stage override so it wins at equal specificity. */
   /* A true miniature of the desktop composition (uniform ~0.533 scale of
-     every measurement: container, frame chrome, offsets, and the curved
-     line together) so the gap the line runs through scales along with it
-     instead of getting swallowed between the phones. */
+     every measurement: container, frame chrome and offsets) so the gap the
+     line runs through scales along with it. The line itself needs no
+     override here — it fills .hero-devices via inset:0/100%/100% and
+     preserveAspectRatio="none", so it rescales automatically with the
+     container instead of needing its own recomputed position. */
   .hero-devices { width: 325px; height: 373px; }
   .hero-device { --screen-w: 128px; --bezel: 5px; --radius: 22px; }
   .hero-device .device-btn--action { top: 39px; height: 14px; }
@@ -945,7 +966,6 @@ img, svg { display: block; }
   .hero-device .device-btn--power  { top: 72px; height: 39px; }
   .hero-device--a { top: 69px; }
   .hero-device--b { top: 11px; }
-  .hero-flow-line { left: 83px; top: 16px; width: 117px; height: 341px; }
   .zx-box { padding: 15px 16px; gap: 12px; }
   .zx-copy strong { font-size: 0.95rem; }
   .zx-copy em { font-size: 0.83rem; }

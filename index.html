@@ -71,14 +71,24 @@
                height and tilted a few degrees each, connected by a hand-drawn
                curved arrow rather than a straight one. -->
           <div class="hero-devices">
-            <svg class="hero-flow-line" width="220" height="640" viewBox="0 0 220 640" fill="none" aria-hidden="true">
-              <path d="M40 580
-                       C 92 560, 96 508, 54 500
-                       C 14 492, 8 542, 54 553
-                       C 82 560, 122 530, 142 468
-                       C 165 398, 172 300, 168 108"
+            <!-- viewBox is the .hero-devices container's own desktop coordinate
+                 space (610x700); preserveAspectRatio="none" lets it stretch
+                 to match the container exactly at every breakpoint (mobile's
+                 container is a uniform ~0.533 scale copy, so this reproduces
+                 the identical curve at the smaller size with no separate
+                 path needed). Start/end points are the true geometric
+                 middle of each phone's facing edge — computed from the
+                 phones' actual position/size/rotation, not eyeballed — so
+                 the line originates at phone A's middle and the arrowhead
+                 lands pointing into phone B's middle. -->
+            <svg class="hero-flow-line" viewBox="0 0 610 700" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path d="M259 396
+                       C 300 410, 320 445, 290 450
+                       C 255 456, 235 420, 268 402
+                       C 300 386, 330 340, 320 305
+                       C 315 295, 330 290, 350 290"
                     stroke="#ec4899" stroke-width="4" stroke-linecap="round" fill="none"/>
-              <path d="M154 122 L168 104 L184 120" stroke="#ec4899" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M338 280 L350 290 L338 300" stroke="#ec4899" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             </svg>
 
             <div class="device hero-device hero-device--a">

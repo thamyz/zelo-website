@@ -66,9 +66,22 @@
           <!-- Two real device screenshots showing the flow: paste a message,
                then get the reply. Both screenshots already contain the iOS
                status bar, so the frame deliberately draws no notch of its
-               own. No glow/tint behind the phones — plain page background. -->
+               own. No glow/tint behind the phones — plain page background.
+               Deliberately NOT a straight row: the two frames are offset in
+               height and tilted a few degrees each, connected by a hand-drawn
+               curved arrow rather than a straight one. -->
           <div class="hero-devices">
-            <div class="device hero-device">
+            <svg class="hero-flow-line" width="220" height="640" viewBox="0 0 220 640" fill="none" aria-hidden="true">
+              <path d="M40 580
+                       C 92 560, 96 508, 54 500
+                       C 14 492, 8 542, 54 553
+                       C 82 560, 122 530, 142 468
+                       C 165 398, 172 300, 168 108"
+                    stroke="#ec4899" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <path d="M154 122 L168 104 L184 120" stroke="#ec4899" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+
+            <div class="device hero-device hero-device--a">
               <span class="device-btn device-btn--action" aria-hidden="true"></span>
               <span class="device-btn device-btn--volup" aria-hidden="true"></span>
               <span class="device-btn device-btn--voldn" aria-hidden="true"></span>
@@ -79,11 +92,7 @@
               </div>
             </div>
 
-            <span class="hero-flow-arrow" aria-hidden="true">
-              <svg width="34" height="20" viewBox="0 0 40 24" fill="none"><path d="M2 12h32M26 4l8 8-8 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-
-            <div class="device hero-device">
+            <div class="device hero-device hero-device--b">
               <span class="device-btn device-btn--action" aria-hidden="true"></span>
               <span class="device-btn device-btn--volup" aria-hidden="true"></span>
               <span class="device-btn device-btn--voldn" aria-hidden="true"></span>

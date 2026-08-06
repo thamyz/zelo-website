@@ -40,16 +40,6 @@
          still resolve — the store badges that used to carry it were part of the
          old hero layout. Nothing outside the hero was changed to accommodate it. -->
     <section class="hero" id="hero"><span id="download" class="anchor-offset" aria-hidden="true"></span>
-      <!-- Cursor-reactive gradient orbs. Purely decorative, and scoped to this
-           section only — the listener lives on .hero, so nothing below the fold
-           is affected. -->
-      <div class="hero-orbs" id="hero-orbs" aria-hidden="true">
-        <span class="orb orb--1"></span>
-        <span class="orb orb--2"></span>
-        <span class="orb orb--3"></span>
-        <span class="orb orb--4"></span>
-      </div>
-
       <div class="hero-inner">
         <div class="hero-copy">
           <span class="hero-pill"><span class="spark" aria-hidden="true">✦</span> AI REPLY ASSISTANT</span>
@@ -87,49 +77,21 @@
           </ul>
         </div>
 
-        <!-- ---------- Reply generator widget ----------
-             Presentational only. The visual design here is its own thing and
-             does not mirror the real app's reply UI — that's deliberate for the
-             hero. The Get Reply button is gated behind sign-up (see script.js);
-             no backend is wired up yet. -->
-        <div class="rg" id="rg">
-          <div class="rg-head">
-            <span class="rg-title"><span class="spark" aria-hidden="true">✦</span> Start a new reply</span>
-            <span class="rg-badge"><span class="spark" aria-hidden="true">⚡</span><span><strong>1 free reply</strong> left</span></span>
+        <div class="hero-mock-wrap">
+          <div class="phone-glow" aria-hidden="true"></div>
+          <!-- Real device screenshot (Scan result screen) in a photorealistic
+               frame. The iOS status bar is part of the screenshot itself — the
+               frame deliberately draws no notch or status bar of its own. -->
+          <div class="device">
+            <span class="device-btn device-btn--action" aria-hidden="true"></span>
+            <span class="device-btn device-btn--volup" aria-hidden="true"></span>
+            <span class="device-btn device-btn--voldn" aria-hidden="true"></span>
+            <span class="device-btn device-btn--power" aria-hidden="true"></span>
+            <div class="device-screen">
+              <img src="assets/shot-scan-result.png" width="774" height="1678"
+                   alt="Zelo app showing reply suggestions for a received message, with Smooth, Direct and Shorter tone cards">
+            </div>
           </div>
-
-          <div class="rg-field">
-            <label class="sr-only" for="rg-input">Their message</label>
-            <textarea id="rg-input" class="rg-input" maxlength="500" placeholder="Paste their message here…"></textarea>
-            <span class="rg-count"><span id="rg-count">0</span>/500</span>
-          </div>
-
-          <div class="rg-tools">
-            <button class="rg-tool" type="button" id="rg-context">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-              Add context <span>(optional)</span>
-            </button>
-            <button class="rg-tool" type="button" id="rg-upload">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-              Upload screenshot
-            </button>
-          </div>
-
-          <div class="rg-go">
-            <button class="rg-send" type="button" id="rg-send" aria-label="Get Reply">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
-            </button>
-            <span class="rg-go-label">Get Reply</span>
-            <span class="rg-go-hint">Press Enter ↵</span>
-          </div>
-
-          <!-- Sign-up gate + result share this slot -->
-          <div class="rg-slot" id="rg-slot" hidden></div>
-
-          <p class="rg-privacy">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-            Your chats are private and never stored.
-          </p>
         </div>
       </div>
     </section>
@@ -246,24 +208,67 @@
       <p>Built for people who freeze up when texting back.</p>
     </section>
 
-    <!-- ================= REPLY GENERATOR (visual widget only) ================= -->
+    <!-- ================= TRY ZELO — reply generator =================
+         The single reply-generator on the page. Presentational: the design is
+         its own thing and does not mirror the real app's reply UI. Get Reply /
+         Upload screenshot are gated behind the sign-up modal (see script.js);
+         no backend is wired up yet.
+         ========================================================= -->
     <section class="reply-gen" id="reply-generator">
+      <!-- Cursor-reactive gradient orbs, scoped to this section: the listener
+           is bound to the section element, so nothing else on the page reacts. -->
+      <div class="rg-orbs" id="rg-orbs" aria-hidden="true">
+        <span class="orb orb--1"></span>
+        <span class="orb orb--2"></span>
+        <span class="orb orb--3"></span>
+        <span class="orb orb--4"></span>
+      </div>
+
       <div class="reply-gen-inner">
         <div class="reply-gen-copy">
           <span class="eyebrow">TRY ZELO</span>
           <h2 class="section-title">Reply Generator</h2>
-          <p>Paste a message and get a reply suggestion. No sign up required.</p>
-          <span class="badge-soft">⚡ 1 free reply per day</span>
+          <p>Paste a message and Zelo writes the reply that actually sounds like you.</p>
+          <span class="badge-soft">⚡ 1 free reply to start</span>
         </div>
 
-        <div class="reply-gen-card">
-          <label class="reply-gen-label" for="theirMessage">Their message</label>
-          <textarea id="theirMessage" class="reply-gen-input" placeholder="Hey, how was your weekend?"></textarea>
-          <button class="btn btn-primary btn-block" id="generateReplyBtn" type="button">
-            Generate Reply <span class="spark" aria-hidden="true">✦</span>
-          </button>
-          <p class="reply-gen-result" id="replyGenResult" hidden></p>
-          <p class="reply-gen-note">🔒 Your messages are not stored or shared.</p>
+        <div class="rg" id="rg">
+          <div class="rg-head">
+            <span class="rg-title"><span class="spark" aria-hidden="true">✦</span> Start a new reply</span>
+            <span class="rg-badge"><span class="spark" aria-hidden="true">⚡</span><span><strong>1 free reply</strong> left</span></span>
+          </div>
+
+          <div class="rg-field">
+            <label class="sr-only" for="rg-input">Their message</label>
+            <textarea id="rg-input" class="rg-input" maxlength="500" placeholder="Paste their message here…"></textarea>
+            <span class="rg-count"><span id="rg-count">0</span>/500</span>
+          </div>
+
+          <div class="rg-tools">
+            <button class="rg-tool" type="button" id="rg-context">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              Add context <span>(optional)</span>
+            </button>
+            <button class="rg-tool" type="button" id="rg-upload">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              Upload screenshot
+            </button>
+          </div>
+
+          <div class="rg-go">
+            <button class="rg-send" type="button" id="rg-send" aria-label="Get Reply">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+            </button>
+            <span class="rg-go-label">Get Reply</span>
+            <span class="rg-go-hint">Press Enter ↵</span>
+          </div>
+
+          <div class="rg-slot" id="rg-slot" hidden></div>
+
+          <p class="rg-privacy">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Your chats are private and never stored.
+          </p>
         </div>
       </div>
     </section>
@@ -369,6 +374,34 @@
       </div>
     </div>
   </footer>
+
+  <!-- ================= SIGN-UP MODAL =================
+       Mirrors the app's own modal pattern (.scan-modal / .scan-modal-card in
+       ChatPracticeWeb): dimmed blurred backdrop, centred card, fade + pop
+       animations, primary/ghost button pair. Email only — there is no Google
+       integration yet, so no Google button is offered.
+       ========================================================= -->
+  <div class="zmodal" id="signup-modal" role="dialog" aria-modal="true" aria-labelledby="signup-title" hidden>
+    <div class="zmodal-card" role="document">
+      <button class="zmodal-close" type="button" id="signup-close" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <span class="zmodal-emoji" aria-hidden="true">✦</span>
+      <h2 class="zmodal-title" id="signup-title">Create a free account</h2>
+      <p class="zmodal-sub">Sign up to get your reply and save it to your history.</p>
+
+      <form id="signup-form" novalidate>
+        <label class="sr-only" for="signup-email">Email address</label>
+        <input class="zmodal-input" id="signup-email" type="email" name="email"
+               placeholder="you@example.com" autocomplete="email" required>
+        <p class="zmodal-err" id="signup-err" hidden></p>
+        <button class="zmodal-btn zmodal-btn--primary" type="submit">Sign up &amp; get my reply</button>
+      </form>
+
+      <button class="zmodal-btn zmodal-btn--ghost" type="button" id="signup-cancel">Maybe later</button>
+      <p class="zmodal-note">No spam — we only use this to save your replies.</p>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

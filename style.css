@@ -201,7 +201,8 @@ img, svg { display: block; }
 }
 .nav-signup:hover { border-color: var(--accent-border); color: var(--accent-deep); }
 /* ----------------------------------------------------------------
-   HERO — full-viewport, cursor-reactive background
+   HERO — full-viewport. No reply widget here: the single reply
+   generator lives in the "Try Zelo" section further down.
    ---------------------------------------------------------------- */
 .hero {
   position: relative;
@@ -210,31 +211,8 @@ img, svg { display: block; }
   display: flex;
   align-items: center;
   padding: 96px 32px 72px;
-  overflow: hidden;          /* keeps the blurred orbs inside the section */
   background: var(--bg);
-  isolation: isolate;
 }
-
-/* ---- Cursor-reactive gradient orbs (decorative, hero-only) ---- */
-.hero-orbs {
-  position: absolute;
-  inset: -18%;               /* overscan so blurred edges never show a seam */
-  z-index: 0;
-  pointer-events: none;
-}
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(78px);
-  will-change: transform;
-  /* Long, eased follow — the orbs drift toward the cursor rather than
-     tracking it 1:1, which keeps it calm enough to read text over. */
-  transition: transform 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-.orb--1 { width: 48vw; height: 48vw; left: -8%;  top: 2%;   background: radial-gradient(circle, rgba(236,72,153,0.52), transparent 66%); }
-.orb--2 { width: 42vw; height: 42vw; right: -6%; top: -10%; background: radial-gradient(circle, rgba(255,163,110,0.50), transparent 66%); }
-.orb--3 { width: 46vw; height: 46vw; left: 18%;  bottom: -24%; background: radial-gradient(circle, rgba(244,114,182,0.52), transparent 66%); }
-.orb--4 { width: 36vw; height: 36vw; right: 8%;  bottom: -16%; background: radial-gradient(circle, rgba(197,176,247,0.44), transparent 66%); }
 
 .hero-inner {
   position: relative;
@@ -243,7 +221,7 @@ img, svg { display: block; }
   margin: 0 auto;
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr 560px;
+  grid-template-columns: 1fr 480px;
   align-items: center;
   gap: 64px;
 }
@@ -470,6 +448,15 @@ img, svg { display: block; }
 }
 .rg-result strong { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 7px; }
 
+/* ---- Hero device wrapper ---- */
+.hero-mock-wrap { position: relative; display: flex; justify-content: center; }
+.phone-glow {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(circle at 50% 35%, rgba(236,72,153,0.18), transparent 70%);
+  z-index: 0;
+}
+
 /* ================================================================
    PHOTOREALISTIC DEVICE FRAME
    Wraps a real device screenshot. The screenshot already contains the
@@ -667,59 +654,142 @@ img, svg { display: block; }
 /* ----------------------------------------------------------------
    REPLY GENERATOR
    ---------------------------------------------------------------- */
-.reply-gen { background: var(--surface-2); padding: 64px 32px; }
+.reply-gen {
+  position: relative;
+  background: var(--surface-2);
+  padding: 84px 32px;
+  overflow: hidden;          /* keeps the blurred orbs inside the section */
+  isolation: isolate;
+}
+
+/* ---- Cursor-reactive gradient orbs (decorative, this section only) ----
+   Travel is deliberately large: these are ~40vw wide with a 78px blur, so a
+   small offset is invisible. The first pass moved them only ~13px, which was
+   technically working but impossible to see. */
+.rg-orbs {
+  position: absolute;
+  /* Fixed overscan, not a percentage: on the tall stacked mobile layout a
+     percentage pushed the orbs hundreds of px outside the section and they
+     stopped being visible at all. */
+  inset: -140px;
+  z-index: 0;
+  pointer-events: none;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(78px);
+  will-change: transform;
+  transition: transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.orb--1 { width: 40vw; height: 40vw; left: -4%;  top: -6%;    background: radial-gradient(circle, rgba(236,72,153,0.58), transparent 66%); }
+.orb--2 { width: 34vw; height: 34vw; right: -2%; top: -12%;   background: radial-gradient(circle, rgba(255,163,110,0.55), transparent 66%); }
+.orb--3 { width: 38vw; height: 38vw; left: 26%;  bottom: -26%; background: radial-gradient(circle, rgba(244,114,182,0.58), transparent 66%); }
+.orb--4 { width: 30vw; height: 30vw; right: 14%; bottom: -18%; background: radial-gradient(circle, rgba(197,176,247,0.50), transparent 66%); }
+
+/* Content sits above the orbs */
 .reply-gen-inner {
+  position: relative;
+  z-index: 1;              /* above the orbs */
   max-width: 1180px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 440px;
-  gap: 48px;
+  grid-template-columns: 1fr 500px;
+  gap: 56px;
   align-items: center;
 }
 .reply-gen-copy p { color: var(--text-2); margin-top: 10px; max-width: 380px; }
-.reply-gen-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: 26px;
-  box-shadow: var(--shadow-soft);
-}
-.reply-gen-label {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--text-2);
-  margin-bottom: 8px;
-}
-.reply-gen-input {
-  width: 100%;
-  min-height: 96px;
-  resize: vertical;
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 12px 14px;
-  font: inherit;
-  font-size: 0.92rem;
-  color: var(--text);
-  margin-bottom: 14px;
-}
-.reply-gen-input:focus { outline: none; border-color: var(--accent-border); }
-.reply-gen-result {
-  margin-top: 14px;
-  padding: 12px 14px;
-  background: var(--accent-soft);
-  border-radius: var(--r-md);
-  font-size: 0.88rem;
-  color: var(--text);
-}
-.reply-gen-note {
-  margin-top: 14px;
+/* ================================================================
+   SIGN-UP MODAL
+   Same structure the app uses for .scan-modal: dimmed blurred backdrop,
+   centred card, fade-in on the overlay and a spring pop on the card.
+   ================================================================ */
+.zmodal {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.76rem;
-  color: var(--text-3);
+  justify-content: center;
+  padding: 24px;
+  background: rgba(28, 25, 23, 0.45);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: zmodalFade 0.2s ease;
 }
+.zmodal[hidden] { display: none; }
+
+@keyframes zmodalFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zmodalPop {
+  from { opacity: 0; transform: scale(0.92) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.zmodal-card {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 32px 28px 24px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(28, 25, 23, 0.28);
+  animation: zmodalPop 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.zmodal-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-3);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.zmodal-close:hover { background: var(--surface-2); color: var(--text); }
+
+.zmodal-emoji { display: block; font-size: 1.9rem; color: var(--accent); margin-bottom: 6px; }
+.zmodal-title { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+.zmodal-sub { margin-top: 7px; font-size: 0.9rem; color: var(--text-2); line-height: 1.5; }
+
+.zmodal-input {
+  width: 100%;
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 13px 15px;
+  font: inherit;
+  font-size: 0.94rem;
+  color: var(--text);
+  text-align: center;
+  background: #fff;
+}
+.zmodal-input:focus { outline: none; border-color: var(--accent-border); box-shadow: 0 0 0 4px rgba(236,72,153,0.09); }
+.zmodal-err { margin-top: 9px; font-size: 0.82rem; color: #dc2626; }
+
+.zmodal-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--r-md);
+  transition: background 0.15s ease, transform 0.1s ease, color 0.15s ease;
+}
+.zmodal-btn--primary {
+  margin-top: 14px;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(236, 72, 153, 0.25);
+}
+.zmodal-btn--primary:hover { background: var(--accent-deep); }
+.zmodal-btn--primary:active { transform: scale(0.99); }
+.zmodal-btn--ghost { margin-top: 6px; background: transparent; color: var(--text-2); }
+.zmodal-btn--ghost:hover { color: var(--text); }
+.zmodal-note { margin-top: 12px; font-size: 0.76rem; color: var(--text-3); }
 
 /* ----------------------------------------------------------------
    FAQ
@@ -921,22 +991,32 @@ img, svg { display: block; }
    RESPONSIVE
    ---------------------------------------------------------------- */
 @media (max-width: 980px) {
-  /* Hero: stacked, copy above the widget. Height is allowed to grow past the
-     viewport here — forcing 100vh on a phone squeezes the widget. */
+  /* Hero: stacked, copy above the phone shot. Height grows past the viewport
+     here — forcing 100vh on a phone squeezes the content. */
   .hero { min-height: auto; padding: 40px 20px 56px; }
   .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+  .hero-mock-wrap { order: -1; }
   .hero-headline { font-size: 2.6rem; }
   .hero-sub { font-size: 1rem; margin-bottom: 26px; }
   .hero-feats { gap: 12px 18px; }
   .hero-feat-copy strong, .hero-feat-copy em { font-size: 0.8rem; }
+  .nav-signup { display: none; }   /* nav is already tight at this width */
+  .nav-links { display: none; }
+
+  /* Try Zelo */
+  .reply-gen { padding: 56px 20px; }
+  .reply-gen-inner { grid-template-columns: 1fr; }
   .rg { padding: 20px; border-radius: 24px; }
   .rg-input { min-height: 120px; }
   .rg-tools { flex-direction: column; }
   .rg-send { width: 72px; height: 72px; }
-  .orb { filter: blur(56px); }
-  .nav-signup { display: none; }   /* nav is already tight at this width */
-  .nav-links { display: none; }
-  .reply-gen-inner { grid-template-columns: 1fr; }
+  .rg-orbs { inset: -90px; }
+  .orb { filter: blur(52px); }
+  .orb--1 { width: 78vw; height: 78vw; }
+  .orb--2 { width: 68vw; height: 68vw; }
+  .orb--3 { width: 74vw; height: 74vw; }
+  .orb--4 { width: 60vw; height: 60vw; }
+  .zmodal-card { padding: 28px 22px 20px; }
   /* Screenshot on top, feature boxes below */
   .zx { padding: 48px 20px 56px; }
   .zx-inner { grid-template-columns: 1fr; gap: 30px; }

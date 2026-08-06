@@ -3,71 +3,74 @@
 // ================================================================
 
 // ================================================================
-// HERO — cursor-reactive background orbs
-// Scoped to the hero: the listener is bound to .hero itself, so nothing
-// else on the page reacts to the cursor. Decorative only.
+// TRY ZELO — cursor-reactive background orbs
+//
+// Scoped to the reply-generator section: the listener is bound to that
+// section, so nothing else on the page reacts to the cursor.
+//
+// Travel is large on purpose. The orbs are 30–40vw wide with a 78px blur,
+// so the first version's ~13px offset was real but invisible. These move
+// up to ~110px, which reads clearly without becoming distracting.
 // ================================================================
-(function initHeroOrbs() {
-  const hero = document.getElementById('hero');
-  const orbs = document.getElementById('hero-orbs');
-  if (!hero || !orbs) return;
+(function initOrbs() {
+  const host = document.getElementById('reply-generator');
+  const orbs = document.getElementById('rg-orbs');
+  if (!host || !orbs) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  // Each orb drifts by a different factor so they separate as the cursor
-  // moves, instead of sliding as one flat layer.
-  const layers = [...orbs.children].map((el, i) => ({ el, f: [26, -34, 18, -22][i] || 20 }));
+  const layers = [...orbs.children].map((el, i) => ({ el, f: [180, -220, 140, -170][i] || 150 }));
   let queued = false, mx = 0, my = 0;
 
   function apply() {
     queued = false;
     layers.forEach(({ el, f }) => {
-      el.style.transform = `translate3d(${mx * f}px, ${my * f * 0.7}px, 0)`;
+      el.style.transform = `translate3d(${mx * f}px, ${my * f * 0.55}px, 0)`;
     });
   }
+  function schedule() { if (!queued) { queued = true; requestAnimationFrame(apply); } }
 
-  hero.addEventListener('pointermove', (e) => {
-    const r = hero.getBoundingClientRect();
-    // -0.5 .. 0.5 relative to the hero box
-    mx = (e.clientX - r.left) / r.width - 0.5;
+  host.addEventListener('pointermove', (e) => {
+    const r = host.getBoundingClientRect();
+    mx = (e.clientX - r.left) / r.width - 0.5;   // -0.5 .. 0.5
     my = (e.clientY - r.top) / r.height - 0.5;
-    if (!queued) { queued = true; requestAnimationFrame(apply); }
+    schedule();
   }, { passive: true });
 
-  // Drift back to rest when the cursor leaves the hero
-  hero.addEventListener('pointerleave', () => {
-    mx = 0; my = 0;
-    if (!queued) { queued = true; requestAnimationFrame(apply); }
-  }, { passive: true });
+  host.addEventListener('pointerleave', () => { mx = 0; my = 0; schedule(); }, { passive: true });
 })();
 
 // ================================================================
-// HERO — reply generator widget + sign-up gate
+// TRY ZELO — reply generator + sign-up modal
 //
 // Presentational: there is no backend behind this yet. Everything that
 // would touch a real service is funnelled through signUp() and
-// generateReply() below, so wiring real auth/API later means replacing
-// those two function bodies and nothing else.
+// generateReply(), so wiring real auth/API later means replacing those
+// two function bodies and nothing else.
 // ================================================================
-(function initHeroWidget() {
-  const rg      = document.getElementById('rg');
+(function initReplyGenerator() {
   const input   = document.getElementById('rg-input');
   const countEl = document.getElementById('rg-count');
   const sendBtn = document.getElementById('rg-send');
   const slot    = document.getElementById('rg-slot');
-  if (!rg || !input || !sendBtn || !slot) return;
+  const modal   = document.getElementById('signup-modal');
+  if (!input || !sendBtn || !slot || !modal) return;
+
+  const form    = document.getElementById('signup-form');
+  const email   = document.getElementById('signup-email');
+  const errEl   = document.getElementById('signup-err');
 
   const STORE_KEY = 'zelo_signup_email';
   const isSignedUp = () => !!localStorage.getItem(STORE_KEY);
 
-  // --- Replace this with the real auth call when it exists. ---
-  // Resolves once the account is created. Email-only for now: there is no
-  // Google integration set up, so no Google button is offered.
-  function signUp(email) {
-    localStorage.setItem(STORE_KEY, email);
-    return Promise.resolve({ email });
+  // --- Replace with the real auth call when it exists. ---
+  // Email only for now: there is no Google integration set up, so no Google
+  // button is offered rather than shipping one that does nothing.
+  function signUp(addr) {
+    localStorage.setItem(STORE_KEY, addr);
+    return Promise.resolve({ email: addr });
   }
 
-  // --- Replace this with the real generate call when it exists. ---
+  // --- Replace with the real generate call when it exists. ---
   const SAMPLES = [
     "No worries at all — sounds like you earned a quiet weekend. I'm free Saturday if you want to grab that coffee.",
     "Ha, that's fair. I'm around this weekend if you want to do something low-key.",
@@ -77,54 +80,64 @@
     return Promise.resolve(SAMPLES[Math.floor(Math.random() * SAMPLES.length)]);
   }
 
-  // ---- character counter ----
   input.addEventListener('input', () => { countEl.textContent = input.value.length; });
 
-  function show(html) { slot.innerHTML = html; slot.hidden = false; }
-
   function showResult(text) {
-    show('<div class="rg-result"><strong>Sample reply</strong>' +
-         '<span></span></div>');
-    // .textContent, so nothing typed into the box can inject markup
+    slot.innerHTML = '<div class="rg-result"><strong>Sample reply</strong><span></span></div>';
+    // .textContent — nothing typed into the box can inject markup
     slot.querySelector('.rg-result span').textContent = text;
+    slot.hidden = false;
   }
 
-  function showGate(prefillFocus) {
-    show(
-      '<div class="rg-gate">' +
-        '<h3>Create a free account to see your reply</h3>' +
-        '<p>Enter your email and your reply is ready in seconds.</p>' +
-        '<form class="rg-gate-row" novalidate>' +
-          '<input class="rg-gate-input" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>' +
-          '<button class="rg-gate-btn" type="submit">Sign up</button>' +
-        '</form>' +
-        '<p class="rg-gate-err" hidden></p>' +
-        '<p class="rg-gate-note">No spam. We only use this to save your replies.</p>' +
-      '</div>'
-    );
+  // ---- modal ----
+  let pendingAction = null;      // what the visitor was trying to do
+  let lastFocused = null;
 
-    const form  = slot.querySelector('form');
-    const email = slot.querySelector('.rg-gate-input');
-    const err   = slot.querySelector('.rg-gate-err');
-    if (prefillFocus) email.focus();
+  function openModal(action) {
+    pendingAction = action;
+    lastFocused = document.activeElement;
+    errEl.hidden = true;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => email.focus(), 40);
+  }
 
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = email.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-        err.textContent = 'Enter a valid email address.';
-        err.hidden = false;
-        email.focus();
-        return;
-      }
-      err.hidden = true;
-      signUp(val).then(() => generateReply()).then(showResult);
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    pendingAction = null;
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  document.getElementById('signup-close').addEventListener('click', closeModal);
+  document.getElementById('signup-cancel').addEventListener('click', closeModal);
+  // Backdrop click closes; clicks inside the card must not
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+      errEl.textContent = 'Enter a valid email address.';
+      errEl.hidden = false;
+      email.focus();
+      return;
+    }
+    const action = pendingAction;
+    signUp(val).then(() => {
+      closeModal();
+      // Only produce a reply if that's what they were trying to do — the
+      // other two buttons have no behaviour yet.
+      if (action === 'send') generateReply().then(showResult);
     });
-  }
+  });
 
-  // ---- the gate itself ----
+  // ---- gate ----
   function attemptGenerate() {
-    if (!isSignedUp()) { showGate(true); return; }
+    if (!isSignedUp()) { openModal('send'); return; }
     generateReply().then(showResult);
   }
 
@@ -133,21 +146,14 @@
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); attemptGenerate(); }
   });
 
-  // The two tool buttons are part of the widget's structure but have no
-  // behaviour yet — route them through the same gate rather than doing
-  // nothing, so the flow stays honest.
   ['rg-context', 'rg-upload'].forEach((id) => {
     const b = document.getElementById(id);
-    if (b) b.addEventListener('click', () => { if (!isSignedUp()) showGate(true); });
+    if (b) b.addEventListener('click', () => { if (!isSignedUp()) openModal(id === 'rg-upload' ? 'upload' : 'context'); });
   });
 
-  // Nav "Sign up" opens the same gate.
+  // Nav "Sign up" opens the same modal.
   document.querySelectorAll('[data-signup-open]').forEach((b) => {
-    b.addEventListener('click', () => {
-      document.getElementById('hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      showGate(false);
-      setTimeout(() => slot.querySelector('.rg-gate-input')?.focus(), 420);
-    });
+    b.addEventListener('click', () => openModal('nav'));
   });
 })();
 

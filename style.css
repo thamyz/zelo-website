@@ -249,14 +249,10 @@ img, svg { display: block; }
   letter-spacing: 0.02em;
 }
 
-/* ---- Hero device wrapper ---- */
+/* ---- Hero device wrapper ----
+   Deliberately no glow/tint layer behind the phones — plain page background
+   on all sides, not the pink radial glow this used to have. */
 .hero-mock-wrap { position: relative; display: flex; justify-content: center; }
-.phone-glow {
-  position: absolute;
-  inset: -40px;
-  background: radial-gradient(circle at 50% 35%, rgba(236,72,153,0.18), transparent 70%);
-  z-index: 0;
-}
 
 /* ================================================================
    PHOTOREALISTIC DEVICE FRAME
@@ -324,6 +320,29 @@ img, svg { display: block; }
 .device-btn--volup  { left: -3px; top: 140px; height: 58px; }
 .device-btn--voldn  { left: -3px; top: 210px; height: 58px; }
 .device-btn--power  { right: -3px; top: 168px; height: 92px; }
+
+/* ---- Hero: paste -> reply, two smaller devices with a flow arrow ----
+   Both frames are the same shared .device component, just scaled down via
+   --screen-w (button offsets scale with it — same ratio used for the
+   .zx-stage mobile override below). Meaningfully smaller than the old
+   single 300px phone, per request. */
+.hero-devices { display: flex; align-items: center; gap: 18px; }
+.hero-device {
+  --screen-w: 170px;
+  --bezel: 8px;
+  --radius: 36px;
+}
+.hero-device .device-btn--action { top: 52px; height: 18px; }
+.hero-device .device-btn--volup  { top: 79px; height: 33px; }
+.hero-device .device-btn--voldn  { top: 119px; height: 33px; }
+.hero-device .device-btn--power  { top: 95px; height: 52px; }
+
+.hero-flow-arrow {
+  flex-shrink: 0;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+}
 
 /* ================================================================
    "WHAT DOES ZELO INCLUDE?" — click-to-swap tabs
@@ -709,6 +728,146 @@ img, svg { display: block; }
 .legal-table td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
 
 /* ----------------------------------------------------------------
+   CONTACT / SUPPORT — form card + "we're here to help" side card.
+   Own layout (not .legal-page): a floating white card on a soft page
+   background, not a plain document column.
+   ---------------------------------------------------------------- */
+.support-page {
+  background: #f6f5f3;
+  padding: 56px 24px 96px;
+  display: flex;
+  justify-content: center;
+}
+.support-card {
+  width: 100%;
+  max-width: 1040px;
+  background: var(--surface);
+  border-radius: 28px;
+  box-shadow: 0 30px 70px rgba(28,25,23,0.07);
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 56px;
+  align-items: start;
+}
+
+.support-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+.support-eyebrow-icon {
+  flex-shrink: 0;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.support-eyebrow-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.support-left h1 { font-size: 2.35rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+.support-lead { color: var(--text-2); font-size: 0.98rem; margin-bottom: 20px; }
+.support-desc { color: var(--text-2); font-size: 0.95rem; line-height: 1.6; max-width: 480px; margin-bottom: 28px; }
+
+.support-form { display: flex; flex-direction: column; gap: 14px; }
+.support-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.support-field { position: relative; }
+.support-field input,
+.support-field textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 0.94rem;
+  color: var(--text);
+  background: #fff;
+}
+.support-field input::placeholder,
+.support-field textarea::placeholder { color: var(--text-3); }
+.support-field input:focus,
+.support-field textarea:focus {
+  outline: none;
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 4px rgba(236,72,153,0.08);
+}
+.support-field--message textarea { min-height: 150px; resize: vertical; padding-bottom: 30px; }
+.support-count {
+  position: absolute;
+  right: 16px; bottom: 12px;
+  font-size: 0.76rem;
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+.support-submit {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #14110f;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 15px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-top: 2px;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.support-submit:hover { background: #000; }
+.support-submit:active { transform: scale(0.99); }
+
+.support-privacy {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  color: var(--text-3);
+  margin-top: 14px;
+}
+
+.support-side {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.support-side-icon {
+  position: relative;
+  width: 84px; height: 84px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  display: flex; align-items: center; justify-content: center;
+}
+.support-side-bubble {
+  width: 44px; height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #ec4899, #f472b6);
+  display: flex; align-items: center; justify-content: center;
+}
+.support-side-spark {
+  position: absolute;
+  top: 2px; right: -2px;
+  color: var(--accent);
+}
+.support-side h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+.support-side p { font-size: 0.88rem; color: var(--text-2); line-height: 1.56; }
+.support-side a { color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent-border); }
+.support-side a:hover { color: var(--accent); }
+
+@media (max-width: 760px) {
+  .support-page { padding: 32px 16px 64px; }
+  .support-card { grid-template-columns: 1fr; padding: 28px 22px; gap: 32px; border-radius: 22px; }
+  .support-left h1 { font-size: 1.9rem; }
+  .support-row { grid-template-columns: 1fr; }
+}
+
+/* ----------------------------------------------------------------
    404 — dead-end recovery page, deliberately standalone (no nav/footer)
    ---------------------------------------------------------------- */
 .notfound-page {
@@ -759,6 +918,16 @@ img, svg { display: block; }
   .device-btn--volup  { top: 114px; height: 46px; }
   .device-btn--voldn  { top: 170px; height: 46px; }
   .device-btn--power  { top: 136px; height: 74px; }
+  /* Hero pair: shrink further than the .device default above so both
+     frames + arrow fit one row without crowding a narrow viewport. This
+     comes after the .zx-stage override so it wins at equal specificity. */
+  .hero-devices { gap: 12px; }
+  .hero-device { --screen-w: 118px; --bezel: 6px; --radius: 22px; }
+  .hero-device .device-btn--action { top: 36px; height: 13px; }
+  .hero-device .device-btn--volup  { top: 55px; height: 23px; }
+  .hero-device .device-btn--voldn  { top: 83px; height: 23px; }
+  .hero-device .device-btn--power  { top: 66px; height: 36px; }
+  .hero-flow-arrow svg { width: 22px; height: 14px; }
   .zx-box { padding: 15px 16px; gap: 12px; }
   .zx-copy strong { font-size: 0.95rem; }
   .zx-copy em { font-size: 0.83rem; }

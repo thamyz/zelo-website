@@ -63,18 +63,35 @@
         </div>
 
         <div class="hero-mock-wrap">
-          <div class="phone-glow" aria-hidden="true"></div>
-          <!-- Real device screenshot (Scan result screen) in a photorealistic
-               frame. The iOS status bar is part of the screenshot itself — the
-               frame deliberately draws no notch or status bar of its own. -->
-          <div class="device">
-            <span class="device-btn device-btn--action" aria-hidden="true"></span>
-            <span class="device-btn device-btn--volup" aria-hidden="true"></span>
-            <span class="device-btn device-btn--voldn" aria-hidden="true"></span>
-            <span class="device-btn device-btn--power" aria-hidden="true"></span>
-            <div class="device-screen">
-              <img src="assets/shot-scan-result.png" width="774" height="1678"
-                   alt="Zelo app showing reply suggestions for a received message, with Smooth, Direct and Shorter tone cards">
+          <!-- Two real device screenshots showing the flow: paste a message,
+               then get the reply. Both screenshots already contain the iOS
+               status bar, so the frame deliberately draws no notch of its
+               own. No glow/tint behind the phones — plain page background. -->
+          <div class="hero-devices">
+            <div class="device hero-device">
+              <span class="device-btn device-btn--action" aria-hidden="true"></span>
+              <span class="device-btn device-btn--volup" aria-hidden="true"></span>
+              <span class="device-btn device-btn--voldn" aria-hidden="true"></span>
+              <span class="device-btn device-btn--power" aria-hidden="true"></span>
+              <div class="device-screen">
+                <img src="assets/feature-scan.png" width="1290" height="2740"
+                     alt="Zelo Scan screen ready for a message to be pasted in, before generating a reply">
+              </div>
+            </div>
+
+            <span class="hero-flow-arrow" aria-hidden="true">
+              <svg width="34" height="20" viewBox="0 0 40 24" fill="none"><path d="M2 12h32M26 4l8 8-8 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+
+            <div class="device hero-device">
+              <span class="device-btn device-btn--action" aria-hidden="true"></span>
+              <span class="device-btn device-btn--volup" aria-hidden="true"></span>
+              <span class="device-btn device-btn--voldn" aria-hidden="true"></span>
+              <span class="device-btn device-btn--power" aria-hidden="true"></span>
+              <div class="device-screen">
+                <img src="assets/shot-scan-result.png" width="774" height="1678"
+                     alt="Zelo app showing reply suggestions for a received message, with Smooth, Direct and Shorter tone cards">
+              </div>
             </div>
           </div>
         </div>

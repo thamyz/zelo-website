@@ -3,6 +3,40 @@
 // ================================================================
 
 // ================================================================
+// CONTACT / SUPPORT FORM (contact.html only)
+//
+// No backend on this static site — submitting builds a mailto: to the same
+// support address already used elsewhere on the site and hands off to the
+// visitor's own mail client, rather than pretending a message was sent.
+// ================================================================
+(function initSupportForm() {
+  const form = document.getElementById('support-form');
+  if (!form) return;
+
+  const nameEl  = document.getElementById('support-name');
+  const emailEl = document.getElementById('support-email');
+  const msgEl   = document.getElementById('support-message');
+  const countEl = document.getElementById('support-count');
+
+  if (msgEl && countEl) {
+    msgEl.addEventListener('input', () => { countEl.textContent = msgEl.value.length; });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = emailEl.value.trim();
+    const message = msgEl.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emailEl.focus(); return; }
+    if (!message) { msgEl.focus(); return; }
+
+    const name = nameEl.value.trim();
+    const subject = encodeURIComponent('Support request from ' + (name || 'website visitor'));
+    const body = encodeURIComponent(message + '\n\n— sent from the Zelo support form\nReply-to: ' + email);
+    window.location.href = `mailto:zelo.contacts@gmail.com?subject=${subject}&body=${body}`;
+  });
+})();
+
+// ================================================================
 // SIGN-UP MODAL
 //
 // Triggered from the nav "Sign up" button. Presentational: there is no

@@ -25,18 +25,65 @@
     </div>
   </header>
 
-  <!-- ================= CONTACT / SUPPORT ================= -->
-  <main class="legal-page">
-    <div class="legal-inner">
-      <p class="legal-eyebrow">Support</p>
-      <h1>Contact / Support</h1>
-      <p class="legal-updated">We usually reply within a few business days.</p>
+  <!-- ================= CONTACT / SUPPORT =================
+       Presentational form, no backend — submitting builds a mailto: to
+       zelo.contacts@gmail.com with the fields filled in, same address the
+       rest of the site already points to. -->
+  <main class="support-page">
+    <div class="support-card">
+      <div class="support-left">
+        <div class="support-eyebrow">
+          <span class="support-eyebrow-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2" y="13" width="4.5" height="6" rx="1.6"/><rect x="17.5" y="13" width="4.5" height="6" rx="1.6"/><path d="M20 19v1a2 2 0 0 1-2 2h-2.5"/></svg>
+          </span>
+          <span class="support-eyebrow-label">Support</span>
+        </div>
 
-      <p>Have a question, ran into a bug, or need help with your account, subscription, or a refund? Email us directly and we'll get back to you:</p>
+        <h1>Contact / Support</h1>
+        <p class="support-lead">We usually reply within a few business days.</p>
+        <p class="support-desc">Have a question, ran into a bug, or need help with your account, subscription, or a refund? Send us a message and we'll get back to you.</p>
 
-      <p><a href="mailto:zelo.contacts@gmail.com" class="btn btn-primary" style="margin-top:8px;">Email zelo.contacts@gmail.com</a></p>
+        <form class="support-form" id="support-form" novalidate>
+          <div class="support-row">
+            <div class="support-field">
+              <label class="sr-only" for="support-name">Your name</label>
+              <input id="support-name" type="text" placeholder="Your name" autocomplete="name">
+            </div>
+            <div class="support-field">
+              <label class="sr-only" for="support-email">Email address</label>
+              <input id="support-email" type="email" placeholder="Email address" autocomplete="email" required>
+            </div>
+          </div>
 
-      <p style="margin-top:32px;">For common questions, check the <a href="index.html#faq">FAQ</a> on the homepage first — billing, cancellations, and data-deletion questions are answered there. For anything about how we handle your data, see our <a href="privacy.html">Privacy Policy</a>.</p>
+          <div class="support-field support-field--message">
+            <label class="sr-only" for="support-message">Your message</label>
+            <textarea id="support-message" placeholder="Your message" maxlength="1000" required></textarea>
+            <span class="support-count"><span id="support-count">0</span> / 1000</span>
+          </div>
+
+          <button class="support-submit" type="submit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+            Send message
+          </button>
+
+          <p class="support-privacy">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Your message is private and will only be used to help you.
+          </p>
+        </form>
+      </div>
+
+      <aside class="support-side">
+        <span class="support-side-icon" aria-hidden="true">
+          <span class="support-side-bubble">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 4h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="7.6" cy="9" r="1" fill="#ec4899"/><circle cx="11.5" cy="9" r="1" fill="#ec4899"/><circle cx="15.4" cy="9" r="1" fill="#ec4899"/></svg>
+          </span>
+          <svg class="support-side-spark" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 5.7a3 3 0 0 0 1.9 1.9L21.5 12l-5.7 1.9a3 3 0 0 0-1.9 1.9L12 21.5l-1.9-5.7a3 3 0 0 0-1.9-1.9L2.5 12l5.7-1.9a3 3 0 0 0 1.9-1.9z"/></svg>
+        </span>
+        <h2>We're here to help</h2>
+        <p>For common questions, check the <a href="index.html#faq">FAQ</a> on the homepage first — billing, cancellations, and data-deletion questions are answered there.</p>
+        <p>For anything about how we handle your data, see our <a href="privacy.html">Privacy Policy</a>.</p>
+      </aside>
     </div>
   </main>
 
@@ -64,7 +111,6 @@
       <div class="footer-col">
         <h4>Product</h4>
         <a href="index.html#features">Features</a>
-        <a href="index.html#reply-generator">Reply Generator</a>
         <a href="how-it-works.html">How It Works</a>
         <a href="index.html#download">Download</a>
       </div>

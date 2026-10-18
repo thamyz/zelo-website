@@ -32,7 +32,7 @@
     const name = nameEl.value.trim();
     const subject = encodeURIComponent('Support request from ' + (name || 'website visitor'));
     const body = encodeURIComponent(message + '\n\n— sent from the Zelo support form\nReply-to: ' + email);
-    window.location.href = `mailto:zelo.contacts@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:support@zelofficial.com?subject=${subject}&body=${body}`;
   });
 })();
 

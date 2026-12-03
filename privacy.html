@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Zelo</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="assets/favicon-v2.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32-v2.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-192-v2.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon-v2.png">
   <meta name="description" content="What Zelo collects, how it is used, who it is shared with, and the choices you have." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,10 +69,10 @@
 
       <h2>How We Process Your Content</h2>
       <ul>
-        <li><strong>Uploaded screenshots.</strong> The image is sent directly to OpenAI's API once, to read the text of the conversation. The image itself is never written to Zelo's database or any storage bucket: it exists only in your device's memory and in that one request. Only the text it contained is kept, in your History on your device, and used to write your reply.</li>
-        <li><strong>Pasted or extracted message text, and the context you added.</strong> Sent to DeepSeek's API to write reply suggestions.</li>
-        <li><strong>AI Coach and practice chat messages.</strong> Also sent to DeepSeek's API to write responses. This is the most sensitive category we handle, because it is the actual text of your conversations.</li>
-        <li><strong>Feature Requests.</strong> The text of a request or comment is sent to Google's Gemini to check it against our rules.</li>
+        <li><strong>Uploaded screenshots.</strong> The image is sent directly to an AI vision service once, to read the text of the conversation. The image itself is never written to Zelo's database or any storage bucket: it exists only in your device's memory and in that one request. Only the text it contained is kept, in your History on your device, and used to write your reply.</li>
+        <li><strong>Pasted or extracted message text, and the context you added.</strong> Sent to an AI text-generation service to write reply suggestions.</li>
+        <li><strong>AI Coach and practice chat messages.</strong> Also sent to an AI text-generation service to write responses. This is the most sensitive category we handle, because it is the actual text of your conversations.</li>
+        <li><strong>Feature Requests.</strong> The text of a request or comment is sent to an automated AI review service to check it against our rules.</li>
         <li><strong>Safety checks.</strong> Some safety rules run inside the app and inside our own servers before and after the AI answers (for example, responding to someone who says they might hurt themselves, and handling a person who says they are under 18). They do not send your content to anyone else.</li>
         <li><strong>People.</strong> Nobody at Zelo reads your scans or chats as a matter of course. We look at content only when you report it, when you opt in to "Help Zelo get smarter", or when we must for safety or the law.</li>
       </ul>
@@ -82,19 +83,24 @@
           <thead><tr><th>Third party</th><th>What's shared</th><th>Purpose</th></tr></thead>
           <tbody>
             <tr>
-              <td>DeepSeek</td>
+              <td>AI text provider</td>
               <td>Scan message text, context you added, AI Coach messages, practice chat content</td>
               <td>Writing reply suggestions and conversational responses</td>
             </tr>
             <tr>
-              <td>OpenAI</td>
+              <td>AI vision provider</td>
               <td>Uploaded screenshot images</td>
               <td>One-time text extraction (OCR) only, see above</td>
             </tr>
             <tr>
               <td>Google</td>
-              <td>Your Google account name and email if you sign in with Google; Feature Request text for the automated check</td>
-              <td>Sign-in, and checking community posts against our rules</td>
+              <td>Your Google account name and email, only if you sign in with Google</td>
+              <td>Sign-in</td>
+            </tr>
+            <tr>
+              <td>Automated review service</td>
+              <td>The text of Feature Requests and comments</td>
+              <td>Checking community posts against our rules</td>
             </tr>
             <tr>
               <td>Supabase</td>
@@ -119,7 +125,7 @@
           </tbody>
         </table>
       </div>
-      <p>These providers act for us, and each has its own terms and privacy policy. Some of them process data outside your country, including in the United States and, for DeepSeek, on servers that may be in China. We share only what each one needs for the purpose above. We also share information when the law requires it, to protect people from harm, or as part of a sale or merger of the business (we would tell you first).</p>
+      <p>These providers act for us, and each has its own terms and privacy policy. Some of them process data outside your country, including in the United States and China. We share only what each one needs for the purpose above. We also share information when the law requires it, to protect people from harm, or as part of a sale or merger of the business (we would tell you first).</p>
 
       <h2>Data Retention</h2>
       <ul>

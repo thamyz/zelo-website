@@ -813,18 +813,19 @@ img, svg { display: block; }
 
 .support-submit {
   display: flex; align-items: center; justify-content: center; gap: 10px;
-  background: #14110f;
+  background: var(--accent);
   color: #fff;
   border: none;
   border-radius: 14px;
   padding: 15px;
+  box-shadow: var(--shadow-btn);
   font: inherit;
   font-size: 0.95rem;
   font-weight: 700;
   margin-top: 2px;
   transition: background 0.15s ease, transform 0.1s ease;
 }
-.support-submit:hover { background: #000; }
+.support-submit:hover { background: var(--accent-deep); }
 .support-submit:active { transform: scale(0.99); }
 
 .support-privacy {
@@ -1042,3 +1043,6 @@ img, svg { display: block; }
 .nav-logo { display: inline-flex; align-items: center; }
 .logo-mark { margin-right: 9px; width: 30px; height: 30px; border-radius: 50%; flex: none; display: block; box-shadow: 0 3px 10px rgba(236,72,153,0.28); }
 .notfound-page .logo-mark { width: 40px; height: 40px; }
+
+/* Every star in Zelo sits right above the text and to its right (owner 2026-12-03): the sparkle after the wordmark is a superscript, not on the baseline. */
+.nav-logo .spark { align-self: flex-start; font-size: 0.66em; line-height: 1; margin: 0.18em 0 0 0.1em; }

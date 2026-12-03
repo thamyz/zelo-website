@@ -1046,3 +1046,5 @@ img, svg { display: block; }
 
 /* Every star in Zelo sits right above the text and to its right (owner 2026-12-03): the sparkle after the wordmark is a superscript, not on the baseline. */
 .nav-logo .spark { align-self: flex-start; font-size: 0.66em; line-height: 1; margin: 0.18em 0 0 0.1em; }
+
+.pc-arrow[disabled] { opacity: 1; pointer-events: auto; }   /* the row never ends, so the arrows never switch off */

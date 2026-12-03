@@ -139,24 +139,51 @@ document.querySelectorAll('.faq-item').forEach((item) => {
 });
 
 // ================================================================
-// PRACTICE PREVIEW — the side-scrolling card row (index.html #practice-preview).
-// Native horizontal scroll with snap on touch and trackpads; here only the arrow buttons and
-// click-and-drag for a mouse, which a plain overflow container does not give.
+// PRACTICE PREVIEW: the side-scrolling card row (index.html #practice-preview). It loops forever.
+// The cards are cloned before and after, so there is always a card to scroll to; whenever the scrolling settles
+// (or gets near either end) the row is moved by exactly one set of cards, which looks identical, so it never
+// stops, never runs out and never jumps back to the first card. Touch and trackpads scroll natively with snap;
+// the arrows and mouse drag are added here.
 // ================================================================
 (function initPracticeRail() {
   const rail = document.querySelector('.pc-rail');
   if (!rail) return;
-  const prev = document.querySelector('.pc-arrow--prev'), next = document.querySelector('.pc-arrow--next');
-  const step = () => { const c = rail.querySelector('.pc-card'); return c ? c.getBoundingClientRect().width + 18 : 280; };
-  const sync = () => {
-    const max = rail.scrollWidth - rail.clientWidth - 2;
-    if (prev) prev.disabled = rail.scrollLeft <= 2;
-    if (next) next.disabled = rail.scrollLeft >= max;
+  const originals = [...rail.children];
+  if (originals.length < 2) return;
+  const clone = (c) => { const n = c.cloneNode(true); n.setAttribute('aria-hidden', 'true'); return n; };
+  const before = originals.map(clone), after = originals.map(clone);
+  before.forEach((n) => rail.insertBefore(n, originals[0]));
+  after.forEach((n) => rail.appendChild(n));
+  const left = (el) => el.getBoundingClientRect().left;
+  const setWidth = () => left(after[0]) - left(originals[0]);          // one full set of cards, gaps included
+  const home = () => {                                                   // scroll so the first real card sits where the row starts
+    const pad = parseFloat(getComputedStyle(rail).paddingLeft) || 0;
+    rail.style.scrollSnapType = 'none';
+    rail.scrollLeft += left(originals[0]) - left(rail) - pad;
+    requestAnimationFrame(() => { rail.style.scrollSnapType = ''; });
   };
+  // Moves the row one set to the left or right when it has drifted into the first or last set. Same picture, new position.
+  const normalize = () => {
+    const w = setWidth(), sl = rail.scrollLeft, base = w - (parseFloat(getComputedStyle(rail).paddingLeft) || 0);
+    let d = 0;
+    if (sl < base - w * 0.5) d = w; else if (sl > base + w * 0.5) d = -w;
+    if (!d) return 0;
+    rail.style.scrollSnapType = 'none';
+    rail.scrollLeft = sl + d;
+    requestAnimationFrame(() => { rail.style.scrollSnapType = ''; });
+    return d;
+  };
+  const step = () => { const c = originals[0]; return c.getBoundingClientRect().width + 18; };
+  const prev = document.querySelector('.pc-arrow--prev'), next = document.querySelector('.pc-arrow--next');
   if (prev) prev.addEventListener('click', () => rail.scrollBy({ left: -step() * 2, behavior: 'smooth' }));
   if (next) next.addEventListener('click', () => rail.scrollBy({ left: step() * 2, behavior: 'smooth' }));
-  rail.addEventListener('scroll', sync, { passive: true });
-  window.addEventListener('resize', sync);
+  let idle = null;
+  rail.addEventListener('scroll', () => {
+    clearTimeout(idle);
+    idle = setTimeout(normalize, 140);
+    const sl = rail.scrollLeft;                                          // a very fast fling: do not wait for it to settle
+    if (sl < 80 || sl > rail.scrollWidth - rail.clientWidth - 80) normalize();
+  }, { passive: true });
   rail.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') { rail.scrollBy({ left: step(), behavior: 'smooth' }); e.preventDefault(); }
     if (e.key === 'ArrowLeft')  { rail.scrollBy({ left: -step(), behavior: 'smooth' }); e.preventDefault(); }
@@ -168,8 +195,10 @@ document.querySelectorAll('.faq-item').forEach((item) => {
     if (!down) return;
     const dx = e.clientX - startX;
     if (!moved && Math.abs(dx) > 4) { moved = true; rail.classList.add('is-dragging'); }
-    if (moved) rail.scrollLeft = startLeft - dx;
+    if (moved) { rail.scrollLeft = startLeft - dx; const d = normalize(); if (d) startLeft += d; }
   });
   window.addEventListener('pointerup', () => { if (!down) return; down = false; rail.classList.remove('is-dragging'); });
-  sync();
+  const start = () => home();
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+  window.addEventListener('resize', () => normalize());
 })();

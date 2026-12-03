@@ -91,8 +91,7 @@
       </div>
     </section>
     <!-- ================= PRACTICE PREVIEW (side-scrolling cards) =================
-         Example practice chats (face + stacked messages) alternating with the
-         swipe-deck profile cards. Hand-built from the app's own AI characters
+         Example practice chat, then the SAME character's swipe-deck card, for every character; the row loops forever (script.js initPracticeRail). Hand-built from the app's own AI characters
          and the same lines the app uses; every card says "AI". -->
     <section class="pc" id="practice-preview" aria-labelledby="pc-title">
       <div class="pc-head">
@@ -116,6 +115,15 @@
           </div>
           <div class="pc-composer" aria-hidden="true"><span>Message…</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></div>
         </article>
+        <article class="pc-card pc-photo">
+          <img src="assets/practice/z019-photo.jpg" width="520" height="650" alt="Illustration of Kendra, an AI practice character" loading="lazy">
+          <div class="pc-photo-info">
+            <em class="pc-ai pc-ai--on-photo">AI practice character</em>
+            <strong>Kendra, 24</strong>
+            <span class="pc-job">Aviation Ops Intern</span>
+            <div class="pc-chips"><span>Basketball</span><span>Fine dining</span></div>
+          </div>
+        </article>
         <article class="pc-card pc-chat">
           <header class="pc-chat-head">
             <img src="assets/practice/z012-face.jpg" width="44" height="44" alt="" loading="lazy">
@@ -130,12 +138,12 @@
           <div class="pc-composer" aria-hidden="true"><span>Message…</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></div>
         </article>
         <article class="pc-card pc-photo">
-          <img src="assets/practice/z011-photo.jpg" width="520" height="650" alt="Illustration of Valentina, an AI practice character" loading="lazy">
+          <img src="assets/practice/z012-photo.jpg" width="520" height="650" alt="Illustration of Chloe, an AI practice character" loading="lazy">
           <div class="pc-photo-info">
             <em class="pc-ai pc-ai--on-photo">AI practice character</em>
-            <strong>Valentina, 21</strong>
-            <span class="pc-job">Ceramics Studio Assistant</span>
-            <div class="pc-chips"><span>Ceramics</span><span>Rainy walks</span></div>
+            <strong>Chloe, 21</strong>
+            <span class="pc-job">Record Store Clerk</span>
+            <div class="pc-chips"><span>Vinyl records</span><span>Cats</span></div>
           </div>
         </article>
         <article class="pc-card pc-chat">
@@ -153,12 +161,12 @@
           <div class="pc-composer" aria-hidden="true"><span>Message…</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></div>
         </article>
         <article class="pc-card pc-photo">
-          <img src="assets/practice/z014-photo.jpg" width="520" height="650" alt="Illustration of Mia, an AI practice character" loading="lazy">
+          <img src="assets/practice/z023-photo.jpg" width="520" height="650" alt="Illustration of Sofia, an AI practice character" loading="lazy">
           <div class="pc-photo-info">
             <em class="pc-ai pc-ai--on-photo">AI practice character</em>
-            <strong>Mia, 21</strong>
-            <span class="pc-job">Marketing Intern</span>
-            <div class="pc-chips"><span>Noodle hunting</span><span>Festivals</span></div>
+            <strong>Sofia, 22</strong>
+            <span class="pc-job">Aquarium Educator</span>
+            <div class="pc-chips"><span>Beach days</span><span>Aquariums</span></div>
           </div>
         </article>
         <article class="pc-card pc-chat">
@@ -175,12 +183,12 @@
           <div class="pc-composer" aria-hidden="true"><span>Message…</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></div>
         </article>
         <article class="pc-card pc-photo">
-          <img src="assets/practice/z019-photo.jpg" width="520" height="650" alt="Illustration of Kendra, an AI practice character" loading="lazy">
+          <img src="assets/practice/z016-photo.jpg" width="520" height="650" alt="Illustration of Olivia, an AI practice character" loading="lazy">
           <div class="pc-photo-info">
             <em class="pc-ai pc-ai--on-photo">AI practice character</em>
-            <strong>Kendra, 24</strong>
-            <span class="pc-job">Aviation Ops Intern</span>
-            <div class="pc-chips"><span>Basketball</span><span>Fine dining</span></div>
+            <strong>Olivia, 22</strong>
+            <span class="pc-job">Lifeguard / Marketing Student</span>
+            <div class="pc-chips"><span>Beach days</span><span>Sidewalk cafés</span></div>
           </div>
         </article>
         <article class="pc-card pc-chat">
@@ -197,12 +205,12 @@
           <div class="pc-composer" aria-hidden="true"><span>Message…</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></div>
         </article>
         <article class="pc-card pc-photo">
-          <img src="assets/practice/z023-photo.jpg" width="520" height="650" alt="Illustration of Sofia, an AI practice character" loading="lazy">
+          <img src="assets/practice/z015-photo.jpg" width="520" height="650" alt="Illustration of Amara, an AI practice character" loading="lazy">
           <div class="pc-photo-info">
             <em class="pc-ai pc-ai--on-photo">AI practice character</em>
-            <strong>Sofia, 22</strong>
-            <span class="pc-job">Aquarium Educator</span>
-            <div class="pc-chips"><span>Beach days</span><span>Aquariums</span></div>
+            <strong>Amara, 22</strong>
+            <span class="pc-job">Paralegal / Boxing Class</span>
+            <div class="pc-chips"><span>Boxing</span><span>Fine dining</span></div>
           </div>
         </article>
         <article class="pc-card pc-chat">
@@ -220,12 +228,34 @@
           <div class="pc-composer" aria-hidden="true"><span>Message…</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></div>
         </article>
         <article class="pc-card pc-photo">
-          <img src="assets/practice/z012-photo.jpg" width="520" height="650" alt="Illustration of Chloe, an AI practice character" loading="lazy">
+          <img src="assets/practice/z011-photo.jpg" width="520" height="650" alt="Illustration of Valentina, an AI practice character" loading="lazy">
           <div class="pc-photo-info">
             <em class="pc-ai pc-ai--on-photo">AI practice character</em>
-            <strong>Chloe, 21</strong>
-            <span class="pc-job">Record Store Clerk</span>
-            <div class="pc-chips"><span>Vinyl records</span><span>Cats</span></div>
+            <strong>Valentina, 21</strong>
+            <span class="pc-job">Ceramics Studio Assistant</span>
+            <div class="pc-chips"><span>Ceramics</span><span>Rainy walks</span></div>
+          </div>
+        </article>
+        <article class="pc-card pc-chat">
+          <header class="pc-chat-head">
+            <img src="assets/practice/z014-face.jpg" width="44" height="44" alt="" loading="lazy">
+            <div><strong>Mia, 21</strong><span>Marketing Intern</span></div>
+            <em class="pc-ai">AI</em>
+          </header>
+          <div class="pc-thread">
+          <p class="pc-msg pc-msg--her">hot take: noodles for breakfast is valid</p>
+          <p class="pc-msg pc-msg--me">valid and underrated</p>
+          <p class="pc-msg pc-msg--her">ok we're going to get along</p>
+          </div>
+          <div class="pc-composer" aria-hidden="true"><span>Message…</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></div>
+        </article>
+        <article class="pc-card pc-photo">
+          <img src="assets/practice/z014-photo.jpg" width="520" height="650" alt="Illustration of Mia, an AI practice character" loading="lazy">
+          <div class="pc-photo-info">
+            <em class="pc-ai pc-ai--on-photo">AI practice character</em>
+            <strong>Mia, 21</strong>
+            <span class="pc-job">Marketing Intern</span>
+            <div class="pc-chips"><span>Noodle hunting</span><span>Festivals</span></div>
           </div>
         </article>
         </div>

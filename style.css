@@ -383,18 +383,6 @@ img, svg { display: block; }
   pointer-events: none;
 }
 .zx-shot.is-active { opacity: 1; transform: scale(1); }
-/* feature-chat.png is a pre-cropped asset (1290x1250), reused as-is — it is
-   anchored to the bottom of the screen the way a real chat sits above the
-   composer, rather than being blown up to fill a full-device aspect. It is
-   top-aligned so its own status bar lands at the top of the device, where a
-   status bar belongs, instead of floating mid-screen.
-   Selector must out-specify `.device-screen img`, which sets cover. */
-.device-screen img.zx-shot--crop {
-  object-fit: contain;
-  object-position: center top;
-  background: #fff;
-}
-
 .zx-dots { display: flex; gap: 9px; }
 .zx-dot {
   width: 26px; height: 5px;
@@ -969,3 +957,88 @@ img, svg { display: block; }
    ---------------------------------------------------------------- */
 /* Deliberately no dark-mode variant — the site always renders on a
    white background regardless of the visitor's system theme. */
+
+
+/* ---- FAQ page (faq.html): native <details> questions inside the legal-page layout ---- */
+.faq-page .faq-q { border-bottom: 1px solid var(--border); }
+.faq-page .faq-q summary { cursor: pointer; list-style: none; padding: 16px 28px 16px 0; font-weight: 700; color: var(--text); position: relative; }
+.faq-page .faq-q summary::-webkit-details-marker { display: none; }
+.faq-page .faq-q summary::after { content: ''; position: absolute; right: 4px; top: 50%; width: 8px; height: 8px; margin-top: -6px; border-right: 2px solid var(--text-3); border-bottom: 2px solid var(--text-3); transform: rotate(45deg); transition: transform 0.2s ease; }
+.faq-page .faq-q[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.faq-page .faq-q p { margin: 0 0 18px; padding-right: 24px; color: var(--text-2); font-size: 0.95rem; line-height: 1.65; }
+.faq-page .legal-inner h2 { margin-bottom: 4px; }
+
+/* ================================================================
+   PRACTICE PREVIEW — a row of cards that scrolls sideways (index.html #practice-preview).
+   Chat cards (face + stacked messages) alternate with swipe-deck profile cards.
+   ================================================================ */
+.pc { padding: 8px 0 76px; scroll-margin-top: 80px; }
+.pc-head { max-width: 760px; margin: 0 auto; padding: 0 24px; text-align: center; }
+.pc-eyebrow { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.pc-sub { margin: 10px auto 0; max-width: 520px; color: var(--text-2); font-size: 1.02rem; }
+.pc-rail-wrap { position: relative; margin-top: 34px; }
+.pc-rail {
+  display: flex; gap: 18px; overflow-x: auto; overflow-y: hidden; padding: 12px max(24px, calc((100vw - 1180px) / 2)) 30px;
+  scroll-snap-type: x proximity; scroll-padding: 0 max(24px, calc((100vw - 1180px) / 2)); -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; outline: none; cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%);
+}
+.pc-rail::-webkit-scrollbar { display: none; }
+.pc-rail.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+.pc-rail.is-dragging * { user-select: none; pointer-events: none; }
+.pc-rail:focus-visible { box-shadow: inset 0 0 0 2px var(--accent-border); border-radius: 24px; }
+
+.pc-card { flex: 0 0 auto; width: 276px; height: 436px; border-radius: 28px; scroll-snap-align: start; position: relative; overflow: hidden; }
+.pc-chat {
+  display: flex; flex-direction: column; padding: 16px 16px 18px;
+  background: linear-gradient(180deg, #ffffff, #fff7fa); border: 1px solid var(--border); box-shadow: var(--shadow-soft);
+}
+.pc-chat-head { display: flex; align-items: center; gap: 11px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.pc-chat-head img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--accent-border); }
+.pc-chat-head div { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+.pc-chat-head strong { font-size: 0.98rem; font-weight: 800; }
+.pc-chat-head span { font-size: 0.76rem; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-ai { font-style: normal; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 3px 8px; border-radius: 99px; flex: none; }
+.pc-thread { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 9px; padding-top: 14px; }
+.pc-msg { max-width: 86%; font-size: 0.88rem; line-height: 1.38; padding: 9px 13px; border-radius: 18px; overflow-wrap: anywhere; }
+.pc-msg--her { align-self: flex-start; background: #f4f0ea; color: var(--text); border-bottom-left-radius: 6px; }
+.pc-msg--me { align-self: flex-end; background: linear-gradient(135deg, #f35fa6, #ec4899 55%, #db2777); color: #fff; border-bottom-right-radius: 6px; box-shadow: 0 6px 14px rgba(236,72,153,0.22); }
+.pc-typing { display: inline-flex; gap: 4px; align-items: center; padding: 12px 14px; }
+.pc-typing span { width: 6px; height: 6px; border-radius: 50%; background: #b8aea6; animation: pcDot 1.2s infinite ease-in-out; }
+.pc-typing span:nth-child(2) { animation-delay: 0.15s; }
+.pc-typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes pcDot { 0%, 60%, 100% { opacity: 0.35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+
+.pc-photo { background: #f4ece6; box-shadow: var(--shadow-soft); }
+.pc-photo > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pc-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 52%, rgba(20,12,16,0.78)); pointer-events: none; }
+.pc-photo-info { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 18px; display: flex; flex-direction: column; gap: 3px; color: #fff; }
+.pc-photo-info strong { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+.pc-job { font-size: 0.82rem; opacity: 0.9; }
+.pc-ai--on-photo { align-self: flex-start; margin-bottom: 6px; color: #fff; background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.4); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.pc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pc-chips span { font-size: 0.72rem; font-weight: 700; padding: 5px 10px; border-radius: 99px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+.pc-arrow { position: absolute; top: calc(50% - 18px); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: #fff; color: var(--text); display: grid; place-items: center; cursor: pointer; box-shadow: 0 10px 24px rgba(28,25,23,0.12); transition: opacity 0.2s, transform 0.15s; }
+.pc-arrow:hover { transform: scale(1.06); }
+.pc-arrow[disabled] { opacity: 0; pointer-events: none; }
+.pc-arrow--prev { left: max(10px, calc((100vw - 1180px) / 2 - 22px)); }
+.pc-arrow--next { right: max(10px, calc((100vw - 1180px) / 2 - 22px)); }
+.pc-note { text-align: center; margin: -6px auto 0; padding: 0 24px; font-size: 0.8rem; color: var(--text-3); }
+@media (max-width: 760px) {
+  .pc { padding-bottom: 56px; }
+  .pc-arrow { display: none; }
+  .pc-card { width: 244px; height: 400px; }
+  .pc-rail { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .pc-typing span { animation: none; opacity: 0.7; } .pc-rail { scroll-behavior: auto; } }
+
+.pc-composer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 6px 6px 6px 16px; border-radius: 99px; background: #fff; border: 1px solid var(--border); color: var(--text-3); font-size: 0.84rem; }
+.pc-composer i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #f35fa6, #db2777); color: #fff; }
+
+
+/* The round mascot logo next to the wordmark (nav and footer on every page). */
+.nav-logo { display: inline-flex; align-items: center; }
+.logo-mark { margin-right: 9px; width: 30px; height: 30px; border-radius: 50%; flex: none; display: block; box-shadow: 0 3px 10px rgba(236,72,153,0.28); }
+.notfound-page .logo-mark { width: 40px; height: 40px; }

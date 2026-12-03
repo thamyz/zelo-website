@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Do Not Sell My Data — Zelo</title>
+  <title>Do Not Sell or Share My Data — Zelo</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <meta name="description" content="Zelo does not sell personal data." />
+  <meta name="description" content="Zelo does not sell your personal information. How to switch analytics off and use your rights." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,9 +19,9 @@
   <!-- ================= NAV ================= -->
   <header class="nav">
     <div class="nav-inner">
-      <a class="nav-logo" href="index.html">Zelo<span class="spark" aria-hidden="true">✦</span></a>
+      <a class="nav-logo" href="index.html"><img class="logo-mark" src="assets/logo-circle-96.png" width="30" height="30" alt="">Zelo<span class="spark" aria-hidden="true">✦</span></a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="index.html#faq">FAQ</a>
+        <a href="faq.html">FAQ</a>
         <a href="blog.html">Blog</a>
         <a href="contact.html">Support</a>
       </nav>
@@ -29,16 +29,30 @@
     </div>
   </header>
 
-  <!-- ================= LEGAL PAGE (placeholder) ================= -->
+  <!-- DO NOT SELL — Updated 2026-12-03 to match the app as built. NOT reviewed by a lawyer. Owner decisions still open: the legal name and address of the publisher, the governing law, and a contact for data-protection requests. -->
   <main class="legal-page">
     <div class="legal-inner">
       <p class="legal-eyebrow">Legal</p>
-      <h1>Do Not Sell My Data</h1>
-      <p class="legal-updated">Coming soon</p>
+      <h1>Do Not Sell or Share My Data</h1>
+      <p class="legal-updated">Last updated: December 3, 2026</p>
 
-      <p>This page is being finalized. In short: <strong>Zelo does not sell personal data to advertisers or other third parties.</strong> Full details on data sharing are available in our <a href="privacy.html">Privacy Policy</a> in the meantime.</p>
+      <p><strong>Zelo does not sell your personal information, and it does not share it for cross-context behavioural advertising.</strong> We have no ads, no ad networks and no advertising SDKs, and Zelo does not use Apple's advertising identifier. This page explains what that means and how to use the controls.</p>
 
-      <p>If you have a question about your data in the meantime, contact us at <a href="mailto:support@zelofficial.com">support@zelofficial.com</a>.</p>
+      <h2>What we do share, and why</h2>
+      <ul>
+        <li>We send the text you give Zelo to the AI providers that write the replies, and screenshots to the provider that reads them. They work for us to provide the feature, and each is named in the <a href="privacy.html">Privacy Policy</a> and the <a href="ai-disclosure.html">AI Disclosure</a>.</li>
+        <li>We use service providers for hosting and sign-in (Supabase, Google), subscriptions (RevenueCat, Apple) and product analytics (PostHog). They only handle data to do that job for us.</li>
+        <li>We disclose information if the law requires it, or to protect someone from harm.</li>
+      </ul>
+
+      <h2>Analytics, and how to switch it off</h2>
+      <p>We use PostHog to see which features are used and where the app fails. The events never contain your messages, screenshots, notes, names or email address, and session recording is off. You can turn it off any time: <strong>Settings &rarr; Privacy &amp; Data &rarr; Do not sell or share my data</strong>. That switch also stops analytics, and we record your choice.</p>
+
+      <h2>Your rights</h2>
+      <p>Wherever you live, you can ask us to access, delete or correct your information, and to confirm that we have not sold it. In the app you can download your data and delete your account under Settings &rarr; Privacy &amp; Data. Or write to <a href="mailto:support@zelofficial.com">support@zelofficial.com</a>; if you use an authorised agent, tell us who and we may ask you to confirm it. We will not treat you differently for using these rights.</p>
+
+      <h2>This website</h2>
+      <p>The website does not use advertising or analytics cookies. If your browser sends a Global Privacy Control signal, we treat it as an opt-out request, and there is nothing on this site for it to switch off.</p>
     </div>
   </main>
 
@@ -46,7 +60,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <a class="nav-logo" href="index.html">Zelo<span class="spark" aria-hidden="true">✦</span></a>
+        <a class="nav-logo" href="index.html"><img class="logo-mark" src="assets/logo-circle-96.png" width="30" height="30" alt="">Zelo<span class="spark" aria-hidden="true">✦</span></a>
         <p>Your AI conversation coach for real connections.</p>
         <div class="footer-social">
           <a href="#" aria-label="Instagram">
@@ -72,7 +86,7 @@
       </div>
       <div class="footer-col">
         <h4>Resources</h4>
-        <a href="index.html#faq">FAQ</a>
+        <a href="faq.html">FAQ</a>
         <a href="blog.html">Blog</a>
         <a href="safety.html">Safety</a>
         <a href="contact.html">Contact Us</a>

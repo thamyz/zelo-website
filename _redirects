@@ -1,0 +1,2 @@
+# Every /join/CODE serves the one static page; the code stays visible in the URL (200 = rewrite, not redirect).
+/join/*  /join.html  200

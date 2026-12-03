@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <meta name="description" content="How Zelo collects, uses, and protects your data." />
+  <meta name="description" content="What Zelo collects, how it is used, who it is shared with, and the choices you have." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,107 +19,152 @@
   <!-- ================= NAV ================= -->
   <header class="nav">
     <div class="nav-inner">
-      <a class="nav-logo" href="index.html">Zelo<span class="spark" aria-hidden="true">✦</span></a>
-
+      <a class="nav-logo" href="index.html"><img class="logo-mark" src="assets/logo-circle-96.png" width="30" height="30" alt="">Zelo<span class="spark" aria-hidden="true">✦</span></a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="index.html#faq">FAQ</a>
+        <a href="faq.html">FAQ</a>
         <a href="blog.html">Blog</a>
         <a href="contact.html">Support</a>
       </nav>
-
       <a class="btn btn-primary nav-cta" href="index.html#download">Download App</a>
     </div>
   </header>
 
-  <!-- ================= LEGAL PAGE ================= -->
+  <!-- PRIVACY POLICY — Updated 2026-12-03 to match the app as built. NOT reviewed by a lawyer. Owner decisions still open: the legal name and address of the publisher, the governing law, and a contact for data-protection requests. -->
   <main class="legal-page">
     <div class="legal-inner">
       <p class="legal-eyebrow">Legal</p>
       <h1>Privacy Policy</h1>
-      <p class="legal-updated">Last updated: August 3, 2026</p>
+      <p class="legal-updated">Last updated: December 3, 2026</p>
 
-      <p>This Privacy Policy explains what information Zelo ("we," "us," "Zelo") collects, how we use it, who we share it with, and the choices you have. It applies to the Zelo iOS app.</p>
+      <p>This Privacy Policy explains what information Zelo ("we," "us," "Zelo") collects, how we use it, who we share it with, and the choices you have. It applies to the Zelo iOS app and to this website. Zelo is for adults only (18+).</p>
+
+      <h2>The short version</h2>
+      <ul>
+        <li>Your scans, your History and your chats with AI Coach and the practice characters live <strong>on your phone</strong>. We keep a private backup of your practice chats on your account.</li>
+        <li>To write a reply, the text you give Zelo is sent to an AI provider. Screenshots are read once and thrown away. We never sell your data and there are no ads.</li>
+        <li>You can download what you made, switch off analytics, stop sharing anything for review, and delete your account, all inside the app (Settings &rarr; Privacy &amp; Data).</li>
+      </ul>
 
       <h2>Information We Collect</h2>
       <ul>
-        <li><strong>Account information.</strong> When you create an account, we collect your email address via Supabase Auth. We do not currently offer social/third-party sign-in.</li>
-        <li><strong>Scan content.</strong> Messages you paste into Zelo, and screenshots you upload for the Scan feature. See "How We Process Your Content" below for exactly what happens to screenshots.</li>
-        <li><strong>AI Coach conversation history.</strong> Your messages with the AI Coach, and the Coach's replies.</li>
-        <li><strong>Zelo Women chat history.</strong> Your conversations with Zelo's AI practice personas.</li>
-        <li><strong>Person-tagging labels.</strong> If you label a scan or thread with a name or descriptor (for example, "Sarah" or "gym girl"), that label is stored as part of your scan history. <strong>Please note:</strong> because these labels can identify a real person you're talking to, they may constitute personal data about that third party, not just about you. Only enter labels you have the right to store.</li>
-        <li><strong>Leaderboard username (paid users only).</strong> By default you appear on the leaderboard as an anonymized "Player #[number]." Paid users may optionally set a visible username.</li>
-        <li><strong>Usage data.</strong> Scan counts, subscription status, and match counts, used to enforce free-tier feature limits and manage your subscription.</li>
+        <li><strong>Account information.</strong> Your email address and password when you sign up with email (handled by Supabase Auth; we never see your password), or the name and email on your Google account if you sign in with Google. We may add Sign in with Apple; if we do, the same applies.</li>
+        <li><strong>Your profile.</strong> Your display name and your age. We ask for your birthday to confirm you are at least 18; once confirmed it is locked in the app. Contact us if it is wrong.</li>
+        <li><strong>Your onboarding answers.</strong> Some of what you tell us when you start is saved to your account: how you heard about Zelo, what you want help with, how often you overthink a text, the tone you prefer, what usually happens to your chats, how many people you are talking to, how often you want to practise, and which replies you picked in the sample scenes. Who you are attracted to and what you are hoping for are <strong>not</strong> saved to our servers. They stay on your device and are used there to tailor the app (for example whether replies say "he" or "she").</li>
+        <li><strong>Scan content.</strong> Messages you paste and screenshots you upload for Scan. Every scan is kept in your History <strong>on your device</strong> (the message, the reply Zelo suggested, the tone and any context you added). See "How We Process Your Content" for what happens to screenshots.</li>
+        <li><strong>Context you add.</strong> If you tell Zelo who you are talking to or what is going on (the "Tell Zelo more" and "Add context" pages), those choices and any note you write are kept with that scan or chat and are included in what is sent to the AI provider so the reply fits.</li>
+        <li><strong>AI Coach chats.</strong> Your messages to AI Coach and its replies. They are kept on your device.</li>
+        <li><strong>Practice chats.</strong> Your conversations with Zelo's AI practice characters. They are kept on your device and backed up to your account (see Data Retention). A short record of each practice session (which character, how long, how many messages) is kept; the text itself is only kept for review if you opt in to "Help Zelo get smarter".</li>
+        <li><strong>Replies Zelo wrote for you.</strong> The reply text, its tone, whether the input was typed or a screenshot, whether you copied it, and whether you told us it helped. Not the message you pasted.</li>
+        <li><strong>Feature requests.</strong> Posts, comments and votes on the Feature Requests board are visible to other users, and are checked automatically before or after they appear (see below). Do not put private information in them.</li>
+        <li><strong>Leaderboard.</strong> If "Show me on leaderboard" is on: messages sent this week, this month and in total, your streak and your level, shown next to a name. By default the name is an anonymous "Player #[number]"; you can choose to show your display name instead. Turning the leaderboard off deletes these rows.</li>
+        <li><strong>Usage.</strong> What you do that counts towards your streak (a scan, a reply, a like, a practice message) with the time, your scan count, and your subscription status. The days you open the app, which also count towards your streak, are stored only on your device.</li>
+        <li><strong>Invites.</strong> If you join through a friend's invite link, we store the invite code to credit your friend.</li>
+        <li><strong>Reports and support messages.</strong> What you send us when you report a problem or contact support, and, if you report a chat, the conversation it refers to.</li>
+        <li><strong>Records we must be able to show.</strong> That you accepted the Terms and Privacy Policy and the choices you made about analytics and sharing, and, after you delete your account, a note that an account was deleted (an id and a date, with no content).</li>
+        <li><strong>Technical information.</strong> Which AI feature was called, how long it took, whether it worked and how many tokens it used (never what you wrote), hourly request counts used to apply fair-use limits, and error codes. Like any online service, the servers that deliver the app see your IP address, and our analytics provider may infer an approximate region from it. Zelo never asks for location access.</li>
+        <li><strong>This website.</strong> The website has no accounts, no advertising cookies and no analytics scripts. It loads fonts from Google Fonts, which means Google can see your IP address when a page loads. If you write to us through the contact form, we receive what you type.</li>
       </ul>
+      <p><strong>Other people in your scans.</strong> A message you paste is usually written by someone else. It may name them or describe them. Only paste what you reasonably need to get a reply, and do not paste special-category information (for example health, sexual orientation, religion or politics) about someone else.</p>
 
       <h2>How We Process Your Content</h2>
-      <p>Different types of content are processed differently, depending on what's needed to generate a response:</p>
       <ul>
-        <li><strong>Uploaded screenshots.</strong> When you upload a screenshot, the image is sent directly to OpenAI's API for one-time text extraction (identifying the message in the image). <strong>The image itself is never written to Zelo's database or any storage bucket at any point</strong> — it exists only in your device's memory and in that single OCR request, and is discarded immediately after. Only the extracted text is kept and used to generate your reply suggestion.</li>
-        <li><strong>Pasted or extracted message text.</strong> Sent to DeepSeek's API to generate reply suggestions.</li>
-        <li><strong>AI Coach and Zelo Women chat messages.</strong> Also sent to DeepSeek's API to generate responses. This is the most sensitive category we handle, since it includes the actual text of your conversations.</li>
+        <li><strong>Uploaded screenshots.</strong> The image is sent directly to OpenAI's API once, to read the text of the conversation. The image itself is never written to Zelo's database or any storage bucket: it exists only in your device's memory and in that one request. Only the text it contained is kept, in your History on your device, and used to write your reply.</li>
+        <li><strong>Pasted or extracted message text, and the context you added.</strong> Sent to DeepSeek's API to write reply suggestions.</li>
+        <li><strong>AI Coach and practice chat messages.</strong> Also sent to DeepSeek's API to write responses. This is the most sensitive category we handle, because it is the actual text of your conversations.</li>
+        <li><strong>Feature Requests.</strong> The text of a request or comment is sent to Google's Gemini to check it against our rules.</li>
+        <li><strong>Safety checks.</strong> Some safety rules run inside the app and inside our own servers before and after the AI answers (for example, responding to someone who says they might hurt themselves, and handling a person who says they are under 18). They do not send your content to anyone else.</li>
+        <li><strong>People.</strong> Nobody at Zelo reads your scans or chats as a matter of course. We look at content only when you report it, when you opt in to "Help Zelo get smarter", or when we must for safety or the law.</li>
       </ul>
 
       <h2>Third Parties We Share Data With</h2>
       <div class="legal-table-wrap">
         <table class="legal-table">
-          <thead>
-            <tr><th>Third party</th><th>What's shared</th><th>Purpose</th></tr>
-          </thead>
+          <thead><tr><th>Third party</th><th>What's shared</th><th>Purpose</th></tr></thead>
           <tbody>
             <tr>
               <td>DeepSeek</td>
-              <td>Scan message text, AI Coach messages, Zelo Women chat content</td>
-              <td>Generating reply suggestions and conversational responses</td>
+              <td>Scan message text, context you added, AI Coach messages, practice chat content</td>
+              <td>Writing reply suggestions and conversational responses</td>
             </tr>
             <tr>
               <td>OpenAI</td>
               <td>Uploaded screenshot images</td>
-              <td>One-time text extraction (OCR) only — see above</td>
+              <td>One-time text extraction (OCR) only, see above</td>
+            </tr>
+            <tr>
+              <td>Google</td>
+              <td>Your Google account name and email if you sign in with Google; Feature Request text for the automated check</td>
+              <td>Sign-in, and checking community posts against our rules</td>
             </tr>
             <tr>
               <td>Supabase</td>
-              <td>Account and app data</td>
-              <td>Backend hosting and database storage</td>
+              <td>Account and app data described above</td>
+              <td>Backend hosting, authentication and database storage</td>
             </tr>
             <tr>
-              <td>Apple / Google</td>
-              <td>Subscription/billing events</td>
-              <td>Processing subscriptions via the App Store / Play Store. Zelo does not handle or store your raw payment card information.</td>
+              <td>PostHog</td>
+              <td>Product analytics events: which features are used, and error codes when something fails</td>
+              <td>Understanding how the app is used so we can improve it. Events never include your messages, screenshots, context notes, names or email address, and session recording is switched off.</td>
+            </tr>
+            <tr>
+              <td>RevenueCat</td>
+              <td>An anonymous or account-linked purchase identifier and your subscription status</td>
+              <td>Managing your Zelo Pro subscription across the App Store and the app</td>
+            </tr>
+            <tr>
+              <td>Apple</td>
+              <td>Subscription and billing events</td>
+              <td>Processing subscriptions through the App Store. Zelo does not handle or store your raw payment card information.</td>
             </tr>
           </tbody>
         </table>
       </div>
+      <p>These providers act for us, and each has its own terms and privacy policy. Some of them process data outside your country, including in the United States and, for DeepSeek, on servers that may be in China. We share only what each one needs for the purpose above. We also share information when the law requires it, to protect people from harm, or as part of a sale or merger of the business (we would tell you first).</p>
 
       <h2>Data Retention</h2>
       <ul>
-        <li><strong>Free users:</strong> scan history is kept for 7 days; up to 2 permanent person threads.</li>
-        <li><strong>Paid users:</strong> scan history is kept for 30 days; unlimited person threads.</li>
-        <li><strong>Uploaded screenshots:</strong> not retained at all — see "How We Process Your Content" above.</li>
-        <li><strong>Account deletion:</strong> if you request account deletion, all associated data is deleted within 30 days, in line with Apple's App Store requirements.</li>
+        <li><strong>On your device.</strong> Your History, AI Coach chats and practice chats stay until you delete them. You choose how long scans are kept in Settings &rarr; Privacy &amp; Data &rarr; Scan history retention (7 days, 30 days, or keep forever). Shortening it deletes anything already older than the new window. You can also delete a scan by holding it in History.</li>
+        <li><strong>On our servers.</strong> Replies Zelo wrote for you, practice-chat text shared for review, AI request logs and activity events are deleted automatically after 90 days. The private backup of your practice chats stays until you delete that chat or your account. Conversations attached to a report are kept for up to 180 days so we can act on the report. Hourly request counts used for fair-use limits are deleted after 7 days.</li>
+        <li><strong>Leaderboard.</strong> Deleted as soon as you turn "Show me on leaderboard" off.</li>
+        <li><strong>Uploaded screenshots.</strong> Not retained at all.</li>
+        <li><strong>Account deletion.</strong> When you delete your account in the app, your account and the data tied to it are removed from our servers at once and from our backups within 30 days. We keep only the record that you accepted our Terms and the note that the account was deleted.</li>
+        <li><strong>Signing out</strong> does not delete anything: your History and chats are put away on the phone for your account and come back when you sign in again. Someone using Zelo with no account sees none of it, and an account never sees what was made with no account.</li>
       </ul>
+
+      <h2>Your Choices and Controls</h2>
+      <ul>
+        <li><strong>Download my data.</strong> Settings &rarr; Privacy &amp; Data &rarr; Download my data saves a file to your device with your profile, your scans and replies, and your AI Coach and practice chats. Ask us if you also want what our servers hold about you.</li>
+        <li><strong>Help Zelo get smarter.</strong> Sharing practice chats for review is off unless you turn it on. Turn it off at any time and we delete the practice text we had kept under it.</li>
+        <li><strong>Analytics.</strong> The "Do not sell or share my data" switch also turns analytics off.</li>
+        <li><strong>Leaderboard.</strong> Show or hide yourself, and choose an anonymous name or your display name.</li>
+        <li><strong>Delete your account.</strong> Settings &rarr; Privacy &amp; Data &rarr; Delete my account, or write to us.</li>
+        <li><strong>Do Not Sell My Data.</strong> We don't sell personal data. See the <a href="do-not-sell.html">Do Not Sell My Data</a> page.</li>
+        <li><strong>AI.</strong> See our <a href="ai-disclosure.html">AI Disclosure</a> for exactly where AI is used.</li>
+      </ul>
+
+      <h2>Your Rights</h2>
+      <p>Depending on where you live, you may have the right to access your data, correct it, delete it, receive a copy, object to or restrict some of our uses of it, and withdraw consent you gave. You can use the controls above, or email <a href="mailto:support@zelofficial.com">support@zelofficial.com</a>. We may need to confirm it is you, and we will answer within the time your local law requires. You may also complain to your local data-protection authority. We will not treat you worse for using these rights.</p>
+      <p>We use your information to run the app you asked for (including keeping your History and chats working across sign-in, and billing), to keep Zelo safe and apply fair-use limits, to understand and improve the product through analytics you can switch off, and, where you opt in, to review practice chats. Where the law asks for a legal basis, these are performance of our contract with you, our legitimate interests in security and improvement, and your consent.</p>
+
+      <h2>Security</h2>
+      <p>Data travels over encrypted connections. Access to our database is limited by per-user rules, so one account cannot read another's data, and the AI features only answer to signed-in accounts. No system is perfectly secure, so please use a strong password and tell us at once if you think someone else can reach your account.</p>
 
       <h2>What We Don't Do</h2>
       <ul>
-        <li>We do not track your location beyond whatever iOS's App Tracking Transparency (ATT) permission itself covers.</li>
-        <li>We do not sell your data to advertisers. See our <a href="do-not-sell.html">Do Not Sell My Data</a> page for more detail.</li>
-        <li>We do not use third-party advertising SDKs.</li>
-      </ul>
-
-      <h2>Your Choices</h2>
-      <ul>
-        <li><strong>Access or delete your data.</strong> You can request access to or deletion of your data at any time by contacting us (see below) or, where available, through in-app settings.</li>
-        <li><strong>Do Not Sell My Data.</strong> We don't sell personal data — see the <a href="do-not-sell.html">Do Not Sell My Data</a> page for details.</li>
-        <li><strong>AI Disclosure.</strong> Zelo uses third-party AI models (DeepSeek and OpenAI) to generate suggestions and process screenshots. See our <a href="ai-disclosure.html">AI Disclosure</a> page for a full explanation of where and how AI is used.</li>
+        <li>We do not ask for your location, and we do not read your contacts or photo library (Zelo only sees a screenshot you choose to upload).</li>
+        <li>We do not track you across other apps or websites, and Zelo does not use Apple's advertising identifier (IDFA). The app does not ask for App Tracking Transparency permission because there is nothing it would be used for.</li>
+        <li>We do not sell your data to advertisers, we do not use third-party advertising SDKs, and Zelo shows no ads.</li>
+        <li>We do not use your content to train our own AI models.</li>
       </ul>
 
       <h2>Children's Privacy</h2>
-      <p>Zelo is not directed at, and is not intended for use by, children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us and we will take steps to remove it.</p>
+      <p>Zelo is for adults only. You must be at least 18, we ask for your birthday to confirm it, and if someone tells a practice character or AI Coach that they are under 18, Zelo switches to a strictly friendly tone, stops any flirting and points to support. Zelo is not directed at anyone under 18 and we do not knowingly collect information from minors. If you believe a minor has given us information, contact us and we will remove it.</p>
 
       <h2>Changes to This Policy</h2>
-      <p>We may update this Privacy Policy from time to time. If we make material changes, we will provide notice (for example, within the app or by updating the "Last updated" date above).</p>
+      <p>We may update this Privacy Policy. If we make a material change, we will tell you in the app or on this page, and change the "Last updated" date above.</p>
 
       <h2>Contact Us</h2>
-      <p>If you have questions about this Privacy Policy, or want to exercise any of the rights described above, contact us at <a href="mailto:support@zelofficial.com">support@zelofficial.com</a>.</p>
+      <p>Questions about this Privacy Policy, or want to use any of the rights above? Write to us at <a href="mailto:support@zelofficial.com">support@zelofficial.com</a>.</p>
     </div>
   </main>
 
@@ -127,7 +172,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <a class="nav-logo" href="index.html">Zelo<span class="spark" aria-hidden="true">✦</span></a>
+        <a class="nav-logo" href="index.html"><img class="logo-mark" src="assets/logo-circle-96.png" width="30" height="30" alt="">Zelo<span class="spark" aria-hidden="true">✦</span></a>
         <p>Your AI conversation coach for real connections.</p>
         <div class="footer-social">
           <a href="#" aria-label="Instagram">
@@ -144,7 +189,6 @@
           </a>
         </div>
       </div>
-
       <div class="footer-col">
         <h4>Product</h4>
         <a href="index.html#features">Features</a>
@@ -152,15 +196,13 @@
         <a href="how-it-works.html">How It Works</a>
         <a href="index.html#download">Download</a>
       </div>
-
       <div class="footer-col">
         <h4>Resources</h4>
-        <a href="index.html#faq">FAQ</a>
+        <a href="faq.html">FAQ</a>
         <a href="blog.html">Blog</a>
         <a href="safety.html">Safety</a>
         <a href="contact.html">Contact Us</a>
       </div>
-
       <div class="footer-col">
         <h4>Legal</h4>
         <a href="privacy.html">Privacy Policy</a>
@@ -170,7 +212,6 @@
         <a href="contact.html">Contact / Support</a>
       </div>
     </div>
-
     <div class="footer-bottom">
       <span>© 2026 Zelo. All rights reserved.</span>
       <div class="footer-bottom-right">

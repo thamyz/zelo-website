@@ -137,3 +137,39 @@ document.querySelectorAll('.faq-item').forEach((item) => {
     if (!wasOpen) item.classList.add('open');
   });
 });
+
+// ================================================================
+// PRACTICE PREVIEW — the side-scrolling card row (index.html #practice-preview).
+// Native horizontal scroll with snap on touch and trackpads; here only the arrow buttons and
+// click-and-drag for a mouse, which a plain overflow container does not give.
+// ================================================================
+(function initPracticeRail() {
+  const rail = document.querySelector('.pc-rail');
+  if (!rail) return;
+  const prev = document.querySelector('.pc-arrow--prev'), next = document.querySelector('.pc-arrow--next');
+  const step = () => { const c = rail.querySelector('.pc-card'); return c ? c.getBoundingClientRect().width + 18 : 280; };
+  const sync = () => {
+    const max = rail.scrollWidth - rail.clientWidth - 2;
+    if (prev) prev.disabled = rail.scrollLeft <= 2;
+    if (next) next.disabled = rail.scrollLeft >= max;
+  };
+  if (prev) prev.addEventListener('click', () => rail.scrollBy({ left: -step() * 2, behavior: 'smooth' }));
+  if (next) next.addEventListener('click', () => rail.scrollBy({ left: step() * 2, behavior: 'smooth' }));
+  rail.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  rail.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { rail.scrollBy({ left: step(), behavior: 'smooth' }); e.preventDefault(); }
+    if (e.key === 'ArrowLeft')  { rail.scrollBy({ left: -step(), behavior: 'smooth' }); e.preventDefault(); }
+  });
+  // mouse drag (touch and pen already scroll natively)
+  let down = false, startX = 0, startLeft = 0, moved = false;
+  rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = false; startX = e.clientX; startLeft = rail.scrollLeft; });
+  window.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 4) { moved = true; rail.classList.add('is-dragging'); }
+    if (moved) rail.scrollLeft = startLeft - dx;
+  });
+  window.addEventListener('pointerup', () => { if (!down) return; down = false; rail.classList.remove('is-dragging'); });
+  sync();
+})();

@@ -20,7 +20,7 @@
   <!-- ================= NAV ================= -->
   <header class="nav">
     <div class="nav-inner">
-      <a class="nav-logo" href="#top">Zelo<span class="spark" aria-hidden="true">✦</span></a>
+      <a class="nav-logo" href="#top"><img class="logo-mark" src="assets/logo-circle-96.png" width="30" height="30" alt="">Zelo<span class="spark" aria-hidden="true">✦</span></a>
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#faq">FAQ</a>
@@ -51,16 +51,9 @@
                 <strong>App Store</strong>
               </span>
             </a>
-            <a class="store-badge" href="#" aria-label="Get it on Google Play">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.7a1 1 0 0 0-.6.9v17a1 1 0 0 0 .6.9L13 12 3.6 2.7zM14 12l2.6-2.6-9.9-5.7L14 12zm0 0-7.3 8.3 9.9-5.7L14 12zm3-3-2.3 2.3 2.3 2.3 3.5-2a1 1 0 0 0 0-1.7l-3.5-2z"/></svg>
-              <span>
-                <em>GET IT ON</em>
-                <strong>Google Play</strong>
-              </span>
-            </a>
           </div>
 
-          <p class="hero-availability">★★★★★ &nbsp;Available on iOS · Android coming soon</p>
+          <p class="hero-availability">Made for iPhone</p>
         </div>
 
         <div class="hero-mock-wrap">
@@ -77,7 +70,7 @@
               <span class="device-btn device-btn--voldn" aria-hidden="true"></span>
               <span class="device-btn device-btn--power" aria-hidden="true"></span>
               <div class="device-screen">
-                <img src="assets/feature-scan.png" width="1290" height="2740"
+                <img src="assets/shot-scan.webp" width="786" height="1704"
                      alt="Zelo Scan screen ready for a message to be pasted in, before generating a reply">
               </div>
             </div>
@@ -88,7 +81,7 @@
               <span class="device-btn device-btn--voldn" aria-hidden="true"></span>
               <span class="device-btn device-btn--power" aria-hidden="true"></span>
               <div class="device-screen">
-                <img src="assets/shot-scan-result.png" width="774" height="1678"
+                <img src="assets/shot-scan-result.webp" width="786" height="1704"
                      alt="Zelo app showing reply suggestions for a received message, with Smooth, Direct and Shorter tone cards">
               </div>
             </div>
@@ -96,11 +89,164 @@
         </div>
       </div>
     </section>
+    <!-- ================= PRACTICE PREVIEW (side-scrolling cards) =================
+         Example practice chats (face + stacked messages) alternating with the
+         swipe-deck profile cards. Hand-built from the app's own AI characters
+         and the same lines the app uses; every card says "AI". -->
+    <section class="pc" id="practice-preview" aria-labelledby="pc-title">
+      <div class="pc-head">
+        <p class="pc-eyebrow">Practice</p>
+        <h2 class="section-title" id="pc-title">Practise on someone who talks back.</h2>
+        <p class="pc-sub">Swipe through AI characters, match, and have the conversation before the real one.</p>
+      </div>
+      <div class="pc-rail-wrap">
+        <button class="pc-arrow pc-arrow--prev" type="button" aria-label="Previous examples"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <div class="pc-rail" tabindex="0" role="region" aria-label="Examples of practice chats and characters, scroll sideways">
+        <article class="pc-card pc-chat">
+          <header class="pc-chat-head">
+            <img src="assets/practice/z019-face.jpg" width="44" height="44" alt="" loading="lazy">
+            <div><strong>Kendra, 24</strong><span>Aviation Ops Intern</span></div>
+            <em class="pc-ai">AI</em>
+          </header>
+          <div class="pc-thread">
+          <p class="pc-msg pc-msg--her">so what do you actually do for fun when you're not on here</p>
+          <p class="pc-msg pc-msg--me">bit of everything honestly. gym, seeing friends, finding new places to eat</p>
+          <p class="pc-msg pc-msg--her">ok finally someone who eats out. where's the best place near you?</p>
+          </div>
+          <div class="pc-composer" aria-hidden="true"><span>Message…</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></div>
+        </article>
+        <article class="pc-card pc-photo">
+          <img src="assets/practice/z026-photo.jpg" width="520" height="650" alt="Illustration of Haeun, an AI practice character" loading="lazy">
+          <div class="pc-photo-info">
+            <em class="pc-ai pc-ai--on-photo">AI practice character</em>
+            <strong>Haeun, 21</strong>
+            <span class="pc-job">Illustration Student</span>
+            <div class="pc-chips"><span>Illustration</span><span>Street food</span></div>
+          </div>
+        </article>
+        <article class="pc-card pc-chat">
+          <header class="pc-chat-head">
+            <img src="assets/practice/z012-face.jpg" width="44" height="44" alt="" loading="lazy">
+            <div><strong>Chloe, 21</strong><span>Record Store Clerk</span></div>
+            <em class="pc-ai">AI</em>
+          </header>
+          <div class="pc-thread">
+          <p class="pc-msg pc-msg--her">sorry i disappeared, this week got away from me</p>
+          <p class="pc-msg pc-msg--me">no stress at all. how's the week been?</p>
+          <p class="pc-msg pc-msg--her">chaotic but better now that you texted</p>
+          </div>
+          <div class="pc-composer" aria-hidden="true"><span>Message…</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></div>
+        </article>
+        <article class="pc-card pc-photo">
+          <img src="assets/practice/z011-photo.jpg" width="520" height="650" alt="Illustration of Valentina, an AI practice character" loading="lazy">
+          <div class="pc-photo-info">
+            <em class="pc-ai pc-ai--on-photo">AI practice character</em>
+            <strong>Valentina, 21</strong>
+            <span class="pc-job">Ceramics Studio Assistant</span>
+            <div class="pc-chips"><span>Ceramics</span><span>Rainy walks</span></div>
+          </div>
+        </article>
+        <article class="pc-card pc-chat">
+          <header class="pc-chat-head">
+            <img src="assets/practice/z023-face.jpg" width="44" height="44" alt="" loading="lazy">
+            <div><strong>Sofia, 22</strong><span>Aquarium Educator</span></div>
+            <em class="pc-ai">AI</em>
+          </header>
+          <div class="pc-thread">
+          <p class="pc-msg pc-msg--her">what does a perfect sunday look like for you</p>
+          <p class="pc-msg pc-msg--me">slow morning, good coffee, a walk somewhere nice</p>
+          <p class="pc-msg pc-msg--her">annoyingly close to mine. i'd add the beach though</p>
+          <p class="pc-msg pc-msg--her pc-typing" aria-hidden="true"><span></span><span></span><span></span></p>
+          </div>
+          <div class="pc-composer" aria-hidden="true"><span>Message…</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></div>
+        </article>
+        <article class="pc-card pc-photo">
+          <img src="assets/practice/z014-photo.jpg" width="520" height="650" alt="Illustration of Mia, an AI practice character" loading="lazy">
+          <div class="pc-photo-info">
+            <em class="pc-ai pc-ai--on-photo">AI practice character</em>
+            <strong>Mia, 21</strong>
+            <span class="pc-job">Marketing Intern</span>
+            <div class="pc-chips"><span>Noodle hunting</span><span>Festivals</span></div>
+          </div>
+        </article>
+        <article class="pc-card pc-chat">
+          <header class="pc-chat-head">
+            <img src="assets/practice/z016-face.jpg" width="44" height="44" alt="" loading="lazy">
+            <div><strong>Olivia, 22</strong><span>Lifeguard / Marketing Student</span></div>
+            <em class="pc-ai">AI</em>
+          </header>
+          <div class="pc-thread">
+          <p class="pc-msg pc-msg--her">this week has been so long, i really need a weekend</p>
+          <p class="pc-msg pc-msg--me">you've earned one. i'm around saturday if you want to get out of the house</p>
+          <p class="pc-msg pc-msg--her">ok i might take you up on that</p>
+          </div>
+          <div class="pc-composer" aria-hidden="true"><span>Message…</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></div>
+        </article>
+        <article class="pc-card pc-photo">
+          <img src="assets/practice/z019-photo.jpg" width="520" height="650" alt="Illustration of Kendra, an AI practice character" loading="lazy">
+          <div class="pc-photo-info">
+            <em class="pc-ai pc-ai--on-photo">AI practice character</em>
+            <strong>Kendra, 24</strong>
+            <span class="pc-job">Aviation Ops Intern</span>
+            <div class="pc-chips"><span>Basketball</span><span>Fine dining</span></div>
+          </div>
+        </article>
+        <article class="pc-card pc-chat">
+          <header class="pc-chat-head">
+            <img src="assets/practice/z015-face.jpg" width="44" height="44" alt="" loading="lazy">
+            <div><strong>Amara, 22</strong><span>Paralegal / Boxing Class</span></div>
+            <em class="pc-ai">AI</em>
+          </header>
+          <div class="pc-thread">
+          <p class="pc-msg pc-msg--her">what's been the best part of your day so far</p>
+          <p class="pc-msg pc-msg--me">lunch, easily</p>
+          <p class="pc-msg pc-msg--her">honest answer. respect</p>
+          </div>
+          <div class="pc-composer" aria-hidden="true"><span>Message…</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></div>
+        </article>
+        <article class="pc-card pc-photo">
+          <img src="assets/practice/z023-photo.jpg" width="520" height="650" alt="Illustration of Sofia, an AI practice character" loading="lazy">
+          <div class="pc-photo-info">
+            <em class="pc-ai pc-ai--on-photo">AI practice character</em>
+            <strong>Sofia, 22</strong>
+            <span class="pc-job">Aquarium Educator</span>
+            <div class="pc-chips"><span>Beach days</span><span>Aquariums</span></div>
+          </div>
+        </article>
+        <article class="pc-card pc-chat">
+          <header class="pc-chat-head">
+            <img src="assets/practice/z011-face.jpg" width="44" height="44" alt="" loading="lazy">
+            <div><strong>Valentina, 21</strong><span>Ceramics Studio Assistant</span></div>
+            <em class="pc-ai">AI</em>
+          </header>
+          <div class="pc-thread">
+          <p class="pc-msg pc-msg--her">ok important question. best dessert you've ever had?</p>
+          <p class="pc-msg pc-msg--me">a burnt basque cheesecake in a tiny place i can't find again</p>
+          <p class="pc-msg pc-msg--her">you can't just say that and not find it again</p>
+          <p class="pc-msg pc-msg--her pc-typing" aria-hidden="true"><span></span><span></span><span></span></p>
+          </div>
+          <div class="pc-composer" aria-hidden="true"><span>Message…</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></div>
+        </article>
+        <article class="pc-card pc-photo">
+          <img src="assets/practice/z012-photo.jpg" width="520" height="650" alt="Illustration of Chloe, an AI practice character" loading="lazy">
+          <div class="pc-photo-info">
+            <em class="pc-ai pc-ai--on-photo">AI practice character</em>
+            <strong>Chloe, 21</strong>
+            <span class="pc-job">Record Store Clerk</span>
+            <div class="pc-chips"><span>Vinyl records</span><span>Cats</span></div>
+          </div>
+        </article>
+        </div>
+        <button class="pc-arrow pc-arrow--next" type="button" aria-label="Next examples"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+      <p class="pc-note">Example conversations. Every character is fictional and played by an AI, and says so if you sincerely ask.</p>
+    </section>
+
 
     <!-- ================= WHAT DOES ZELO INCLUDE (click-to-swap) ================= -->
     <section class="zx" id="features">
       <h2 class="section-title center">What does Zelo include?</h2>
-      <p class="zx-sub">Four things Zelo does, shown in the real app.</p>
+      <p class="zx-sub">Five things Zelo does, shown in the real app.</p>
 
       <div class="zx-inner">
         <!-- Left: one framed screenshot + dot indicators -->
@@ -111,14 +257,16 @@
             <span class="device-btn device-btn--voldn" aria-hidden="true"></span>
             <span class="device-btn device-btn--power" aria-hidden="true"></span>
             <div class="device-screen">
-              <img class="zx-shot is-active" data-shot="0" src="assets/shot-scan-result.png" width="774" height="1678"
+              <img class="zx-shot is-active" data-shot="0" src="assets/shot-scan-result.webp" width="786" height="1704"
                    alt="Zelo Scan results with Smooth, Direct and Shorter reply suggestions">
-              <img class="zx-shot" data-shot="1" src="assets/shot-context.png" width="774" height="1678" loading="lazy"
+              <img class="zx-shot" data-shot="1" src="assets/shot-context.webp" width="786" height="1704" loading="lazy"
                    alt="Tell Zelo More context wizard asking What's going on?">
-              <img class="zx-shot" data-shot="2" src="assets/shot-swipe.png" width="774" height="1678" loading="lazy"
+              <img class="zx-shot" data-shot="2" src="assets/shot-swipe.webp" width="786" height="1704" loading="lazy"
                    alt="Zelo practice deck with a profile card mid-swipe and the like action highlighted">
-              <img class="zx-shot zx-shot--crop" data-shot="3" src="assets/feature-chat.png" width="1290" height="1250" loading="lazy"
+              <img class="zx-shot" data-shot="3" src="assets/shot-chat.webp" width="786" height="1704" loading="lazy"
                    alt="Practice chat conversation with a Zelo AI character">
+              <img class="zx-shot" data-shot="4" src="assets/shot-coach.webp" width="786" height="1704" loading="lazy"
+                   alt="AI Coach explaining how to answer a message, with three replies to copy">
             </div>
           </div>
 
@@ -127,6 +275,7 @@
             <button class="zx-dot" type="button" role="tab" aria-selected="false" aria-controls="zx-box-1" data-go="1"><span class="sr-only">Context</span></button>
             <button class="zx-dot" type="button" role="tab" aria-selected="false" aria-controls="zx-box-2" data-go="2"><span class="sr-only">Practice deck</span></button>
             <button class="zx-dot" type="button" role="tab" aria-selected="false" aria-controls="zx-box-3" data-go="3"><span class="sr-only">Chat</span></button>
+            <button class="zx-dot" type="button" role="tab" aria-selected="false" aria-controls="zx-box-4" data-go="4"><span class="sr-only">AI Coach</span></button>
           </div>
         </div>
 
@@ -158,7 +307,7 @@
             </span>
             <span class="zx-copy">
               <strong>Practice deck</strong>
-              <em>Pick someone to practise with and choose Open, Neutral or Cold — how hard she is to talk to is up to you.</em>
+              <em>Pick someone to practise with and choose how hard they are to talk to.</em>
             </span>
           </button>
 
@@ -169,6 +318,16 @@
             <span class="zx-copy">
               <strong>Chat</strong>
               <em>Hold a real back-and-forth that replies like a person, so the practice transfers to the conversation you're nervous about.</em>
+            </span>
+          </button>
+
+          <button class="zx-box" id="zx-box-4" type="button" data-go="4" aria-pressed="false">
+            <span class="zx-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.7a8.4 8.4 0 1 1 16-3.8z"/></svg>
+            </span>
+            <span class="zx-copy">
+              <strong>AI Coach</strong>
+              <em>Ask what a message means, add context, and get a read on the room plus replies you can copy.</em>
             </span>
           </button>
         </div>
@@ -213,13 +372,14 @@
     <section class="faq" id="faq">
       <div class="faq-head">
         <h2 class="section-title">Frequently Asked Questions</h2>
+        <a class="faq-viewall" href="faq.html">View all &rarr;</a>
       </div>
 
       <div class="faq-grid">
         <button class="faq-item" type="button">
-          <span>I upgraded but still see the free paywall — what do I do?</span>
+          <span>I subscribed but the app still looks locked — what do I do?</span>
           <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          <span class="faq-answer">Try closing and reopening the app first — that resyncs your subscription status. If the paywall still shows after that, contact support at <a href="mailto:support@zelofficial.com">support@zelofficial.com</a> with your purchase confirmation and we'll fix it.</span>
+          <span class="faq-answer">Close and reopen the app, then try Settings → Zelo Pro → Restore Purchases. Still locked? Contact <a href="mailto:support@zelofficial.com">support@zelofficial.com</a> with your purchase confirmation and we'll fix it.</span>
         </button>
         <button class="faq-item" type="button">
           <span>How do I cancel my subscription or free trial?</span>
@@ -237,14 +397,14 @@
           <span class="faq-answer">Try adding a bit more context when you paste a message — who it's from and what you want the tone to be. You can also regenerate for a different option, or tap into AI Coach to steer the reply in the direction you want.</span>
         </button>
         <button class="faq-item" type="button">
-          <span>The app isn't opening or keeps crashing</span>
+          <span>Are my screenshots and chats private?</span>
           <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          <span class="faq-answer">Start with a restart of the app, then your phone if that doesn't help. Make sure you're on the latest version from the App Store. Still stuck? Email <a href="mailto:support@zelofficial.com">support@zelofficial.com</a> with your device model and iOS version.</span>
+          <span class="faq-answer">Your scans and chats stay on your phone, screenshots are read once and never stored, and nothing is sold. To write a reply, the text you give Zelo goes to an AI provider. See the <a href="privacy.html">Privacy Policy</a>.</span>
         </button>
         <button class="faq-item" type="button">
-          <span>How do I delete my scan history or account?</span>
+          <span>How do I delete my History or my account?</span>
           <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          <span class="faq-answer">You can clear individual scan threads from History right in the app. To delete your account entirely, use the delete option in Settings, or email <a href="mailto:support@zelofficial.com">support@zelofficial.com</a> — see our <a href="privacy.html">Privacy Policy</a> for how long deletion takes.</span>
+          <span class="faq-answer">Hold any scan in History to delete it. To delete your account, go to Settings → Privacy &amp; Data → Delete my account. See the <a href="faq.html">FAQ</a> for what gets removed.</span>
         </button>
       </div>
     </section>
@@ -254,7 +414,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <a class="nav-logo" href="#top">Zelo<span class="spark" aria-hidden="true">✦</span></a>
+        <a class="nav-logo" href="#top"><img class="logo-mark" src="assets/logo-circle-96.png" width="30" height="30" alt="">Zelo<span class="spark" aria-hidden="true">✦</span></a>
         <p>Your AI conversation coach for real connections.</p>
         <div class="footer-social">
           <a href="#" aria-label="Instagram">
@@ -281,7 +441,7 @@
 
       <div class="footer-col">
         <h4>Resources</h4>
-        <a href="#faq">FAQ</a>
+        <a href="faq.html">FAQ</a>
         <a href="blog.html">Blog</a>
         <a href="safety.html">Safety</a>
         <a href="contact.html">Contact Us</a>

@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <meta name="description" content="How and where Zelo uses AI." />
+  <meta name="description" content="How and where Zelo uses AI, what it can get wrong, and who sees what you type." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,9 +19,9 @@
   <!-- ================= NAV ================= -->
   <header class="nav">
     <div class="nav-inner">
-      <a class="nav-logo" href="index.html">Zelo<span class="spark" aria-hidden="true">✦</span></a>
+      <a class="nav-logo" href="index.html"><img class="logo-mark" src="assets/logo-circle-96.png" width="30" height="30" alt="">Zelo<span class="spark" aria-hidden="true">✦</span></a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="index.html#faq">FAQ</a>
+        <a href="faq.html">FAQ</a>
         <a href="blog.html">Blog</a>
         <a href="contact.html">Support</a>
       </nav>
@@ -29,16 +29,65 @@
     </div>
   </header>
 
-  <!-- ================= LEGAL PAGE (placeholder) ================= -->
+  <!-- AI DISCLOSURE — Updated 2026-12-03 to match the app as built. NOT reviewed by a lawyer. Owner decisions still open: the legal name and address of the publisher, the governing law, and a contact for data-protection requests. -->
   <main class="legal-page">
     <div class="legal-inner">
       <p class="legal-eyebrow">Legal</p>
       <h1>AI Disclosure</h1>
-      <p class="legal-updated">Coming soon</p>
+      <p class="legal-updated">Last updated: December 3, 2026</p>
 
-      <p>This page is being finalized. In short: Zelo uses third-party AI models — <strong>DeepSeek</strong> for reply suggestions, AI Coach responses, and Zelo Women chat, and <strong>OpenAI</strong> for one-time screenshot text extraction — to power its features. See our <a href="privacy.html">Privacy Policy</a> for how your content is handled when it's sent to these providers.</p>
+      <p>Zelo is built on AI. This page says plainly where, what the AI can and cannot do, and who else sees what you type. For what happens to your data afterwards, see the <a href="privacy.html">Privacy Policy</a>.</p>
 
-      <p>If you have a question in the meantime, contact us at <a href="mailto:support@zelofficial.com">support@zelofficial.com</a>.</p>
+      <h2>Where Zelo uses AI</h2>
+      <div class="legal-table-wrap">
+        <table class="legal-table">
+          <thead><tr><th>Feature</th><th>What the AI does</th><th>Provider</th></tr></thead>
+          <tbody>
+            <tr><td>Scan</td><td>Reads the message you paste and writes reply options in different tones</td><td>DeepSeek</td></tr>
+            <tr><td>Scan with a screenshot</td><td>Reads the text in the picture, once, so it can be used like a pasted message</td><td>OpenAI</td></tr>
+            <tr><td>AI Coach</td><td>Answers your questions about a conversation, explains why a reply works and suggests messages to send</td><td>DeepSeek</td></tr>
+            <tr><td>Practice characters</td><td>Plays a fictional person you can practise talking to</td><td>DeepSeek</td></tr>
+            <tr><td>Feature Requests</td><td>Checks community posts and comments against our rules</td><td>Google Gemini</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>The practice characters are AI</h2>
+      <ul>
+        <li>Every practice character is a <strong>fictional character played by an AI</strong>. They are not real people, and no real person is behind them or represented by them. Their names, photos, jobs, histories and feelings are made up.</li>
+        <li>If you sincerely ask a character whether they are an AI, they tell you the truth. Playful questions get a playful answer.</li>
+        <li>A character can seem warm, interested or upset, but it has no real feelings about you and nothing you say to it reaches a real person.</li>
+        <li>Practising here does not predict how a real person will respond.</li>
+      </ul>
+
+      <h2>What the AI can get wrong</h2>
+      <ul>
+        <li>Suggestions, "reads" of a conversation and coaching can be <strong>wrong, tone-deaf, too forward or out of date</strong>. The AI only sees what you gave it, and it can misread a message, miss sarcasm or assume something that is not true.</li>
+        <li>It is not a therapist, doctor, lawyer or relationship counsellor, and nothing it says is professional advice.</li>
+        <li>You decide what to send. Read every message before you send it, and do not send anything that is untrue, pressuring or unkind.</li>
+      </ul>
+
+      <h2>What we send to AI providers</h2>
+      <ul>
+        <li>Only what is needed for the feature you used: the message text (or, for a screenshot, the image, once), the context you chose or wrote, the recent turns of the chat, and a few of your onboarding choices so replies fit what you asked help with.</li>
+        <li>We do not add your name, email, account id or contacts to it.</li>
+        <li>The providers process it under their own terms and privacy policies. Some process data outside your country, and DeepSeek's servers may be in China. If that matters to you, do not paste anything you would not want processed there.</li>
+        <li>We use these providers through their business interfaces to get an answer back. We do not use your content to train our own models.</li>
+      </ul>
+
+      <h2>Safety rules around the AI</h2>
+      <ul>
+        <li><strong>Someone who may be in danger.</strong> If a message sounds like thoughts of suicide or self-harm, Zelo does not let a character answer it. The app steps out of the role-play and gives a fixed, caring message with emergency and helpline information.</li>
+        <li><strong>Under 18.</strong> Zelo is for adults. If someone says they are under 18, Zelo moves to a strictly friendly tone and stops any flirting.</li>
+        <li><strong>Limits on what can be written.</strong> The AI is instructed not to produce sexual content involving minors, content that harasses or threatens, or help to deceive or pressure someone. These checks are not perfect, so please report anything that gets through.</li>
+        <li><strong>Reporting.</strong> Use "Report a problem" in a chat or in Settings. We read reported content so we can fix it.</li>
+      </ul>
+
+      <h2>Who sees your content</h2>
+      <p>Nobody at Zelo reads your scans, History or chats as a matter of course. We look at content when you report it, when you opt in to "Help Zelo get smarter" in Settings &rarr; Privacy &amp; Data (you can turn it off at any time and the practice text we kept is deleted), or when we must for safety or the law.</p>
+
+      <h2>Questions</h2>
+      <p>Write to <a href="mailto:support@zelofficial.com">support@zelofficial.com</a>. See also <a href="safety.html">Safety</a>, the <a href="terms.html">Terms of Service</a> and the <a href="privacy.html">Privacy Policy</a>.</p>
     </div>
   </main>
 
@@ -46,7 +95,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <a class="nav-logo" href="index.html">Zelo<span class="spark" aria-hidden="true">✦</span></a>
+        <a class="nav-logo" href="index.html"><img class="logo-mark" src="assets/logo-circle-96.png" width="30" height="30" alt="">Zelo<span class="spark" aria-hidden="true">✦</span></a>
         <p>Your AI conversation coach for real connections.</p>
         <div class="footer-social">
           <a href="#" aria-label="Instagram">
@@ -72,7 +121,7 @@
       </div>
       <div class="footer-col">
         <h4>Resources</h4>
-        <a href="index.html#faq">FAQ</a>
+        <a href="faq.html">FAQ</a>
         <a href="blog.html">Blog</a>
         <a href="safety.html">Safety</a>
         <a href="contact.html">Contact Us</a>

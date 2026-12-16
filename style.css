@@ -834,6 +834,8 @@ img, svg { display: block; }
 .support-submit:hover { background: var(--accent-deep); }
 .support-submit:active { transform: scale(0.99); }
 
+.support-error { margin: 0 0 10px; font-size: 0.88rem; color: #dc2626; }
+.support-error[hidden] { display: none; }
 .support-privacy {
   display: flex;
   align-items: center;

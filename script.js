@@ -26,8 +26,11 @@
     e.preventDefault();
     const email = emailEl.value.trim();
     const message = msgEl.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emailEl.focus(); return; }
-    if (!message) { msgEl.focus(); return; }
+    const errEl = document.getElementById('support-error');
+    const fail = (text, el) => { if (errEl) { errEl.textContent = text; errEl.hidden = false; } el.focus(); };
+    if (errEl) errEl.hidden = true;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail('Please enter a valid email address so we can reply.', emailEl); return; }
+    if (!message) { fail('Please write a message first.', msgEl); return; }
 
     const name = nameEl.value.trim();
     const subject = encodeURIComponent('Support request from ' + (name || 'website visitor'));

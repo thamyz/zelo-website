@@ -620,7 +620,8 @@ img, svg { display: block; }
   padding-bottom: 40px;
 }
 .footer-brand p { font-size: 0.85rem; color: var(--text-2); margin: 10px 0 16px; max-width: 220px; }
-.footer-social { display: flex; gap: 10px; }
+/* Hidden until the real social accounts exist: every icon was href="#" (a dead link). Remove the next rule once the hrefs are real. */
+.footer-social { display: none; gap: 10px; }
 .footer-social a {
   width: 32px; height: 32px;
   border-radius: 50%;

@@ -112,9 +112,15 @@
       document.getElementById('signup-note').hidden = true;
       document.getElementById('signup-cancel').textContent = 'Close';
     }).catch(() => {
-      btn.disabled = false;
-      errEl.textContent = 'Could not save that just now. Please try again, or write to support@zelofficial.com.';
-      errEl.hidden = false;
+      // The form service is not reachable (or not switched on yet): fall back to an email the visitor sends themselves.
+      const subject = encodeURIComponent('Tell me when Zelo launches');
+      const body = encodeURIComponent('Please email me at ' + val + ' when Zelo is on the App Store.');
+      form.hidden = true;
+      document.getElementById('signup-title').textContent = 'One more step';
+      document.getElementById('signup-sub').textContent = 'Your email app should open with a short message to us. Press send and you are on the list.';
+      document.getElementById('signup-note').hidden = true;
+      document.getElementById('signup-cancel').textContent = 'Close';
+      window.location.href = 'mailto:support@zelofficial.com?subject=' + subject + '&body=' + body;
     });
   });
 

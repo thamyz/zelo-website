@@ -53,12 +53,13 @@
 
   const STORE_KEY = 'zelo_signup_email';
 
-  // --- Replace with the real auth call when it exists. ---
-  // Email only for now: there is no Google integration set up, so no Google
-  // button is offered rather than shipping one that does nothing.
+  // Launch waitlist. The site is on Netlify, so the form posts to Netlify Forms
+  // (data-netlify on the <form> in index.html); the owner reads the entries in
+  // the Netlify dashboard. No account is created: Zelo is not on the App Store yet.
   function signUp(addr) {
-    localStorage.setItem(STORE_KEY, addr);
-    return Promise.resolve({ email: addr });
+    const body = new URLSearchParams({ 'form-name': 'waitlist', email: addr, company: '' }).toString();
+    return fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
+      .then((r) => { if (!r.ok) throw new Error('bad status ' + r.status); localStorage.setItem(STORE_KEY, addr); return { email: addr }; });
   }
 
   let lastFocused = null;
@@ -67,6 +68,14 @@
     lastFocused = document.activeElement;
     errEl.hidden = true;
     modal.hidden = false;
+    if (form.hidden) {
+      form.hidden = false;
+      document.getElementById('signup-title').textContent = 'Get notified at launch';
+      document.getElementById('signup-sub').textContent = 'Zelo is not on the App Store yet. Leave your email and we will tell you the day it is.';
+      document.getElementById('signup-note').hidden = false;
+      document.getElementById('signup-cancel').textContent = 'Maybe later';
+      form.querySelector('button[type="submit"]').disabled = false;
+    }
     document.body.style.overflow = 'hidden';
     setTimeout(() => email.focus(), 40);
   }
@@ -94,7 +103,19 @@
       email.focus();
       return;
     }
-    signUp(val).then(closeModal);
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    signUp(val).then(() => {
+      form.hidden = true;
+      document.getElementById('signup-title').textContent = 'You are on the list';
+      document.getElementById('signup-sub').textContent = 'Thank you. We will email you once, the day Zelo is on the App Store.';
+      document.getElementById('signup-note').hidden = true;
+      document.getElementById('signup-cancel').textContent = 'Close';
+    }).catch(() => {
+      btn.disabled = false;
+      errEl.textContent = 'Could not save that just now. Please try again, or write to support@zelofficial.com.';
+      errEl.hidden = false;
+    });
   });
 
   openers.forEach((b) => b.addEventListener('click', openModal));

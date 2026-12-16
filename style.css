@@ -253,6 +253,11 @@ img, svg { display: block; }
   transition: transform 0.15s ease;
 }
 .store-badge:hover { transform: translateY(-2px); }
+.store-badge--soon { cursor: default; opacity: 0.92; }
+.hero-notify { background: #fff; color: var(--accent-deep, #d6336c); border: 1.5px solid var(--accent-border, #f3b6cd); }
+.hero-notify:hover { transform: translateY(-2px); }
+.store-badge--soon:hover { transform: none; }
+.zmodal-card form[hidden] { display: none; }
 .store-badge span { display: flex; flex-direction: column; line-height: 1.2; }
 .store-badge em { font-style: normal; font-size: 0.62rem; opacity: 0.8; }
 .store-badge strong { font-size: 0.92rem; font-weight: 700; }

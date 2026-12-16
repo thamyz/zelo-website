@@ -1062,3 +1062,10 @@ img, svg { display: block; }
 @media (max-width: 980px) { .hero-inner { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 360px) { .hero-headline { font-size: 2rem; } }
 .hero { overflow-x: clip; }
+
+/* People who ask their phone for less motion: no smooth page scrolling, no dialog pop/fade, no sliding transitions. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .zmodal, .zmodal-card { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

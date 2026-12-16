@@ -1056,3 +1056,9 @@ img, svg { display: block; }
 .nav-logo .spark { align-self: flex-start; font-size: 0.66em; line-height: 1; margin: 0.18em 0 0 0.1em; }
 
 .pc-arrow[disabled] { opacity: 1; pointer-events: auto; }   /* the row never ends, so the arrows never switch off */
+
+/* Small and mid screens: the hero grid column was as wide as its widest word ("Conversations." at 2.4rem = 325px), so on a 320px phone
+   the paragraph ran off the right edge, and the decorative phone that bleeds off the edge made the whole page scroll sideways. */
+@media (max-width: 980px) { .hero-inner { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 360px) { .hero-headline { font-size: 2rem; } }
+.hero { overflow-x: clip; }

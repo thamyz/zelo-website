@@ -58,7 +58,8 @@
     // A fresh App Store install can't receive the link it came from, hence "come back and tap again".
     (function () {
       var m = location.pathname.match(/\/join\/([^\/?#]+)/i);
-      var code = m ? decodeURIComponent(m[1]).toUpperCase() : '';
+      var code = '';
+      try { code = m ? decodeURIComponent(m[1]).toUpperCase() : ''; } catch (e) { code = ''; }   // a half-typed %-sequence must not stop the page
       var btn = document.getElementById('join-open');
       if (/^[2-9A-HJKMNP-Z]{5}$/.test(code)) {
         var deep = 'zelo://join/' + code;
